@@ -1,0 +1,212 @@
+{
+  "mode": "ekstraktor aturan (GEMINI_API_KEY belum diisi)",
+  "contoh": [
+    {
+      "input": "aku punya 2 butir telur, 3 siung bawang putih, dan 200 gram ayam",
+      "hasil": {
+        "bahan": [
+          {
+            "nama": "telur",
+            "jumlah": 2.0,
+            "satuan": "butir"
+          },
+          {
+            "nama": "bawang putih",
+            "jumlah": 3.0,
+            "satuan": "siung"
+          },
+          {
+            "nama": "ayam",
+            "jumlah": 200.0,
+            "satuan": "gram"
+          }
+        ],
+        "bahan_dikecualikan": [],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "resep masakan italia yang vegetarian",
+      "hasil": {
+        "bahan": [],
+        "bahan_dikecualikan": [],
+        "nama_resep": "Kaserol Vegetarian",
+        "negara": [
+          "Italia"
+        ],
+        "diet": [
+          "vegetarian"
+        ],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "mau masak rendang tapi tanpa santan",
+      "hasil": {
+        "bahan": [],
+        "bahan_dikecualikan": [
+          "santan"
+        ],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "ada 500 g daging sapi giling, bawang bombay, tomat. bisa buat apa?",
+      "hasil": {
+        "bahan": [
+          {
+            "nama": "daging sapi giling",
+            "jumlah": 500.0,
+            "satuan": "gram"
+          },
+          {
+            "nama": "bawang bombay",
+            "jumlah": null,
+            "satuan": null
+          },
+          {
+            "nama": "tomat",
+            "jumlah": null,
+            "satuan": null
+          }
+        ],
+        "bahan_dikecualikan": [],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "alergi udang dan kacang, cari resep jepang",
+      "hasil": {
+        "bahan": [],
+        "bahan_dikecualikan": [
+          "udang",
+          "kacang"
+        ],
+        "nama_resep": null,
+        "negara": [
+          "Jepang"
+        ],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "setengah kilo tahu dan 2 sdm kecap manis, enaknya jadi apa?",
+      "hasil": {
+        "bahan": [
+          {
+            "nama": "tahu",
+            "jumlah": 0.5,
+            "satuan": "kilogram"
+          },
+          {
+            "nama": "kecap manis",
+            "jumlah": 2.0,
+            "satuan": "sendok_makan"
+          }
+        ],
+        "bahan_dikecualikan": [],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "yang kedua cara masaknya gimana",
+      "hasil": {
+        "bahan": [],
+        "bahan_dikecualikan": [],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "resep_ke_n",
+        "nomor_resep": 2
+      }
+    },
+    {
+      "input": "resep halal dari india dong",
+      "hasil": {
+        "bahan": [],
+        "bahan_dikecualikan": [],
+        "nama_resep": null,
+        "negara": [
+          "India"
+        ],
+        "diet": [
+          "halal"
+        ],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "aku punya telor sama cabe, gak pake susu",
+      "hasil": {
+        "bahan": [
+          {
+            "nama": "telur",
+            "jumlah": null,
+            "satuan": null
+          },
+          {
+            "nama": "cabai",
+            "jumlah": null,
+            "satuan": null
+          }
+        ],
+        "bahan_dikecualikan": [
+          "susu"
+        ],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    },
+    {
+      "input": "pengganti santan apa ya",
+      "hasil": {
+        "bahan": [
+          {
+            "nama": "santan",
+            "jumlah": null,
+            "satuan": null
+          }
+        ],
+        "bahan_dikecualikan": [],
+        "nama_resep": null,
+        "negara": [],
+        "diet": [],
+        "preferensi": [],
+        "referensi": "tidak_ada",
+        "nomor_resep": null
+      }
+    }
+  ]
+}

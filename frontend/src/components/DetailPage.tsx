@@ -1,0 +1,158 @@
+import { useEffect, useState } from 'react'
+import { ArrowLeft, Check, Copy, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
+import { api, type RecipeDetail } from '../api'
+
+export default function DetailPage({
+  id,
+  back,
+  backLabel,
+  askAbout,
+}: {
+  id: number
+  back: () => void
+  backLabel: string
+  askAbout: (r: { id: number; name: string }) => void
+}) {
+  const [recipe, setRecipe] = useState<RecipeDetail | null>(null)
+  const [error, setError] = useState(false)
+  const [checked, setChecked] = useState<Record<number, boolean>>({})
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    setRecipe(null)
+    setError(false)
+    setChecked({})
+    api.recipe(id).then(setRecipe).catch(() => setError(true))
+  }, [id])
+
+  const backBtn = (
+    <button
+      type="button"
+      onClick={back}
+      className="mb-6 flex items-center gap-2 rounded-xl border border-[#ddd6c0] bg-white px-3.5 py-2 text-sm font-medium text-[#355240] shadow-sm transition hover:bg-[#eef2e2] md:mb-5 md:px-4 md:py-2.5"
+    >
+      <ArrowLeft size={16} /> {backLabel}
+    </button>
+  )
+  const shell = 'mx-auto max-w-[28rem] px-6 pt-8 pb-10 sm:max-w-xl md:max-w-5xl md:px-10 md:py-8'
+  if (error) {
+    return (
+      <div className={shell}>
+        {backBtn}
+        <p className="text-[#7a8a7a]">Resep tidak bisa dimuat. Pastikan backend sedang berjalan.</p>
+      </div>
+    )
+  }
+  if (!recipe) {
+    return (
+      <div className={shell}>
+        {backBtn}
+        <div className="flex items-center gap-2 text-[#7a8a7a]">
+          <Loader2 className="animate-spin" size={18} /> Memuat resep...
+        </div>
+      </div>
+    )
+  }
+
+  const copyIngredients = async () => {
+    const text = `${recipe.name} (${recipe.country})\n\nBahan-bahan:\n${recipe.ingredients.map((i) => `- ${i.text}`).join('\n')}`
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
+  return (
+    <div className={shell}>
+      {backBtn}
+      <div
+        style={{ background: `linear-gradient(135deg, hsl(${recipe.hue} 45% 84%), hsl(${(recipe.hue + 40) % 360} 42% 72%))` }}
+        className="flex h-40 w-full items-center justify-center rounded-2xl shadow-[0_8px_30px_rgba(47,74,56,0.15)] sm:h-56 md:h-64 md:rounded-3xl"
+      >
+        <span className="text-7xl md:text-8xl" aria-hidden>
+          {recipe.emoji}
+        </span>
+      </div>
+      <div className="mt-7 flex flex-col gap-5 md:mt-7 md:flex-row md:items-end md:justify-between">
+        <div>
+          <div className="flex items-center gap-1.5 text-sm font-medium text-[#6f8a6f]">
+            <MapPin size={15} /> {recipe.country} · {recipe.region}
+          </div>
+          <h1 className="mt-1 font-display text-[1.65rem] leading-tight font-medium tracking-tight md:text-4xl">{recipe.name}</h1>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2 text-sm font-medium">
+          <span className="flex items-center gap-1.5 rounded-full bg-[#dfe7cf] px-3.5 py-2">
+            <ShoppingBasket size={15} />
+            {recipe.ingredients.length} bahan
+          </span>
+          <span className="flex items-center gap-1.5 rounded-full bg-[#dfe7cf] px-3.5 py-2">
+            <ListOrdered size={15} />
+            {recipe.steps.length} langkah
+          </span>
+          <button
+            type="button"
+            onClick={() => askAbout({ id: recipe.id, name: recipe.name })}
+            className="flex items-center gap-1.5 rounded-full bg-[#2f4a38] px-3.5 py-2 text-white transition hover:bg-[#233a2c]"
+          >
+            <MessageCircle size={15} />
+            Tanya RecipeMate
+          </button>
+        </div>
+      </div>
+      <div className="mt-9 grid grid-cols-1 gap-6 pb-6 md:mt-8 md:grid-cols-5 md:gap-6 md:pb-10">
+        <section className="w-full self-start rounded-2xl border border-[#e8e2d2] bg-white p-5 shadow-[0_2px_12px_rgba(47,74,56,0.06)] md:col-span-2 md:rounded-3xl md:p-6">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Bahan-bahan</h2>
+            <button
+              type="button"
+              onClick={copyIngredients}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#e3dcc8] px-2.5 py-1 text-xs font-medium text-[#4a6352] transition hover:bg-[#eef2e2]"
+            >
+              {copied ? <Check size={13} /> : <Copy size={13} />}
+              <span>{copied ? 'Tersalin' : 'Salin'}</span>
+            </button>
+          </div>
+          <ul className="space-y-3">
+            {recipe.ingredients.map((i, n) => {
+              const isChecked = !!checked[n]
+              return (
+                <li key={n}>
+                  <button
+                    type="button"
+                    onClick={() => setChecked((c) => ({ ...c, [n]: !c[n] }))}
+                    className="flex w-full items-start gap-3 text-left text-[15px] transition"
+                  >
+                    <span className={`mt-2 size-2 shrink-0 rounded-full ${i.role === 'utama' ? 'bg-[#2f4a38]' : 'bg-[#8aa58a]'}`} />
+                    <span className={isChecked ? 'line-through text-[#9aa49a]' : ''}>
+                      {i.text}
+                      {i.optional && <span className="ml-1 text-xs text-[#8a9a8a]">(opsional)</span>}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="mt-4 flex items-center gap-2 text-xs text-[#8a9a8a]">
+            <span className="size-2 rounded-full bg-[#2f4a38]" /> bahan utama <span className="ml-2 size-2 rounded-full bg-[#8aa58a]" /> bahan tambahan
+          </p>
+        </section>
+        <section className="rounded-2xl border border-[#e8e2d2] bg-white p-5 shadow-[0_2px_12px_rgba(47,74,56,0.06)] md:col-span-3 md:rounded-3xl md:p-6">
+          <h2 className="mb-4 text-lg font-semibold">Cara membuat</h2>
+          <ol className="space-y-5">
+            {recipe.steps.map((s, i) => (
+              <li key={i} className="flex gap-3 md:gap-4">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2f4a38] text-sm font-semibold text-white">
+                  {i + 1}
+                </span>
+                <p className="pt-1 text-[15px] leading-relaxed">{s}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,61 @@
+﻿id,kategori,pertanyaan,n_resep,bahan_pengguna_terdeteksi,cakupan_bahan_top1,cakupan_bahan_rata2_top3,skor_top1,kepatuhan_filter,lulus_otomatis
+T001,1_bahan_tersedia,aku punya telur dan tahu,3,"telur, tahu",1.0,1.0,0.696,,True
+T002,1_bahan_tersedia,"ada ayam, kentang, wortel di kulkas, bisa masak apa?",3,"ayam, kentang, wortel",1.0,0.958,0.711,,True
+T003,1_bahan_tersedia,"bahan di rumah tempe, kecap manis, cabai rawit",3,"tempe, kecap manis, cabai rawit",1.0,0.853,0.78,,True
+T004,1_bahan_tersedia,"aku punya 2 butir telur, 3 siung bawang putih, dan 200 gram ayam",3,"telur, bawang putih, ayam",1.0,1.0,0.733,,True
+T005,1_bahan_tersedia,punya nasi sama telor doang,3,"nasi, telur",1.0,1.0,0.768,,True
+T006,1_bahan_tersedia,cuma ada mie dan sawi,2,sawi hijau,1.0,1.0,0.673,,True
+T007,1_bahan_tersedia,"aku punya daging sapi giling, bawang bombay, tomat",3,"daging sapi giling, bawang bombay, tomat",1.0,1.0,0.736,,True
+T008,1_bahan_tersedia,"ikan, jeruk nipis, dan serai ada di dapur",3,"ikan, jeruk nipis, serai",0.935,0.935,0.661,,True
+T009,1_bahan_tersedia,"tahu, tempe, kangkung, enaknya jadi apa?",3,"tahu, tempe, kangkung",0.382,0.369,0.344,,True
+T010,1_bahan_tersedia,"aku punya santan, kunyit, lengkuas, serai, dan ayam",3,"santan, kunyit, lengkuas, serai, ayam",0.961,0.961,0.745,,True
+T011,1_bahan_tersedia,"kentang dan keju, masak apa ya",3,"kentang, keju",1.0,0.935,0.786,,True
+T012,1_bahan_tersedia,"stok di rumah: udang, bawang putih, mentega",3,"udang, bawang putih, mentega",1.0,0.9,0.803,,True
+T013,2_cuisine,resep masakan italia,3,,,,,1.0,True
+T014,2_cuisine,aku ingin masak makanan jepang,3,,,,,1.0,True
+T015,2_cuisine,masakan india yang enak,3,,,,,1.0,True
+T016,2_cuisine,ada resep korea?,3,,,,,1.0,True
+T017,2_cuisine,resep dari meksiko dong,1,,,,,1.0,True
+T018,2_cuisine,masakan thailand,3,,,,,1.0,True
+T019,2_cuisine,resep indonesia,3,,,,,1.0,True
+T020,2_cuisine,resep masakan cina,3,,,,,1.0,True
+T021,2_cuisine,rekomendasi masakan spanyol,3,,,,,1.0,True
+T022,2_cuisine,resep yunani,3,,,,,1.0,True
+T023,3_preferensi,aku ingin masak yang pedas,3,,,,,1.0,True
+T024,3_preferensi,aku ingin makanan gampang,3,,,,,1.0,True
+T025,3_preferensi,masakan yang cepat dibuat,3,,,,,1.0,True
+T026,3_preferensi,yang tidak pedas,3,,,,,1.0,True
+T027,3_preferensi,resep vegetarian,3,,,,,1.0,True
+T028,3_preferensi,resep vegan,3,,,,,1.0,True
+T029,3_preferensi,masakan halal,3,,,,,1.0,True
+T030,3_preferensi,aku mau yang berkuah,3,,,,,1.0,True
+T031,3_preferensi,resep makanan manis,3,,,,,1.0,True
+T032,3_preferensi,resep jepang vegetarian,3,,,,,1.0,True
+T033,3_preferensi,"aku punya ayam dan kentang, mau yang pedas",3,"ayam, kentang",0.905,0.651,0.619,1.0,True
+T034,3_preferensi,resep tanpa santan,3,,,,,1.0,True
+T035,3_preferensi,"aku alergi kacang, punya ayam dan kentang",3,,,,,1.0,True
+T036,3_preferensi,"aku punya telur, tidak boleh pakai susu",3,telur,1.0,1.0,0.739,1.0,True
+T037,3_preferensi,masakan india pedas,3,,,,,1.0,True
+T038,3_preferensi,resep gampang untuk pemula yang digoreng,2,,,,,1.0,True
+T047,5_pertanyaan_lanjutan,aku punya telur dan tahu,3,"telur, tahu",1.0,1.0,0.696,,True
+T048,5_pertanyaan_lanjutan,bahan-bahannya apa saja?,1,,,,,,True
+T049,5_pertanyaan_lanjutan,cara masaknya gimana?,1,,,,,,True
+T050,5_pertanyaan_lanjutan,yang kedua cara bikinnya gimana?,1,,,,,,True
+T051,5_pertanyaan_lanjutan,resep masakan italia,3,,,,,1.0,True
+T052,5_pertanyaan_lanjutan,yang vegetarian saja,3,,,,,1.0,True
+T053,5_pertanyaan_lanjutan,ada yang lain?,3,,,,,1.0,True
+T054,5_pertanyaan_lanjutan,aku ingin masak yang pedas,3,,,,,1.0,True
+T055,5_pertanyaan_lanjutan,yang cepat juga,3,,,,,1.0,True
+T056,5_pertanyaan_lanjutan,resep lainnya,3,,,,,,True
+T057,5_pertanyaan_lanjutan,resep rendang daging sapi,3,,,,,,True
+T058,5_pertanyaan_lanjutan,berapa takaran daging sapinya?,1,daging,0.0,0.0,,,True
+T061,5_pertanyaan_lanjutan,"aku punya ayam, kentang, wortel",3,"ayam, kentang, wortel",1.0,0.958,0.711,,True
+T062,5_pertanyaan_lanjutan,yang tanpa susu ya,3,,,,0.71,1.0,True
+T063,5_pertanyaan_lanjutan,bahan resep pertama apa saja?,1,,,,,,True
+T064,5_pertanyaan_lanjutan,resep jepang,3,,,,,1.0,True
+T065,5_pertanyaan_lanjutan,yang kedua bahannya apa?,1,,,,,,True
+T079,5_pertanyaan_lanjutan,boleh,3,santan kental,1.0,1.0,0.692,,True
+T080,5_pertanyaan_lanjutan,resep masakan italia,3,,,,,1.0,True
+T081,5_pertanyaan_lanjutan,mau,1,,,,,,True
+T082,5_pertanyaan_lanjutan,iya,1,,,,,,True
+T084,5_pertanyaan_lanjutan,aku ingin masak yang pedas,3,,,,,1.0,True

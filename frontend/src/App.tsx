@@ -1,0 +1,193 @@
+import { useEffect, useState } from 'react'
+import { api, type HealthInfo, type Msg, type RecipeCardData } from './api'
+import Sidebar, { type Page } from './components/Sidebar'
+import ChatPage from './components/ChatPage'
+import ExplorePage from './components/ExplorePage'
+import DetailPage from './components/DetailPage'
+import HistoryPage from './components/HistoryPage'
+
+const intro: Msg = {
+  role: 'ai',
+  text: 'Halo, aku RecipeMate! Ceritakan bahan yang ada di dapurmu, masakan yang lagi kamu idamkan, atau tanyakan tips memasak, nanti kubantu.',
+}
+const SESSION_KEY = 'recipemate_session'
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+const MIN_THINK_MS = 750
+
+export default function App() {
+  const [page, setPage] = useState<Page>('home')
+  const [from, setFrom] = useState<Page>('home')
+  const [recipeId, setRecipeId] = useState<number | null>(null)
+  const [messages, setMessages] = useState<Msg[]>([intro])
+  const [thinking, setThinking] = useState(false)
+  const [sessionId, setSessionId] = useState<string | null>(() => localStorage.getItem(SESSION_KEY))
+  const [focus, setFocus] = useState<{ id: number; name: string } | null>(null)
+  const [health, setHealth] = useState<HealthInfo | null>(null)
+
+  const refreshHealth = () => {
+    api.health().then(setHealth).catch(() => {})
+  }
+
+  const resume = async (id: string) => {
+    try {
+      const s = await api.session(id)
+      setMessages(
+        s.messages.map((m) => ({
+          role: m.role,
+          text: m.text,
+          picks: m.picks?.length ? m.picks : undefined,
+          quick: m.quick_replies?.length ? m.quick_replies : undefined,
+          usedGemini: m.used_gemini,
+          answerBy: m.answer_by,
+          fallbackReason: m.fallback_reason,
+        })),
+      )
+      setSessionId(id)
+      localStorage.setItem(SESSION_KEY, id)
+      setFocus(s.focus_recipe ? { id: s.focus_recipe.id, name: s.focus_recipe.name } : null)
+      setPage('home')
+    } catch {
+      localStorage.removeItem(SESSION_KEY)
+      setSessionId(null)
+    }
+  }
+
+  useEffect(() => {
+    refreshHealth()
+    if (sessionId) void resume(sessionId)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const clearSessionState = () => {
+    setSessionId(null)
+    localStorage.removeItem(SESSION_KEY)
+    setMessages([intro])
+    setFocus(null)
+  }
+
+  const newChat = () => {
+    clearSessionState()
+    setPage('home')
+  }
+
+  const send = async (text: string) => {
+    setPage('home')
+    setMessages((m) => [...m, { role: 'user', text }])
+    setThinking(true)
+    const focusId = focus?.id ?? null
+    setFocus(null)
+    try {
+      const [r] = await Promise.all([api.chat(text, sessionId, focusId), sleep(MIN_THINK_MS)])
+      setSessionId(r.session_id)
+      localStorage.setItem(SESSION_KEY, r.session_id)
+      setMessages((m) => [
+        ...m,
+        {
+          role: 'ai',
+          text: r.reply,
+          picks: r.picks.length ? r.picks : undefined,
+          quick: r.quick_replies,
+          animate: true,
+          usedGemini: r.used_gemini,
+          answerBy: r.answer_by,
+          fallbackReason: r.fallback_reason,
+        },
+      ])
+      refreshHealth()
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'Gagal terhubung'
+      setMessages((m) => [
+        ...m,
+        {
+          role: 'ai',
+          error: true,
+          retryText: text,
+          text: `Maaf, permintaan gagal diproses (${detail}). Pastikan server backend berjalan lalu coba kirim ulang pesanmu.`,
+        },
+      ])
+    } finally {
+      setThinking(false)
+    }
+  }
+
+  const regenerate = async () => {
+    if (!sessionId || thinking) return
+    setThinking(true)
+    try {
+      const [r] = await Promise.all([api.regenerate(sessionId), sleep(MIN_THINK_MS)])
+      setMessages((m) => {
+        const trimmed = m.length > 0 && m[m.length - 1].role === 'ai' ? m.slice(0, -1) : m
+        return [
+          ...trimmed,
+          {
+            role: 'ai',
+            text: r.reply,
+            picks: r.picks.length ? r.picks : undefined,
+            quick: r.quick_replies,
+            animate: true,
+            usedGemini: r.used_gemini,
+            answerBy: r.answer_by,
+            fallbackReason: r.fallback_reason,
+          },
+        ]
+      })
+      refreshHealth()
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'Gagal membuat ulang'
+      setMessages((m) => [
+        ...m,
+        {
+          role: 'ai',
+          error: true,
+          text: `Maaf, gagal membuat ulang jawaban (${detail}).`,
+        },
+      ])
+    } finally {
+      setThinking(false)
+    }
+  }
+
+  const doneAnimating = (i: number) => setMessages((m) => m.map((x, j) => (j === i ? { ...x, animate: false } : x)))
+
+  const open = (id: number) => {
+    setFrom(page === 'detail' ? from : page)
+    setRecipeId(id)
+    setPage('detail')
+  }
+  const askAbout = (r: Pick<RecipeCardData, 'id' | 'name'>) => {
+    setFocus({ id: r.id, name: r.name })
+    setPage('home')
+  }
+  const navPage: Page = page === 'detail' ? from : page
+
+  return (
+    <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
+      <Sidebar page={navPage} go={setPage} onNewChat={newChat} />
+      <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
+        {page === 'home' && (
+          <ChatPage
+            messages={messages}
+            thinking={thinking}
+            send={send}
+            regenerate={regenerate}
+            canRegenerate={!!sessionId && messages.some((m) => m.role === 'user')}
+            open={open}
+            onAnimated={doneAnimating}
+            focus={focus}
+            clearFocus={() => setFocus(null)}
+            health={health}
+          />
+        )}
+        {page === 'explore' && <ExplorePage open={open} />}
+        {page === 'history' && <HistoryPage currentId={sessionId} onResume={resume} onClearCurrent={clearSessionState} />}
+        {page === 'detail' && recipeId !== null && (
+          <DetailPage
+            id={recipeId}
+            back={() => setPage(from)}
+            backLabel={from === 'home' ? 'Kembali ke rekomendasi' : from === 'explore' ? 'Kembali ke daftar resep' : 'Kembali'}
+            askAbout={askAbout}
+          />
+        )}
+      </main>
+    </div>
+  )
+}

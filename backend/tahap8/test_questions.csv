@@ -1,0 +1,88 @@
+﻿id,kategori,dialog,giliran,pertanyaan,pemeriksaan_otomatis
+T001,1_bahan_tersedia,,,aku punya telur dan tahu,picks|bahan:telur|bahan:tahu
+T002,1_bahan_tersedia,,,"ada ayam, kentang, wortel di kulkas, bisa masak apa?",picks|bahan:ayam
+T003,1_bahan_tersedia,,,"bahan di rumah tempe, kecap manis, cabai rawit",picks|bahan:tempe
+T004,1_bahan_tersedia,,,"aku punya 2 butir telur, 3 siung bawang putih, dan 200 gram ayam",picks|bahan:ayam
+T005,1_bahan_tersedia,,,punya nasi sama telor doang,picks|bahan:nasi
+T006,1_bahan_tersedia,,,cuma ada mie dan sawi,picks
+T007,1_bahan_tersedia,,,"aku punya daging sapi giling, bawang bombay, tomat",picks|bahan:daging sapi giling
+T008,1_bahan_tersedia,,,"ikan, jeruk nipis, dan serai ada di dapur",picks
+T009,1_bahan_tersedia,,,"tahu, tempe, kangkung, enaknya jadi apa?",picks
+T010,1_bahan_tersedia,,,"aku punya santan, kunyit, lengkuas, serai, dan ayam",picks|bahan:ayam
+T011,1_bahan_tersedia,,,"kentang dan keju, masak apa ya",picks|bahan:kentang
+T012,1_bahan_tersedia,,,"stok di rumah: udang, bawang putih, mentega",picks|bahan:udang
+T013,2_cuisine,,,resep masakan italia,picks|negara:Italia
+T014,2_cuisine,,,aku ingin masak makanan jepang,picks|negara:Jepang
+T015,2_cuisine,,,masakan india yang enak,picks|negara:India
+T016,2_cuisine,,,ada resep korea?,picks|negara:Korea
+T017,2_cuisine,,,resep dari meksiko dong,picks|negara:Meksiko
+T018,2_cuisine,,,masakan thailand,picks|negara:Thailand
+T019,2_cuisine,,,resep indonesia,picks|negara:Indonesia
+T020,2_cuisine,,,resep masakan cina,picks|negara:Cina
+T021,2_cuisine,,,rekomendasi masakan spanyol,picks|negara:Spanyol
+T022,2_cuisine,,,resep yunani,picks|negara:Yunani
+T023,3_preferensi,,,aku ingin masak yang pedas,picks|pref:pedas
+T024,3_preferensi,,,aku ingin makanan gampang,picks|pref:mudah
+T025,3_preferensi,,,masakan yang cepat dibuat,picks|pref:cepat
+T026,3_preferensi,,,yang tidak pedas,picks|pref:tidak_pedas
+T027,3_preferensi,,,resep vegetarian,picks|diet:vegetarian
+T028,3_preferensi,,,resep vegan,picks|diet:vegan
+T029,3_preferensi,,,masakan halal,picks|diet:halal
+T030,3_preferensi,,,aku mau yang berkuah,picks|pref:berkuah
+T031,3_preferensi,,,resep makanan manis,picks|pref:manis
+T032,3_preferensi,,,resep jepang vegetarian,picks|negara:Jepang|diet:vegetarian
+T033,3_preferensi,,,"aku punya ayam dan kentang, mau yang pedas",picks|bahan:ayam|pref:pedas
+T034,3_preferensi,,,resep tanpa santan,picks|avoid:santan
+T035,3_preferensi,,,"aku alergi kacang, punya ayam dan kentang",picks|avoid:kacang
+T036,3_preferensi,,,"aku punya telur, tidak boleh pakai susu",picks|avoid:susu
+T037,3_preferensi,,,masakan india pedas,picks|negara:India|pref:pedas
+T038,3_preferensi,,,resep gampang untuk pemula yang digoreng,picks|pref:mudah|pref:goreng
+T039,4_bahan_alternatif,,,pengganti santan apa ya?,intent:cari_pengganti_bahan|reply_not:belum menangkap
+T040,4_bahan_alternatif,,,"gak ada telur, gantinya apa?",intent:cari_pengganti_bahan|reply_not:belum menangkap
+T041,4_bahan_alternatif,,,pengganti kecap manis,intent:cari_pengganti_bahan|reply_not:belum menangkap
+T042,4_bahan_alternatif,,,mentega bisa diganti apa?,intent:cari_pengganti_bahan|reply_not:belum menangkap
+T043,4_bahan_alternatif,,,pengganti tepung terigu,intent:cari_pengganti_bahan|reply_not:belum menangkap
+T044,4_bahan_alternatif,,,"tidak punya bawang bombay, pakai apa?",intent:cari_pengganti_bahan|reply_not:belum menangkap
+T045,4_bahan_alternatif,,,pengganti susu,intent:cari_pengganti_bahan|reply_not:belum menangkap
+T046,4_bahan_alternatif,,,"kalau tidak ada serai, bisa pakai apa?",intent:cari_pengganti_bahan|reply_not:belum menangkap
+T047,5_pertanyaan_lanjutan,L1,1,aku punya telur dan tahu,picks
+T048,5_pertanyaan_lanjutan,L1,2,bahan-bahannya apa saja?,intent:tanya_bahan|ref:1:first
+T049,5_pertanyaan_lanjutan,L1,3,cara masaknya gimana?,intent:tanya_cara_masak|ref:1:first
+T050,5_pertanyaan_lanjutan,L1,4,yang kedua cara bikinnya gimana?,intent:tanya_cara_masak|ref:1:second
+T051,5_pertanyaan_lanjutan,L2,1,resep masakan italia,picks|negara:Italia
+T052,5_pertanyaan_lanjutan,L2,2,yang vegetarian saja,picks|negara:Italia|diet:vegetarian
+T053,5_pertanyaan_lanjutan,L2,3,ada yang lain?,picks|negara:Italia|diet:vegetarian|disjoint
+T054,5_pertanyaan_lanjutan,L3,1,aku ingin masak yang pedas,picks|pref:pedas
+T055,5_pertanyaan_lanjutan,L3,2,yang cepat juga,picks|pref:pedas|pref:cepat
+T056,5_pertanyaan_lanjutan,L3,3,resep lainnya,picks|disjoint
+T057,5_pertanyaan_lanjutan,L4,1,resep rendang daging sapi,picks|nama:rendang
+T058,5_pertanyaan_lanjutan,L4,2,berapa takaran daging sapinya?,intent:tanya_takaran|reply_has:daging
+T059,5_pertanyaan_lanjutan,L4,3,kalau tidak ada santan gantinya apa?,intent:cari_pengganti_bahan
+T060,5_pertanyaan_lanjutan,L4,4,makasih ya,intent:terima_kasih
+T061,5_pertanyaan_lanjutan,L5,1,"aku punya ayam, kentang, wortel",picks|bahan:ayam
+T062,5_pertanyaan_lanjutan,L5,2,yang tanpa susu ya,picks|avoid:susu
+T063,5_pertanyaan_lanjutan,L5,3,bahan resep pertama apa saja?,intent:tanya_bahan|ref:2:first
+T064,5_pertanyaan_lanjutan,L6,1,resep jepang,picks|negara:Jepang
+T065,5_pertanyaan_lanjutan,L6,2,yang kedua bahannya apa?,intent:tanya_bahan|ref:1:second
+T066,5_pertanyaan_lanjutan,L6,3,"sudah cukup, sampai jumpa",intent:pamit
+T067,6_pengaman_dan_edge,,,halo,intent:sapaan|no_picks
+T068,6_pengaman_dan_edge,,,siapa presiden pertama indonesia?,intent:di_luar_topik|no_picks
+T069,6_pengaman_dan_edge,,,bagaimana cara mengatasi macet?,intent:di_luar_topik|no_picks
+T070,6_pengaman_dan_edge,,,cara masaknya gimana?,no_picks|reply_has:resep
+T071,6_pengaman_dan_edge,,,asdfgh qwerty,no_picks
+T072,6_pengaman_dan_edge,,,kamu bisa bantu apa saja?,intent:bantuan|no_picks
+T073,6_pengaman_dan_edge,,,terima kasih banyak,intent:terima_kasih|no_picks
+T074,6_pengaman_dan_edge,,,aku punya garam dan air saja,no_crash
+T075,4_bahan_alternatif,,,kalau tempe diganti tahu bisa?,intent:cari_pengganti_bahan|reply_has:tahu|reply_not:belum nangkep
+T076,4_bahan_alternatif,,,mentega bisa diganti margarin nggak?,intent:cari_pengganti_bahan|reply_has:margarin
+T077,4_bahan_alternatif,,,kalau kecap manis diganti santan bisa?,intent:cari_pengganti_bahan|reply_has:belum punya data
+T078,5_pertanyaan_lanjutan,L7,1,"gak ada santan, gantinya apa?",intent:cari_pengganti_bahan
+T079,5_pertanyaan_lanjutan,L7,2,boleh,picks|reply_not:belum yakin
+T080,5_pertanyaan_lanjutan,L8,1,resep masakan italia,picks|negara:Italia
+T081,5_pertanyaan_lanjutan,L8,2,mau,intent:tanya_bahan|ref:1:first
+T082,5_pertanyaan_lanjutan,L8,3,iya,intent:tanya_cara_masak
+T083,5_pertanyaan_lanjutan,L8,4,iya,intent:tanya_langkah
+T084,5_pertanyaan_lanjutan,L9,1,aku ingin masak yang pedas,picks|pref:pedas
+T085,5_pertanyaan_lanjutan,L9,2,tidak,intent:tolak_tawaran|no_picks
+T086,6_pengaman_dan_edge,,,boleh,intent:ok_tanpa_konteks|no_picks
+T087,6_pengaman_dan_edge,,,ya pedas dong,picks|pref:pedas

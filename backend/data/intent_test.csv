@@ -1,0 +1,781 @@
+﻿text,intent,split,template_id,entities
+"min, see you yaa",pamit,test,pamit-11,[]
+"maaf, ada cabai merah, cengkeh bubuk, kacang hijau di dapur, masak apa hari ini",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""cabai merah"", ""start"": 10, ""end"": 21}, {""entity"": ""bahan"", ""value"": ""cengkeh bubuk"", ""start"": 23, ""end"": 36}, {""entity"": ""bahan"", ""value"": ""kacang hijau"", ""start"": 38, ""end"": 50}]"
+"min, minta resep yg gak pake udang nih",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""udang"", ""start"": 29, ""end"": 34}]"
+minta resep yg gak pake cabai merah kering,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cabai merah kering"", ""start"": 24, ""end"": 42}]"
+"eh tidak ada tomat plum di warung, gantinya",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""tomat plum"", ""start"": 13, ""end"": 23}]"
+"eh pengen banget makan sup kacang dan sosis, kasih resepnya ya",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""sup kacang dan sosis"", ""start"": 23, ""end"": 43}]"
+cara masak pizza margherita tanpa ulen jim lahey s dong ya,tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""pizza margherita tanpa ulen jim lahey s"", ""start"": 11, ""end"": 50}]"
+"chef, apa aja bahan sup brokoli keju stilton yaa?",tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""sup brokoli keju stilton"", ""start"": 20, ""end"": 44}]"
+"min, daftar bahan bakso daging sapi mongolia dong",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""bakso daging sapi mongolia"", ""start"": 18, ""end"": 44}]"
+"chef, perintah apa aja yang tersedia dong",bantuan,test,bantuan-12,[]
+"halo, saya alergi kacang panjang, rekomendasikan resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kacang panjang"", ""start"": 18, ""end"": 32}]"
+"kak, harus masukin lengkuas berapa ke tuna nicoise min",tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""lengkuas"", ""start"": 19, ""end"": 27}, {""entity"": ""nama_resep"", ""value"": ""tuna nicoise"", ""start"": 38, ""end"": 50}]"
+eh apa ibu kota australia gan,di_luar_topik,test,di_luar_topik-46,[]
+hmm tampilkan menu bantuan min,bantuan,test,bantuan-31,[]
+apa ibu kota australia lho,di_luar_topik,test,di_luar_topik-46,[]
+hai selamat datang nih,sapaan,test,sapaan-23,[]
+"chef, kasih tau takaran dill buat ayam marinated uruguay nih",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""dill"", ""start"": 24, ""end"": 28}, {""entity"": ""nama_resep"", ""value"": ""ayam marinated uruguay"", ""start"": 34, ""end"": 56}]"
+"kak, mulai dari mana ya ya kak",bantuan,test,bantuan-42,[]
+masak apa ya kalau bahannya kulit pangsit dan cengkeh bubuk!,rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""kulit pangsit"", ""start"": 28, ""end"": 41}, {""entity"": ""bahan"", ""value"": ""cengkeh bubuk"", ""start"": 46, ""end"": 59}]"
+"kak, kamu sudah menikah belum please",di_luar_topik,test,di_luar_topik-23,[]
+buatkan puisi tentang hujan dong,di_luar_topik,test,di_luar_topik-11,[]
+"kak, filter tanpa saus tiram nih",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""saus tiram"", ""start"": 18, ""end"": 28}]"
+"kira-kira apa yang bisa dibuat dari saus ikan, mustard, sake",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""saus ikan"", ""start"": 36, ""end"": 45}, {""entity"": ""bahan"", ""value"": ""mustard"", ""start"": 47, ""end"": 54}, {""entity"": ""bahan"", ""value"": ""sake"", ""start"": 56, ""end"": 60}]"
+"lagi diet oregano kering, minta resep dong",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""oregano kering"", ""start"": 10, ""end"": 24}]"
+"mau tidur dulu, dadah hehe",pamit,test,pamit-32,[]
+"eh aku mau masak dulu, bye kakak",pamit,test,pamit-13,[]
+"maaf, instruksi memasak saus celup jahe kedelai untuk pangsit atau pot stickers dong",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""saus celup jahe kedelai untuk pangsit atau pot stickers"", ""start"": 24, ""end"": 79}]"
+"permisi, urutan masak salad wortel lobak diakon bagaimana dong",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""salad wortel lobak diakon"", ""start"": 22, ""end"": 47}]"
+"min, aku mau masak dulu, bye dong",pamit,test,pamit-13,[]
+"aku mau masak dulu, bye",pamit,test,pamit-13,[]
+"halo, rekomendasikan masakan tanpa pasta jahe deh",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""pasta jahe"", ""start"": 35, ""end"": 45}]"
+filter tanpa daun kari deh,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""daun kari"", ""start"": 13, ""end"": 22}]"
+eh see you lho,pamit,test,pamit-11,[]
+halo kak,sapaan,test,sapaan-00,[]
+"kak, saya perlu menyiapkan apa untuk tuna dan telur briks kak",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""tuna dan telur briks"", ""start"": 37, ""end"": 57}]"
+"halo, filter tanpa roti",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""roti"", ""start"": 19, ""end"": 23}]"
+"min, masak apa ya kalau bahannya ketumbar bubuk, daun ketumbar dan mentega please",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""ketumbar bubuk"", ""start"": 33, ""end"": 47}, {""entity"": ""bahan"", ""value"": ""daun ketumbar"", ""start"": 49, ""end"": 62}, {""entity"": ""bahan"", ""value"": ""mentega"", ""start"": 67, ""end"": 74}]"
+mulai dari mana ya gan,bantuan,test,bantuan-42,[]
+"chef, ada resep salad mentimun thailand gak yaa?",cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""salad mentimun thailand"", ""start"": 16, ""end"": 39}]"
+"kak, kuantitas kacang tanah untuk membuat makaron",tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""kacang tanah"", ""start"": 15, ""end"": 27}, {""entity"": ""nama_resep"", ""value"": ""makaron"", ""start"": 42, ""end"": 49}]"
+"min, makasih bantuannya chef ya kak",terima_kasih,test,terima_kasih-43,[]
+"halo, honey wire, ada resepnya kan deh",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""honey wire"", ""start"": 6, ""end"": 16}]"
+instruksi memasak ham kampung peru terbaik deh,tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""ham kampung peru terbaik"", ""start"": 18, ""end"": 42}]"
+"min, pesan taksi sekarang ya min",di_luar_topik,test,di_luar_topik-70,[]
+dah ya sih,pamit,test,pamit-29,[]
+doiss daun kunyit pada cara membuat dan menggulung sushi yaa,tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""daun kunyit"", ""start"": 6, ""end"": 17}, {""entity"": ""nama_resep"", ""value"": ""cara membuat dan menggulung sushi"", ""start"": 23, ""end"": 56}]"
+"maaf, subtitusi jintan bubuk yang halal",cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""jintan bubuk"", ""start"": 16, ""end"": 28}]"
+koleksi resep italia,cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""italia"", ""start"": 14, ""end"": 20}]"
+"min, rekomendasi masakan irlandia yaa",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""irlandia"", ""start"": 25, ""end"": 33}]"
+"min, harus masukin cuka putih berapa ke kue eccles deh",tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""cuka putih"", ""start"": 19, ""end"": 29}, {""entity"": ""nama_resep"", ""value"": ""kue eccles"", ""start"": 40, ""end"": 50}]"
+"min, kenapa langit berwarna biru kak",di_luar_topik,test,di_luar_topik-40,[]
+"halo, resep autentik amerika yaa",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""amerika"", ""start"": 21, ""end"": 28}]"
+"kak, buatkan piusi tentnag hujan bro",di_luar_topik,test,di_luar_topik-11,[]
+hai dapur min,sapaan,test,sapaan-45,[]
+tlg bantu aku memahami aplikasinya?,bantuan,test,bantuan-21,[]
+mau coba kuliner italia please,cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""italia"", ""start"": 17, ""end"": 23}]"
+hai hai sis,sapaan,test,sapaan-28,[]
+"min, apa saja layananmu yaa",bantuan,test,bantuan-39,[]
+"permisi, saya perlu menyiapkan apa untuk ayam tandoori panggang oven ala restoran please",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""ayam tandoori panggang oven ala restoran"", ""start"": 41, ""end"": 81}]"
+jam berapa sekarang ya,di_luar_topik,test,di_luar_topik-05,[]
+"chef, apa saja bahan tarte tatin apel dong?",tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""tarte tatin apel"", ""start"": 21, ""end"": 37}]"
+"kak, bisa ganti paprika kuning pakai apa ya",cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""paprika kuning"", ""start"": 16, ""end"": 30}]"
+"min, ramalan zodiak hari ini ya",di_luar_topik,test,di_luar_topik-53,[]
+urutan masak ayam alfredo primavera bagaimana,tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""ayam alfredo primavera"", ""start"": 13, ""end"": 35}]"
+nuhun dong,terima_kasih,test,terima_kasih-23,[]
+minta resep yg gak pake garam please,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""garam"", ""start"": 24, ""end"": 29}]"
+mau bikin limoncello lemoncella nih please,cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""limoncello lemoncella"", ""start"": 10, ""end"": 31}]"
+"gak ada kulit pangsit, pakai apa ya",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""kulit pangsit"", ""start"": 8, ""end"": 21}]"
+"permisi, brownies cokelat raspberry, ada resepnya kan please",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""brownies cokelat raspberry"", ""start"": 9, ""end"": 35}]"
+"kak, langkah-langkah membuat klapertart yaa",tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""klapertart"", ""start"": 29, ""end"": 39}]"
+mau lihat resep untuk salad bayam gaya jepang gomae ya,cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""salad bayam gaya jepang gomae"", ""start"": 22, ""end"": 51}]"
+"chef, resep autentik belanda min",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""belanda"", ""start"": 21, ""end"": 28}]"
+"kira-kira apa yang bisa dibuat dari minyak kacang, tomat ceri sama mangga yaa",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""minyak kacang"", ""start"": 36, ""end"": 49}, {""entity"": ""bahan"", ""value"": ""tomat ceri"", ""start"": 51, ""end"": 61}, {""entity"": ""bahan"", ""value"": ""mangga"", ""start"": 67, ""end"": 73}]"
+saya pamit dulu yaa,pamit,test,pamit-05,[]
+"kak, carikan makanan khas yunani",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""yunani"", ""start"": 26, ""end"": 32}]"
+eh mau lihat resep buat taiyaki pancake berbentuk ikan nih,cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""taiyaki pancake berbentuk ikan"", ""start"": 24, ""end"": 54}]"
+"halo, pengen banget makan spaghetti con pollo ayam amerika tengah dan spaghetti, kasih resepnya nih",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""spaghetti con pollo ayam amerika tengah dan spaghetti"", ""start"": 26, ""end"": 79}]"
+assalamu'alaikum wr wb yaa kak,sapaan,test,sapaan-34,[]
+"chef, see you yaa",pamit,test,pamit-11,[]
+kasih tutorial pakai chatbot yaa kak,bantuan,test,bantuan-38,[]
+"kak, banyaknya nori di coq au vin ya",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""nori"", ""start"": 15, ""end"": 19}, {""entity"": ""nama_resep"", ""value"": ""coq au vin"", ""start"": 23, ""end"": 33}]"
+"chef, apa aja bahan paket paupiettes fillet babi isi filipina deh?",tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""paket paupiettes fillet babi isi filipina"", ""start"": 20, ""end"": 61}]"
+"chef, aku alergi air asam jawa, rekomendasikan resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""air asam jawa"", ""start"": 17, ""end"": 30}]"
+oh apa aja layananmu please,bantuan,test,bantuan-39,[]
+halo sih,sapaan,test,sapaan-00,[]
+"min, resepnya pai jeruk nipis mana please",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""pai jeruk nipis"", ""start"": 14, ""end"": 29}]"
+"pengen banget makan tahu campur lamongan, kasih resepnya dong",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""tahu campur lamongan"", ""start"": 20, ""end"": 40}]"
+hai selamat datang please,sapaan,test,sapaan-23,[]
+kira-kira apa yang bisa dibuat dari daun jeruk dan lada hitam yaa,rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""daun jeruk"", ""start"": 36, ""end"": 46}, {""entity"": ""bahan"", ""value"": ""lada hitam"", ""start"": 51, ""end"": 61}]"
+"min, mau coba kuliner italia ya",cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""italia"", ""start"": 22, ""end"": 28}]"
+jam berapa sekarang sis,di_luar_topik,test,di_luar_topik-05,[]
+oh trims nih,terima_kasih,test,terima_kasih-06,[]
+eh terimakasih sudah membantu ya kak,terima_kasih,test,terima_kasih-16,[]
+bumbu gobi manchuria kembang kol dalam saus asam manis pedas apa saja,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""gobi manchuria kembang kol dalam saus asam manis pedas"", ""start"": 6, ""end"": 60}]"
+"halo, daftar bahan bulgogi korean bbq dong",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""bulgogi korean bbq"", ""start"": 19, ""end"": 37}]"
+"permisi, berpaa ml atau gram lada hitam buat nikujaga ya",tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""lada hitam"", ""start"": 29, ""end"": 39}, {""entity"": ""nama_resep"", ""value"": ""nikujaga"", ""start"": 45, ""end"": 53}]"
+"halo, bisa ganti jahe pakai apa please",cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""jahe"", ""start"": 17, ""end"": 21}]"
+oh see you lho,pamit,test,pamit-11,[]
+hatur nuhun min,terima_kasih,test,terima_kasih-14,[]
+"kak, saya pamit dulu kakak",pamit,test,pamit-05,[]
+"chef, dah ya dong",pamit,test,pamit-29,[]
+"kak, masak apa ya kalau bahannya beras, vanili nih",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""beras"", ""start"": 33, ""end"": 38}, {""entity"": ""bahan"", ""value"": ""vanili"", ""start"": 40, ""end"": 46}]"
+"chef, aku mau masak dulu, bye ya kak",pamit,test,pamit-13,[]
+"halo, kira-kira apa yang bisa dibuat dari anggur sherry, ketumbar bubuk, salsa, kenari kak",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""anggur sherry"", ""start"": 42, ""end"": 55}, {""entity"": ""bahan"", ""value"": ""ketumbar bubuk"", ""start"": 57, ""end"": 71}, {""entity"": ""bahan"", ""value"": ""salsa"", ""start"": 73, ""end"": 78}, {""entity"": ""bahan"", ""value"": ""kenari"", ""start"": 80, ""end"": 86}]"
+"maaf, apa saja bhn gambas pil pil cabai udang spanyol?",tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""gambas pil pil cabai udang spanyol"", ""start"": 19, ""end"": 53}]"
+hai selamat datang hehe,sapaan,test,sapaan-23,[]
+"halo, kuliner khas meksiko resepnya mana nih",cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""meksiko"", ""start"": 19, ""end"": 26}]"
+"kak, carikan makanan khas belanda deh",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""belanda"", ""start"": 26, ""end"": 33}]"
+rmaalan zodiak hari ini gan,di_luar_topik,test,di_luar_topik-53,[]
+hindari thyme dalam rekomendasi nih,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""thyme"", ""start"": 8, ""end"": 13}]"
+oh assalamu'alaikum wr wb dong kak,sapaan,test,sapaan-34,[]
+"maaf, resepnya rosol sup ayam polandia mana ya",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""rosol sup ayam polandia"", ""start"": 15, ""end"": 38}]"
+saya mau tahu cara masak ayam bakar bumbu rujak kak,tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""ayam bakar bumbu rujak"", ""start"": 25, ""end"": 47}]"
+"permisi, kuantitas cabai untuk membuat india masala chai.",tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""cabai"", ""start"": 19, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""india masala chai"", ""start"": 39, ""end"": 56}]"
+"kak, kasih tau takaran sirup maple buat adonan pasta mudah seperti pai ya",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""sirup maple"", ""start"": 23, ""end"": 34}, {""entity"": ""nama_resep"", ""value"": ""adonan pasta mudah seperti pai"", ""start"": 40, ""end"": 70}]"
+"permisi, bumbu salad bihun asam pedas yam wun sen apa saja deh",tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""salad bihun asam pedas yam wun sen"", ""start"": 15, ""end"": 49}]"
+eh perintah apa saja yg tersedia ya min,bantuan,test,bantuan-12,[]
+"kak, buatkan puisi tentang hujan yaa",di_luar_topik,test,di_luar_topik-11,[]
+"kak, dosis minyak kacang pada nasi lemak kak",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""minyak kacang"", ""start"": 11, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""nasi lemak"", ""start"": 30, ""end"": 40}]"
+hitung 25 kali 48 kak,di_luar_topik,test,di_luar_topik-25,[]
+"kak, see you",pamit,test,pamit-11,[]
+cara masak flamiche dong kak,tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""flamiche"", ""start"": 11, ""end"": 19}]"
+sebutkan bahan ayam jenderal tso mean guys dong,tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""ayam jenderal tso mean guys"", ""start"": 15, ""end"": 42}]"
+"chef, bahan-bahan untuk membuat pouding chomeur apa aja nih",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""pouding chomeur"", ""start"": 32, ""end"": 47}]"
+hmm apa saja layananmu,bantuan,test,bantuan-39,[]
+"kak, kuliner khas meksiko resepnya mana",cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""meksiko"", ""start"": 18, ""end"": 25}]"
+"halo, pengen banget makan thailand mee krob dengan tumis babi dan ayam, kasih resepnya ya",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""thailand mee krob dengan tumis babi dan ayam"", ""start"": 26, ""end"": 70}]"
+saya mau tahu cara masak mango lassi india yaa,tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""mango lassi india"", ""start"": 25, ""end"": 42}]"
+"chef, yogurt, enaknya dimasak apa nih",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""yogurt"", ""start"": 6, ""end"": 12}]"
+"maaf, berapa ml atau gram garam buat bebek peking please",tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""garam"", ""start"": 26, ""end"": 31}, {""entity"": ""nama_resep"", ""value"": ""bebek peking"", ""start"": 37, ""end"": 49}]"
+apa aja layananmu,bantuan,test,bantuan-39,[]
+"chef, apa langkah pertama membuat steak hamburg hambagu jepang",tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""steak hamburg hambagu jepang"", ""start"": 34, ""end"": 62}]"
+"lagi diet kacang pinus, minta resep min",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kacang pinus"", ""start"": 10, ""end"": 22}]"
+"kak, cara menggunakan bot ini min",bantuan,test,bantuan-27,[]
+"chef, bahan-bahan untuk membuat ayam piccata giada de laurentiis apa aja min",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""ayam piccata giada de laurentiis"", ""start"": 32, ""end"": 64}]"
+cara menggunakan bot ini nih,bantuan,test,bantuan-27,[]
+"chef, tolong set alarm jam enam bro",di_luar_topik,test,di_luar_topik-28,[]
+oh helo min,sapaan,test,sapaan-26,[]
+"chef, urutan masak chipa guaz pancake jagung dari paraguay bagaimana min",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""chipa guaz pancake jagung dari paraguay"", ""start"": 19, ""end"": 58}]"
+"eh ada bubuk kari, tepung jagung, kacang pistachio dan cabai serrano di dapur, masak apa hari ini deh",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""bubuk kari"", ""start"": 7, ""end"": 17}, {""entity"": ""bahan"", ""value"": ""tepung jagung"", ""start"": 19, ""end"": 32}, {""entity"": ""bahan"", ""value"": ""kacang pistachio"", ""start"": 34, ""end"": 50}, {""entity"": ""bahan"", ""value"": ""cabai serrano"", ""start"": 55, ""end"": 68}]"
+"min, pengen banget makan pallubasa, kasih resepnya",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""pallubasa"", ""start"": 25, ""end"": 34}]"
+"halo, berapa ml atau gram keju cheddar buat falooda stroberi mini",tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""keju cheddar"", ""start"": 26, ""end"": 38}, {""entity"": ""nama_resep"", ""value"": ""falooda stroberi mini"", ""start"": 44, ""end"": 65}]"
+"halo, sebutkan bahan risotto tomat please",tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""risotto tomat"", ""start"": 21, ""end"": 34}]"
+oh saya off dulu dong,pamit,test,pamit-22,[]
+assalamu'alaikum wr wb ah,sapaan,test,sapaan-34,[]
+"kak, ramalan zodiak hari ini?",di_luar_topik,test,di_luar_topik-53,[]
+"kak, carikan makanan khas inggris yaa",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""inggris"", ""start"": 26, ""end"": 33}]"
+oh saya off dulu,pamit,test,pamit-22,[]
+hai dapur dong,sapaan,test,sapaan-45,[]
+"lagi diet kangkung, minta resep.",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kangkung"", ""start"": 10, ""end"": 18}]"
+terimakasih sudah membantu,terima_kasih,test,terima_kasih-16,[]
+koleksi resep yunani dong,cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""yunani"", ""start"": 14, ""end"": 20}]"
+"maaf, dosis cengkeh bubuk pada murmurya ca chiwda ya",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""cengkeh bubuk"", ""start"": 12, ""end"": 25}, {""entity"": ""nama_resep"", ""value"": ""murmurya ca chiwda"", ""start"": 31, ""end"": 49}]"
+helo please,sapaan,test,sapaan-26,[]
+"permisi, sebutkan bahan penne marah dong",tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""penne marah"", ""start"": 24, ""end"": 35}]"
+kuantitas gula untuk membuat ayam marinated uruguay,tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""gula"", ""start"": 10, ""end"": 14}, {""entity"": ""nama_resep"", ""value"": ""ayam marinated uruguay"", ""start"": 29, ""end"": 51}]"
+"min, instruksi memasak kue pernikahan oaxaca please",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""kue pernikahan oaxaca"", ""start"": 23, ""end"": 44}]"
+"min, urutan masak feteer meshaltet gimana please",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""feteer meshaltet"", ""start"": 18, ""end"": 34}]"
+bumbu panzanella panggang apa aja nih,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""panzanella panggang"", ""start"": 6, ""end"": 25}]"
+see you kakak,pamit,test,pamit-11,[]
+bumbu ladoo tepung kacang besan buatanku yang bikin ketagihan ini akan membuatmu menjilat jari hingga bersih apa saja,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""ladoo tepung kacang besan buatanku yang bikin ketagihan ini akan membuatmu menjilat jari hingga bersih"", ""start"": 6, ""end"": 108}]"
+"min, bumbu ayam wijen apa aja deh",tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""ayam wijen"", ""start"": 11, ""end"": 21}]"
+"chef, resep autentik rusia dong",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""rusia"", ""start"": 21, ""end"": 26}]"
+"kak, jintan bubuk, biji adas, kemangi dan madu, enaknya dimasak apa!",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""jintan bubuk"", ""start"": 5, ""end"": 17}, {""entity"": ""bahan"", ""value"": ""biji adas"", ""start"": 19, ""end"": 28}, {""entity"": ""bahan"", ""value"": ""kemangi"", ""start"": 30, ""end"": 37}, {""entity"": ""bahan"", ""value"": ""madu"", ""start"": 42, ""end"": 46}]"
+"kak, trims gan",terima_kasih,test,terima_kasih-06,[]
+"hmm mau tidur dulu, dadah kakak",pamit,test,pamit-32,[]
+"eh kira-kira apa yang bisa dibuat dari creme fraiche, paprika merah, sake sama daging babi yaa",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""creme fraiche"", ""start"": 39, ""end"": 52}, {""entity"": ""bahan"", ""value"": ""paprika merah"", ""start"": 54, ""end"": 67}, {""entity"": ""bahan"", ""value"": ""sake"", ""start"": 69, ""end"": 73}, {""entity"": ""bahan"", ""value"": ""daging babi"", ""start"": 79, ""end"": 90}]"
+rekomendasi masakan amerika,cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""amerika"", ""start"": 20, ""end"": 27}]"
+dah ya yaa,pamit,test,pamit-29,[]
+"maaf, nggak ada ikan patin di warung, gantinya yaa",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""ikan patin"", ""start"": 16, ""end"": 26}]"
+kuliner khas uruguay resepnya mana min,cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""uruguay"", ""start"": 13, ""end"": 20}]"
+mulai dari mana ya sih,bantuan,test,bantuan-42,[]
+berapa ml atau gram thyme buat ayam goreng kentucky deh,tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""thyme"", ""start"": 20, ""end"": 25}, {""entity"": ""nama_resep"", ""value"": ""ayam goreng kentucky"", ""start"": 31, ""end"": 51}]"
+tlg kirim email ke bos dong kak,di_luar_topik,test,di_luar_topik-60,[]
+kuliner khas spanyol resepnya mana dong,cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""spanyol"", ""start"": 13, ""end"": 20}]"
+"oh mau tidur dulu, dadah yaa kak",pamit,test,pamit-32,[]
+"halo, kasih tau takaran basil buat ayam panggang lemon",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""basil"", ""start"": 24, ""end"": 29}, {""entity"": ""nama_resep"", ""value"": ""ayam panggang lemon"", ""start"": 35, ""end"": 54}]"
+"pengen banget makan gambas pil pil cabai udang spanyol, kasih resepnya please",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""gambas pil pil cabai udang spanyol"", ""start"": 20, ""end"": 54}]"
+dah ya yaa kak,pamit,test,pamit-29,[]
+makasih bantuannya chef gan,terima_kasih,test,terima_kasih-43,[]
+apa langkah pertama membuat kedgeree ikan haddock asap deh,tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""kedgeree ikan haddock asap"", ""start"": 28, ""end"": 54}]"
+harus masukin kentang berapa ke gallo pinto nasi dan kacang kosta rika ya,tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""kentang"", ""start"": 14, ""end"": 21}, {""entity"": ""nama_resep"", ""value"": ""gallo pinto nasi dan kacang kosta rika"", ""start"": 32, ""end"": 70}]"
+eh mau lihat resep untuk salsa pebre ketumbar chili please,cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""salsa pebre ketumbar chili"", ""start"": 25, ""end"": 51}]"
+"chef, goodbye",pamit,test,pamit-10,[]
+"kak, mulai dari mana ya deh",bantuan,test,bantuan-42,[]
+buatkan puisi tentang hujan sis,di_luar_topik,test,di_luar_topik-11,[]
+eh buatkan puisi tentnag hujan bro,di_luar_topik,test,di_luar_topik-11,[]
+halo dong kak,sapaan,test,sapaan-00,[]
+minta resep yang gak pake mi,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""mi"", ""start"": 26, ""end"": 28}]"
+"permisi, carikan makanan khas inggris nih",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""inggris"", ""start"": 30, ""end"": 37}]"
+hitung 25 kali 48 dong kak,di_luar_topik,test,di_luar_topik-25,[]
+assalamu'alaikum wr wb lho,sapaan,test,sapaan-34,[]
+kasih tau takaran wortel buat minyak cabai hong you,tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""wortel"", ""start"": 18, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""minyak cabai hong you"", ""start"": 30, ""end"": 51}]"
+helo,sapaan,test,sapaan-26,[]
+"chef, mayones, oregano kering, tepung sagu, rebung, creme fraiche, enaknya dimasak apa min",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""mayones"", ""start"": 6, ""end"": 13}, {""entity"": ""bahan"", ""value"": ""oregano kering"", ""start"": 15, ""end"": 29}, {""entity"": ""bahan"", ""value"": ""tepung sagu"", ""start"": 31, ""end"": 42}, {""entity"": ""bahan"", ""value"": ""rebung"", ""start"": 44, ""end"": 50}, {""entity"": ""bahan"", ""value"": ""creme fraiche"", ""start"": 52, ""end"": 65}]"
+hmm mulai dari mana ya,bantuan,test,bantuan-42,[]
+kamsia gan,terima_kasih,test,terima_kasih-34,[]
+"permisi, saya perlu menyiapkan apa untuk sate padang",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""sate padang"", ""start"": 41, ""end"": 52}]"
+hmm tolong bantu saya memahami aplikasinya dong kak,bantuan,test,bantuan-21,[]
+"min, langkah-langkah membuat ayam bawang filipina dengan wortel panggang kentang tumbuk dong",tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""ayam bawang filipina dengan wortel panggang kentang tumbuk"", ""start"": 29, ""end"": 87}]"
+eh subtitusi mayones yg halal kak,cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""mayones"", ""start"": 13, ""end"": 20}]"
+"permisi, mau bikin nasi goreng udang nih please",cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""nasi goreng udang"", ""start"": 19, ""end"": 36}]"
+"oh mau tidur dulu, dadah kakak",pamit,test,pamit-32,[]
+"wah membantu sekali, trimakasih nih",terima_kasih,test,terima_kasih-41,[]
+"maaf, lagi diet cuka balsamic, minta resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cuka balsamic"", ""start"": 16, ""end"": 29}]"
+"permisi, mau lihat resep untuk gulai nangka yaa",cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""gulai nangka"", ""start"": 31, ""end"": 43}]"
+"min, subtitusi paprika yang halal ya",cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""paprika"", ""start"": 15, ""end"": 22}]"
+"chef, gak ada kacang panjang, pakai apa ya deh",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""kacang panjang"", ""start"": 14, ""end"": 28}]"
+"halo, carikan makanan khas canada please",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""canada"", ""start"": 27, ""end"": 33}]"
+makasih bantuannya chef ya min,terima_kasih,test,terima_kasih-43,[]
+"maaf, lagi diet keju mozzarella, minta resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""keju mozzarella"", ""start"": 16, ""end"": 31}]"
+"min, nuhun ah",terima_kasih,test,terima_kasih-23,[]
+harus masukin cuka anggur merah berapa ke pai ayam ham dan daun bawang please,tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""cuka anggur merah"", ""start"": 14, ""end"": 31}, {""entity"": ""nama_resep"", ""value"": ""pai ayam ham dan daun bawang"", ""start"": 42, ""end"": 70}]"
+eh kuliner khas portugal resepnya mana yaa,cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""portugal"", ""start"": 16, ""end"": 24}]"
+"min, rekomendasikan masakan tanpa pala",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""pala"", ""start"": 34, ""end"": 38}]"
+"halo, pengganti yang pas utk cokelat hitam",cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""cokelat hitam"", ""start"": 29, ""end"": 42}]"
+"hmm wah membantu sekali, trimakasih kakak",terima_kasih,test,terima_kasih-41,[]
+saya off dulu yaa,pamit,test,pamit-22,[]
+langkah-langkah membuat mi bancir kak,tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""mi bancir"", ""start"": 24, ""end"": 33}]"
+saya off dulu ya min,pamit,test,pamit-22,[]
+"min, vada pav burger india, ada resepnya kan kak",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""vada pav burger india"", ""start"": 5, ""end"": 26}]"
+"maaf, rekomendasi masakan amerika dong",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""amerika"", ""start"": 26, ""end"": 33}]"
+"maaf, ayam goreng sulawesi, ada resepnya kan kak",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""ayam goreng sulawesi"", ""start"": 6, ""end"": 26}]"
+hmm selamat pagi sis,sapaan,test,sapaan-03,[]
+"maaf, bisa rekomendasiin masakan pakai minyak cabai, kencur, saus sriracha, kacang hijau gak nih",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""minyak cabai"", ""start"": 39, ""end"": 51}, {""entity"": ""bahan"", ""value"": ""kencur"", ""start"": 53, ""end"": 59}, {""entity"": ""bahan"", ""value"": ""saus sriracha"", ""start"": 61, ""end"": 74}, {""entity"": ""bahan"", ""value"": ""kacang hijau"", ""start"": 76, ""end"": 88}]"
+"eh sy alergi kulit lemon, rekomendasikan resep ya",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kulit lemon"", ""start"": 13, ""end"": 24}]"
+oh tiket konser dijual di mana min,di_luar_topik,test,di_luar_topik-69,[]
+oh tampilkan menu bantuan sis,bantuan,test,bantuan-31,[]
+"tidak ada jagung di warung, gantinya yaa",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""jagung"", ""start"": 10, ""end"": 16}]"
+"min, kasih saran masakan buat keju cheddar please",rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""keju cheddar"", ""start"": 30, ""end"": 42}]"
+langkah-langkah membuat ayam madu balsamic dengan brokoli dan kentang goreng renyah ya,tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""ayam madu balsamic dengan brokoli dan kentang goreng renyah"", ""start"": 24, ""end"": 83}]"
+saya pamit dulu ya kak,pamit,test,pamit-05,[]
+eh ada resep bihun goreng thailand pad wun sen gak nih?,cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""bihun goreng thailand pad wun sen"", ""start"": 13, ""end"": 46}]"
+kasih tau takaran baking powder buat peta vegan tahu nih,tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""baking powder"", ""start"": 18, ""end"": 31}, {""entity"": ""nama_resep"", ""value"": ""peta vegan tahu"", ""start"": 37, ""end"": 52}]"
+"min, dosis biji mustard pada pani puri dong",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""biji mustard"", ""start"": 11, ""end"": 23}, {""entity"": ""nama_resep"", ""value"": ""pani puri"", ""start"": 29, ""end"": 38}]"
+cara menggunakan bot ini please,bantuan,test,bantuan-27,[]
+eh apa saja layananmu please,bantuan,test,bantuan-39,[]
+"kasih saran masakan buat kunyit bubuk, marjoram, keju mozzarella!",rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""kunyit bubuk"", ""start"": 25, ""end"": 37}, {""entity"": ""bahan"", ""value"": ""marjoram"", ""start"": 39, ""end"": 47}, {""entity"": ""bahan"", ""value"": ""keju mozzarella"", ""start"": 49, ""end"": 64}]"
+eh berapa ml atau gram kacang garbanzo buat es teler,tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""kacang garbanzo"", ""start"": 23, ""end"": 38}, {""entity"": ""nama_resep"", ""value"": ""es teler"", ""start"": 44, ""end"": 52}]"
+"maaf, kasih tau takaran nanas buat daging sapi panggang min",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""nanas"", ""start"": 24, ""end"": 29}, {""entity"": ""nama_resep"", ""value"": ""daging sapi panggang"", ""start"": 35, ""end"": 55}]"
+daftar bahan gordon ramsays tikka masala dong,tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""gordon ramsays tikka masala"", ""start"": 13, ""end"": 40}]"
+"pengen banget makan ayam gulai, kasih resepnya",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""ayam gulai"", ""start"": 20, ""end"": 30}]"
+hai hai yaa,sapaan,test,sapaan-28,[]
+"chef, kasih tutorial pakai chatbot ya kak",bantuan,test,bantuan-38,[]
+"gak ada kaldu sapi, pakai apa ya dong",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""kaldu sapi"", ""start"": 8, ""end"": 18}]"
+eh kasih tutorial pakai chatbot,bantuan,test,bantuan-38,[]
+"permisi, carikan makanan khas kroasia ya",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""kroasia"", ""start"": 30, ""end"": 37}]"
+eh kamu sudah menikah belum min,di_luar_topik,test,di_luar_topik-23,[]
+koleksi resep mesir,cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""mesir"", ""start"": 14, ""end"": 19}]"
+eh nuhun kakak,terima_kasih,test,terima_kasih-23,[]
+"halo, daftar bhn sup ikan italia buridda liguria dong deh",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""sup ikan italia buridda liguria"", ""start"": 17, ""end"": 48}]"
+hmm trims sis,terima_kasih,test,terima_kasih-06,[]
+"min, terimakasih udah membantu ya kak",terima_kasih,test,terima_kasih-16,[]
+"min, mau tidur dulu, dadah sih",pamit,test,pamit-32,[]
+eh bisa ganti umbi adas pakai apa,cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""umbi adas"", ""start"": 14, ""end"": 23}]"
+kuliner khas belanda resepnya mana dong,cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""belanda"", ""start"": 13, ""end"": 20}]"
+apa saja bahan kerang dalam anggur putih dan bawang putih?,tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""kerang dalam anggur putih dan bawang putih"", ""start"": 15, ""end"": 57}]"
+hmm dah ya ya kak,pamit,test,pamit-29,[]
+"chef, alternatif untuk kacang panjang deh",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""kacang panjang"", ""start"": 23, ""end"": 37}]"
+bumbu chinjao rosu apa saja,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""chinjao rosu"", ""start"": 6, ""end"": 18}]"
+"min, harus masukin arak beras berapa ke resep mudah iga sapi panggang bbq korea manis gurih kal please",tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""arak beras"", ""start"": 19, ""end"": 29}, {""entity"": ""nama_resep"", ""value"": ""resep mudah iga sapi panggang bbq korea manis gurih kal"", ""start"": 40, ""end"": 95}]"
+langkah-langkah membuat iwak pakasam deh,tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""iwak pakasam"", ""start"": 24, ""end"": 36}]"
+"halo, subtitusi roti tawar yang halal deh",cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""roti tawar"", ""start"": 16, ""end"": 26}]"
+"chef, marjoram, anggur sherry, bunga lawang, kulit pangsit, almond, enaknya dimasak apa deh",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""marjoram"", ""start"": 6, ""end"": 14}, {""entity"": ""bahan"", ""value"": ""anggur sherry"", ""start"": 16, ""end"": 29}, {""entity"": ""bahan"", ""value"": ""bunga lawang"", ""start"": 31, ""end"": 43}, {""entity"": ""bahan"", ""value"": ""kulit pangsit"", ""start"": 45, ""end"": 58}, {""entity"": ""bahan"", ""value"": ""almond"", ""start"": 60, ""end"": 66}]"
+eh mau bikin pancake bawang hijau nih deh,cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""pancake bawang hijau"", ""start"": 13, ""end"": 33}]"
+helo ya,sapaan,test,sapaan-26,[]
+"halo, minta resep yang gak pake beras please",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""beras"", ""start"": 32, ""end"": 37}]"
+"ada daun bawang, saus pedas dan almond bubuk di dapur, masak apa hari ini please",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""daun bawang"", ""start"": 4, ""end"": 15}, {""entity"": ""bahan"", ""value"": ""saus pedas"", ""start"": 17, ""end"": 27}, {""entity"": ""bahan"", ""value"": ""almond bubuk"", ""start"": 32, ""end"": 44}]"
+oh apa aja layananmu dong,bantuan,test,bantuan-39,[]
+perintah apa saja yg tersedia yaa kak,bantuan,test,bantuan-12,[]
+"pengen banget makan cara membuat dan menggulung sushi, kasih resepnya yaa",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""cara membuat dan menggulung sushi"", ""start"": 20, ""end"": 53}]"
+hatur nuhun bro,terima_kasih,test,terima_kasih-14,[]
+eh apa langkah pertama membuat tom kha gai yaa,tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""tom kha gai"", ""start"": 31, ""end"": 42}]"
+tolong set alram jam enam sis,di_luar_topik,test,di_luar_topik-28,[]
+"kak, resepnya mi szechuan dan dan mana",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""mi szechuan dan dan"", ""start"": 14, ""end"": 33}]"
+gue mau tahu cara masak salad caesar klasik yaa,tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""salad caesar klasik"", ""start"": 24, ""end"": 43}]"
+eh trims.,terima_kasih,test,terima_kasih-06,[]
+kamsia min,terima_kasih,test,terima_kasih-34,[]
+"ada dashi di dapur, masak apa hari ini yaa",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""dashi"", ""start"": 4, ""end"": 9}]"
+pengganti yang pas untuk keju manchego dong,cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""keju manchego"", ""start"": 25, ""end"": 38}]"
+"chef, terimakasih sudah membantu hehe",terima_kasih,test,terima_kasih-16,[]
+eh kirim resep crab rangoon ya,cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""crab rangoon"", ""start"": 15, ""end"": 27}]"
+"min, kasih tutorial pakai chatbot min",bantuan,test,bantuan-38,[]
+"kak, saya perlu menyiapkan apa unutk ayam kung pao",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""ayam kung pao"", ""start"": 37, ""end"": 50}]"
+"permisi, subtitusi minyak wijen hitam yang halal yaa",cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""minyak wijen hitam"", ""start"": 19, ""end"": 37}]"
+"daun salam, santan encer dan selai aprikot, enaknya dimasak apa.",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""daun salam"", ""start"": 0, ""end"": 10}, {""entity"": ""bahan"", ""value"": ""santan encer"", ""start"": 12, ""end"": 24}, {""entity"": ""bahan"", ""value"": ""selai aprikot"", ""start"": 29, ""end"": 42}]"
+"bisa rekomendasiin masakan pakai santan, kapulaga, daun kunyit gak deh",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""santan"", ""start"": 33, ""end"": 39}, {""entity"": ""bahan"", ""value"": ""kapulaga"", ""start"": 41, ""end"": 49}, {""entity"": ""bahan"", ""value"": ""daun kunyit"", ""start"": 51, ""end"": 62}]"
+"wah membantu sekali, trimakasih",terima_kasih,test,terima_kasih-41,[]
+"permisi, ga ada kaldu sapi di warung, gantinya",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""kaldu sapi"", ""start"": 16, ""end"": 26}]"
+eh dosis bacon pada sate lilit dong,tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""bacon"", ""start"": 9, ""end"": 14}, {""entity"": ""nama_resep"", ""value"": ""sate lilit"", ""start"": 20, ""end"": 30}]"
+"min, makasih bantuannya chef dong kak",terima_kasih,test,terima_kasih-43,[]
+cara menggunakan bot ini hehe,bantuan,test,bantuan-27,[]
+cara masak ayam tikka masala dong min,tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""ayam tikka masala"", ""start"": 11, ""end"": 28}]"
+hindari cengkeh dalam rekomendasi deh,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cengkeh"", ""start"": 8, ""end"": 15}]"
+trims deh,terima_kasih,test,terima_kasih-06,[]
+"hmm wah membantu sekali, trimakasih bro",terima_kasih,test,terima_kasih-41,[]
+"min, cara masak brioche dong nih",tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""brioche"", ""start"": 16, ""end"": 23}]"
+"min, koleksi resep meksiko dong",cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""meksiko"", ""start"": 19, ""end"": 26}]"
+"kak, mau coba kuliner italia deh",cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""italia"", ""start"": 22, ""end"": 28}]"
+"maaf, kuantitas daun salam untuk membuat sandwich makaroni dan keju panggang nih",tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""daun salam"", ""start"": 16, ""end"": 26}, {""entity"": ""nama_resep"", ""value"": ""sandwich makaroni dan keju panggang"", ""start"": 41, ""end"": 76}]"
+bumbu babi panggang ala portugis sate babi panggang apa saja nih,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""babi panggang ala portugis sate babi panggang"", ""start"": 6, ""end"": 51}]"
+hai dapur,sapaan,test,sapaan-45,[]
+"permisi, mau lihat rseep untuk cabrito kambing dan saus merah please",cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""cabrito kambing dan saus merah"", ""start"": 31, ""end"": 61}]"
+"permisi, ada biji wijen, pisang, kunyit, daun pandan di dapur, masak apa hari ini deh",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""biji wijen"", ""start"": 13, ""end"": 23}, {""entity"": ""bahan"", ""value"": ""pisang"", ""start"": 25, ""end"": 31}, {""entity"": ""bahan"", ""value"": ""kunyit"", ""start"": 33, ""end"": 39}, {""entity"": ""bahan"", ""value"": ""daun pandan"", ""start"": 41, ""end"": 52}]"
+"maaf, instruksi memasak julia childs cherry clafoutis?",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""julia childs cherry clafoutis"", ""start"": 24, ""end"": 53}]"
+"maaf, resepnya ayam korea pedas mana min",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""ayam korea pedas"", ""start"": 15, ""end"": 31}]"
+saya off dulu dong kak,pamit,test,pamit-22,[]
+tampilkan menu bantuan gan,bantuan,test,bantuan-31,[]
+"halo, insrtuksi memasak sekoteng ya",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""sekoteng"", ""start"": 24, ""end"": 32}]"
+hitung 25 kali 48 nih,di_luar_topik,test,di_luar_topik-25,[]
+"kak, tidak ada lemon di warung, gantinya deh",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""lemon"", ""start"": 15, ""end"": 20}]"
+"min, cara masak rawon daging sapi dong ya",tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""rawon daging sapi"", ""start"": 16, ""end"": 33}]"
+langakh-langkah membuat fudge india burfi a la yamuna nih,tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""fudge india burfi a la yamuna"", ""start"": 24, ""end"": 53}]"
+"halo, kirim resep baingan bharta ya",cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""baingan bharta"", ""start"": 18, ""end"": 32}]"
+"halo, rekomendasikan resep dari jahe dan bawang bombay nih",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""jahe"", ""start"": 32, ""end"": 36}, {""entity"": ""bahan"", ""value"": ""bawang bombay"", ""start"": 41, ""end"": 54}]"
+"kak, mau bikin sup kubis shchi nih kak",cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""sup kubis shchi"", ""start"": 15, ""end"": 30}]"
+tolong set alarm jam enam ya min,di_luar_topik,test,di_luar_topik-28,[]
+tampilkan menu bantuan ah,bantuan,test,bantuan-31,[]
+mulai dari mana ya kak,bantuan,test,bantuan-42,[]
+"gak ada saffron, pakai apa ya nih",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""saffron"", ""start"": 8, ""end"": 15}]"
+putar video kucing hehe,di_luar_topik,test,di_luar_topik-39,[]
+"permisi, rekomenadsikan resep dari bunga lawang, putih telur, almond bubuk, kacang merah",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""bunga lawang"", ""start"": 35, ""end"": 47}, {""entity"": ""bahan"", ""value"": ""putih telur"", ""start"": 49, ""end"": 60}, {""entity"": ""bahan"", ""value"": ""almond bubuk"", ""start"": 62, ""end"": 74}, {""entity"": ""bahan"", ""value"": ""kacang merah"", ""start"": 76, ""end"": 88}]"
+"min, uurtan masak batata vada bola kentang dengan kulit tepung gram gimana min",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""batata vada bola kentang dengan kulit tepung gram"", ""start"": 18, ""end"": 67}]"
+"permisi, reesp autnetik yunani yaa",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""yunani"", ""start"": 24, ""end"": 30}]"
+oh nuhun ya min,terima_kasih,test,terima_kasih-23,[]
+"halo, bisa ganti ragi pakai apa min",cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""ragi"", ""start"": 17, ""end"": 21}]"
+"min, aku pamit dulu kak",pamit,test,pamit-05,[]
+"kak, selamat pagi hehe",sapaan,test,sapaan-03,[]
+"halo, bisa rekomendasiin masakan pakai sawi putih, ayam kampung, cuka balsamic dan ekstrak almond gak.",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""sawi putih"", ""start"": 39, ""end"": 49}, {""entity"": ""bahan"", ""value"": ""ayam kampung"", ""start"": 51, ""end"": 63}, {""entity"": ""bahan"", ""value"": ""cuka balsamic"", ""start"": 65, ""end"": 78}, {""entity"": ""bahan"", ""value"": ""ekstrak almond"", ""start"": 83, ""end"": 97}]"
+bahan-bahan buat membuat omelet sushi tamago yaki apa aja please,tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""omelet sushi tamago yaki"", ""start"": 25, ""end"": 49}]"
+dah ya gan,pamit,test,pamit-29,[]
+cara menggunakan bot ini gan,bantuan,test,bantuan-27,[]
+hindari cabai rawit merah dalam rekomendasi kak,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cabai rawit merah"", ""start"": 8, ""end"": 25}]"
+eh cara masak ham kampung peru terbaik dong min,tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""ham kampung peru terbaik"", ""start"": 14, ""end"": 38}]"
+"chef, saya alergi kacang pistachio, rekomendasikan resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kacang pistachio"", ""start"": 18, ""end"": 34}]"
+harus masukin lada hitam berapa ke churros please,tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""lada hitam"", ""start"": 14, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""churros"", ""start"": 35, ""end"": 42}]"
+tlg bantu saya memahami aplikasinya dong kak,bantuan,test,bantuan-21,[]
+"min, pengganti yg pas untuk anggur merah?",cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""anggur merah"", ""start"": 28, ""end"": 40}]"
+"chef, rekomendasikan masakan tanpa kunyit yaa",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kunyit"", ""start"": 35, ""end"": 41}]"
+"chef, apa aja layananmu ah",bantuan,test,bantuan-39,[]
+"permisi, koleksi resep indonesia",cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""indonesia"", ""start"": 23, ""end"": 32}]"
+"saya alergi cabai merah kering, rekomendasikan resep kak",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cabai merah kering"", ""start"": 12, ""end"": 30}]"
+hatur nuhun lho,terima_kasih,test,terima_kasih-14,[]
+"chef, selamat pagi ya min",sapaan,test,sapaan-03,[]
+"min, selamat pagi ya min",sapaan,test,sapaan-03,[]
+kuantitas tepung kacang chickpea untuk membuat kue gulung swiss natal atau bayi yesus yang dibungkus kak,tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""tepung kacang chickpea"", ""start"": 10, ""end"": 32}, {""entity"": ""nama_resep"", ""value"": ""kue gulung swiss natal atau bayi yesus yang dibungkus"", ""start"": 47, ""end"": 100}]"
+eh assalamu'alaikum wr wb ya kak,sapaan,test,sapaan-34,[]
+"permisi, sebutkan bhn katsudon jepang ya",tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""katsudon jepang"", ""start"": 22, ""end"": 37}]"
+eh apa langkah pertama membuat pasta tandoori,tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""pasta tandoori"", ""start"": 31, ""end"": 45}]"
+helo deh,sapaan,test,sapaan-26,[]
+oh apa saja layananmu ya,bantuan,test,bantuan-39,[]
+"min, berapa ml atau gram air buat pani puri dong",tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""air"", ""start"": 25, ""end"": 28}, {""entity"": ""nama_resep"", ""value"": ""pani puri"", ""start"": 34, ""end"": 43}]"
+"maaf, resep autentik irlandia yaa",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""irlandia"", ""start"": 21, ""end"": 29}]"
+mau lihat resep buat salad valencia please,cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""salad valencia"", ""start"": 21, ""end"": 35}]"
+eh trims ya,terima_kasih,test,terima_kasih-06,[]
+nuhun lho,terima_kasih,test,terima_kasih-23,[]
+"kak, daftar bahan stroberi romanoff dong",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""stroberi romanoff"", ""start"": 18, ""end"": 35}]"
+"aku mau masak dulu, bye ya",pamit,test,pamit-13,[]
+"maaf, pengganti yang pas buat spaghetti kak",cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""spaghetti"", ""start"": 30, ""end"": 39}]"
+"chef, wah membantu sekali, trimakasih yaa",terima_kasih,test,terima_kasih-41,[]
+harus masukin kacang pistachio berapa ke sate rembiga,tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""kacang pistachio"", ""start"": 14, ""end"": 30}, {""entity"": ""nama_resep"", ""value"": ""sate rembiga"", ""start"": 41, ""end"": 53}]"
+"chef, mulai dari mana ya gan",bantuan,test,bantuan-42,[]
+selamat pagi nih,sapaan,test,sapaan-03,[]
+hmm kamsia ya,terima_kasih,test,terima_kasih-34,[]
+"kak, tolong bantu saya memahami aplikasinya nih",bantuan,test,bantuan-21,[]
+"maaf, carikan makanan khas filipina kak",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""filipina"", ""start"": 27, ""end"": 35}]"
+"min, putar video kucing sih",di_luar_topik,test,di_luar_topik-39,[]
+"chef, helo yaa kak",sapaan,test,sapaan-26,[]
+carikan makanan khas spanyol,cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""spanyol"", ""start"": 21, ""end"": 28}]"
+pesan taksi sekarang kak,di_luar_topik,test,di_luar_topik-70,[]
+oh helo gan,sapaan,test,sapaan-26,[]
+"maaf, banyaknya air jeruk di teh es thailand please",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""air jeruk"", ""start"": 16, ""end"": 25}, {""entity"": ""nama_resep"", ""value"": ""teh es thailand"", ""start"": 29, ""end"": 44}]"
+oh cara menggunakan bot ini,bantuan,test,bantuan-27,[]
+bumbu taco ikan el reys apa saja dong,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""taco ikan el reys"", ""start"": 6, ""end"": 23}]"
+oh tampilkan menu bantuan,bantuan,test,bantuan-31,[]
+"maaf, instruksi memasak cannoli dong",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""cannoli"", ""start"": 24, ""end"": 31}]"
+hmm cara menggunakan bot ini,bantuan,test,bantuan-27,[]
+"kak, bisa rekomendasiin masakan pakai daun pandan, brandy, oregano kering, kuning telur dan kayu manis bubuk gak",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""daun pandan"", ""start"": 38, ""end"": 49}, {""entity"": ""bahan"", ""value"": ""brandy"", ""start"": 51, ""end"": 57}, {""entity"": ""bahan"", ""value"": ""oregano kering"", ""start"": 59, ""end"": 73}, {""entity"": ""bahan"", ""value"": ""kuning telur"", ""start"": 75, ""end"": 87}, {""entity"": ""bahan"", ""value"": ""kayu manis bubuk"", ""start"": 92, ""end"": 108}]"
+cara masak daging sapi rebus dengan cabai dong kak,tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""daging sapi rebus dengan cabai"", ""start"": 11, ""end"": 41}]"
+"min, apa ibu kota australia",di_luar_topik,test,di_luar_topik-46,[]
+"wah membantu sekali, trimakasih yaa",terima_kasih,test,terima_kasih-41,[]
+"permisi, mau bikin ramen perut babi nih nih",cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""ramen perut babi"", ""start"": 19, ""end"": 35}]"
+"min, rekomendasikan masakan tanpa pasta asam jawa dong",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""pasta asam jawa"", ""start"": 34, ""end"": 49}]"
+"kak, terimakasih sudah membantu dong",terima_kasih,test,terima_kasih-16,[]
+"kak, kirim resep goulash tradisional kroasia ya yaa",cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""goulash tradisional kroasia"", ""start"": 17, ""end"": 44}]"
+oh kamu sudah menikah belum kak,di_luar_topik,test,di_luar_topik-23,[]
+rekomendasikan masakan tanpa sosis chorizo dong,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""sosis chorizo"", ""start"": 29, ""end"": 42}]"
+"permisi, bhn-bhn buat membuat yakisoba apa aja yaa",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""yakisoba"", ""start"": 30, ""end"": 38}]"
+kenapa langit berwarna biru kak,di_luar_topik,test,di_luar_topik-40,[]
+"chef, kamsia hehe",terima_kasih,test,terima_kasih-34,[]
+"permisi, filter tanpa tomat plum deh",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""tomat plum"", ""start"": 22, ""end"": 32}]"
+"chef, instruksi memasak pernil daging bahu babi puerto rico",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""pernil daging bahu babi puerto rico"", ""start"": 24, ""end"": 59}]"
+bahan-bahan buat membuat nasi campur bali apa aja deh,tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""nasi campur bali"", ""start"": 25, ""end"": 41}]"
+"chef, berapa ml atau gram kecap asin buat sosis renyah dan sayuran hijau nih",tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""kecap asin"", ""start"": 26, ""end"": 36}, {""entity"": ""nama_resep"", ""value"": ""sosis renyah dan sayuran hijau"", ""start"": 42, ""end"": 72}]"
+"permisi, alternatif untuk cabai rawit merah nih",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""cabai rawit merah"", ""start"": 26, ""end"": 43}]"
+jam berapa sekarang dong,di_luar_topik,test,di_luar_topik-05,[]
+halo min,sapaan,test,sapaan-00,[]
+hai hai,sapaan,test,sapaan-28,[]
+subtitusi serpihan cabai yang halal deh,cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""serpihan cabai"", ""start"": 10, ""end"": 24}]"
+"maaf, kasih tau takaran selai aprikot buat salad mozzato alias caprese yaa",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""selai aprikot"", ""start"": 24, ""end"": 37}, {""entity"": ""nama_resep"", ""value"": ""salad mozzato alias caprese"", ""start"": 43, ""end"": 70}]"
+eh apa saja bahan dal chilla dari chai chaat chutney kak?,tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""dal chilla dari chai chaat chutney"", ""start"": 18, ""end"": 52}]"
+"min, tolong bantu saya memahami aplikasinya dong kak",bantuan,test,bantuan-21,[]
+perintah apa aja yang tersedia sis,bantuan,test,bantuan-12,[]
+"halo, kuantitas daging domba utk membuat kentang gratin dengan ayam yaa",tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""daging domba"", ""start"": 16, ""end"": 28}, {""entity"": ""nama_resep"", ""value"": ""kentang gratin dengan ayam"", ""start"": 41, ""end"": 67}]"
+eh pesan taksi sekarang sis,di_luar_topik,test,di_luar_topik-70,[]
+eh tampilkan menu bantuan nih,bantuan,test,bantuan-31,[]
+"halo, filter tanpa cengkeh bubuk",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cengkeh bubuk"", ""start"": 19, ""end"": 32}]"
+"min, lagi diet mentega, minta resep dong",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""mentega"", ""start"": 15, ""end"": 22}]"
+"permisi, kemangi, tauge, brokoli, minyak kacang dan kismis, enaknya dimasak apa kak",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""kemangi"", ""start"": 9, ""end"": 16}, {""entity"": ""bahan"", ""value"": ""tauge"", ""start"": 18, ""end"": 23}, {""entity"": ""bahan"", ""value"": ""brokoli"", ""start"": 25, ""end"": 32}, {""entity"": ""bahan"", ""value"": ""minyak kacang"", ""start"": 34, ""end"": 47}, {""entity"": ""bahan"", ""value"": ""kismis"", ""start"": 52, ""end"": 58}]"
+"kak, nuhun gan",terima_kasih,test,terima_kasih-23,[]
+"min, tampilkan menu bantuan yaa kak",bantuan,test,bantuan-31,[]
+"maaf, minta resep yang gak pake marjoram?",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""marjoram"", ""start"": 32, ""end"": 40}]"
+"eh saya alergi brokoli, rekomendasikan resep nih",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""brokoli"", ""start"": 15, ""end"": 22}]"
+"permisi, tidak ada alpukat di warung, gantinya dong",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""alpukat"", ""start"": 19, ""end"": 26}]"
+kirim resep babi panggang cina char siu ya,cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""babi panggang cina char siu"", ""start"": 12, ""end"": 39}]"
+"min, makasih bantuannya chef",terima_kasih,test,terima_kasih-43,[]
+"permisi, masak apa ya kalau bahannya yogurt, air lemon, kerang, tepung jagung dan kacang polong ya",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""yogurt"", ""start"": 37, ""end"": 43}, {""entity"": ""bahan"", ""value"": ""air lemon"", ""start"": 45, ""end"": 54}, {""entity"": ""bahan"", ""value"": ""kerang"", ""start"": 56, ""end"": 62}, {""entity"": ""bahan"", ""value"": ""tepung jagung"", ""start"": 64, ""end"": 77}, {""entity"": ""bahan"", ""value"": ""kacang polong"", ""start"": 82, ""end"": 95}]"
+berapa ml atau gram zucchini buat souvlaki daging domba dan lemon ya,tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""zucchini"", ""start"": 20, ""end"": 28}, {""entity"": ""nama_resep"", ""value"": ""souvlaki daging domba dan lemon"", ""start"": 34, ""end"": 65}]"
+"permisi, filter tanpa bayam please",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""bayam"", ""start"": 22, ""end"": 27}]"
+"min, kasih tutorial pakai chatbot lho",bantuan,test,bantuan-38,[]
+"min, mulai dari mana ya bro",bantuan,test,bantuan-42,[]
+"chef, mau tidur dulu, dadah lho",pamit,test,pamit-32,[]
+banyaknya minyak kacang di beras hayashi please,tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""minyak kacang"", ""start"": 10, ""end"": 23}, {""entity"": ""nama_resep"", ""value"": ""beras hayashi"", ""start"": 27, ""end"": 40}]"
+"maaf, resep autentik amerika",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""amerika"", ""start"": 21, ""end"": 28}]"
+kamu sudah menikah belum ya kak,di_luar_topik,test,di_luar_topik-23,[]
+eh apa saja layananmu yaa kak,bantuan,test,bantuan-39,[]
+"maaf, pengganti yang pas untuk keju feta",cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""keju feta"", ""start"": 31, ""end"": 40}]"
+perintah apa aja yg tersedia sih,bantuan,test,bantuan-12,[]
+"permisi, langkah-langkah membuat salmorejo tanpa roti",tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""salmorejo tanpa roti"", ""start"": 33, ""end"": 53}]"
+"kak, aku mau masak dulu, bye",pamit,test,pamit-13,[]
+"halo, resepnya saus celup tentsuyu adonan tempura terbaik mana kak",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""saus celup tentsuyu adonan tempura terbaik"", ""start"": 15, ""end"": 57}]"
+oh kasih tutorial pakai chatbot bro,bantuan,test,bantuan-38,[]
+resepnya nasi dengan hiasan teh hijau ocha zuke mana yaa,cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""nasi dengan hiasan teh hijau ocha zuke"", ""start"": 9, ""end"": 47}]"
+sebutkan bahan ayam rica-rica manado kak,tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""ayam rica-rica manado"", ""start"": 15, ""end"": 36}]"
+saya perlu menyiapkan apa untuk tom kha gai ya,tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""tom kha gai"", ""start"": 32, ""end"": 43}]"
+hindari pala dalam rekomendasi kak,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""pala"", ""start"": 8, ""end"": 12}]"
+"kak, kue tart custard portugis, ada resepnya kan kak",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""kue tart custard portugis"", ""start"": 5, ""end"": 30}]"
+eh see you sis,pamit,test,pamit-11,[]
+aku off dulu,pamit,test,pamit-22,[]
+"kak, rekomendasi masakan india kak",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""india"", ""start"": 25, ""end"": 30}]"
+"wah membantu sekali, trimakasih kak",terima_kasih,test,terima_kasih-41,[]
+hai hai min,sapaan,test,sapaan-28,[]
+kolkesi resep italia deh,cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""italia"", ""start"": 14, ""end"": 20}]"
+"lagi diet sake, minta resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""sake"", ""start"": 10, ""end"": 14}]"
+urutan masak couscous ayam gmn deh,tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""couscous ayam"", ""start"": 13, ""end"": 26}]"
+perintah apa saja yang tersedia sih,bantuan,test,bantuan-12,[]
+filter tanpa cengkeh bubuk?,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cengkeh bubuk"", ""start"": 13, ""end"": 26}]"
+hmm kamsia nih,terima_kasih,test,terima_kasih-34,[]
+alternatif untuk gochujang ya,cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""gochujang"", ""start"": 17, ""end"": 26}]"
+"min, resepnya golabki gulungan kubis mana",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""golabki gulungan kubis"", ""start"": 14, ""end"": 36}]"
+"min, lagi diet paprika bubuk, minta resep nih",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""paprika bubuk"", ""start"": 15, ""end"": 28}]"
+"kak, saya perlu menyiapkan apa buat yaki udon ya",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""yaki udon"", ""start"": 36, ""end"": 45}]"
+eh harus masukin zucchini berapa ke kue pastri sarapan buah dan krim keju yaa,tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""zucchini"", ""start"": 17, ""end"": 25}, {""entity"": ""nama_resep"", ""value"": ""kue pastri sarapan buah dan krim keju"", ""start"": 36, ""end"": 73}]"
+"min, resepnya carbonade flamande flemish beef and beer stew casserole mana ya",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""carbonade flamande flemish beef and beer stew casserole"", ""start"": 14, ""end"": 69}]"
+kuliner khas italia resenpya mana,cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""italia"", ""start"": 13, ""end"": 19}]"
+"min, filter tanpa kemiri dong",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kemiri"", ""start"": 18, ""end"": 24}]"
+oh tlg set alarm jam enam dong,di_luar_topik,test,di_luar_topik-28,[]
+"min, daftar bahan kue parkin dong",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""kue parkin"", ""start"": 18, ""end"": 28}]"
+oh putar video kucing ya,di_luar_topik,test,di_luar_topik-39,[]
+eh nuhun lho,terima_kasih,test,terima_kasih-23,[]
+pengganti yang pas untuk cabai merah keriting please,cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""cabai merah keriting"", ""start"": 25, ""end"": 45}]"
+hitung 25 kali 48 kakak,di_luar_topik,test,di_luar_topik-25,[]
+"maaf, rekomendasikan resep dari jahe bubuk, keju ricotta, bunga lawang sama mustard",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""jahe bubuk"", ""start"": 32, ""end"": 42}, {""entity"": ""bahan"", ""value"": ""keju ricotta"", ""start"": 44, ""end"": 56}, {""entity"": ""bahan"", ""value"": ""bunga lawang"", ""start"": 58, ""end"": 70}, {""entity"": ""bahan"", ""value"": ""mustard"", ""start"": 76, ""end"": 83}]"
+selamat pagi kak,sapaan,test,sapaan-03,[]
+"maaf, ada resep roti pan de jamon ham gak?",cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""roti pan de jamon ham"", ""start"": 16, ""end"": 37}]"
+instruksi memasak ratatouille pasar petani min,tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""ratatouille pasar petani"", ""start"": 18, ""end"": 42}]"
+bahan-bahan untuk membuat kari ayam katsu apa aja,tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""kari ayam katsu"", ""start"": 26, ""end"": 41}]"
+eh subtitusi putih telur yang halal ya,cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""putih telur"", ""start"": 13, ""end"": 24}]"
+hai selamat datang yaa,sapaan,test,sapaan-23,[]
+"min, banyaknya susu kental manis di raita yogurt mentimun ya",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""susu kental manis"", ""start"": 15, ""end"": 32}, {""entity"": ""nama_resep"", ""value"": ""raita yogurt mentimun"", ""start"": 36, ""end"": 57}]"
+hitung 25 kali 48 ya min,di_luar_topik,test,di_luar_topik-25,[]
+"halo, kuliner khas polandia resepnya mana",cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""polandia"", ""start"": 19, ""end"": 27}]"
+"min, saya pamit dulu sih",pamit,test,pamit-05,[]
+"kak, tiket konser dijual di mana bro",di_luar_topik,test,di_luar_topik-69,[]
+mau coba kuliner ukraina,cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""ukraina"", ""start"": 17, ""end"": 24}]"
+eh apa langkah pertama membuat kue cucur min,tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""kue cucur"", ""start"": 31, ""end"": 40}]"
+"kak, saya alergi nanas, rekomenadsikan resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""nanas"", ""start"": 17, ""end"": 22}]"
+"masak apa ya kalau bhaannya saus hoisin, baking powder kak",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""saus hoisin"", ""start"": 28, ""end"": 39}, {""entity"": ""bahan"", ""value"": ""baking powder"", ""start"": 41, ""end"": 54}]"
+"saya alergi tortilla jagung, rekomendasikan resep deh",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""tortilla jagung"", ""start"": 12, ""end"": 27}]"
+hai selamat datang ya,sapaan,test,sapaan-23,[]
+tolong bantu saya memahami aplikasinya lho,bantuan,test,bantuan-21,[]
+saya mau tahu cara masak bihun panggang asia manis seviyan dong,tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""bihun panggang asia manis seviyan"", ""start"": 25, ""end"": 58}]"
+"halo, ada resep ayam mentega yang lebih baik gak dong?",cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""ayam mentega yang lebih baik"", ""start"": 16, ""end"": 44}]"
+kamsia sih,terima_kasih,test,terima_kasih-34,[]
+"chef, cara masak pupusas el salvador asli dong",tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""pupusas el salvador asli"", ""start"": 17, ""end"": 41}]"
+apa ibu kota australia,di_luar_topik,test,di_luar_topik-46,[]
+"chef, bisa rekomendasiin masakan pakai krim kelapa, mentega, susu dan krim kocok gak dong",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""krim kelapa"", ""start"": 39, ""end"": 50}, {""entity"": ""bahan"", ""value"": ""mentega"", ""start"": 52, ""end"": 59}, {""entity"": ""bahan"", ""value"": ""susu"", ""start"": 61, ""end"": 65}, {""entity"": ""bahan"", ""value"": ""krim kocok"", ""start"": 70, ""end"": 80}]"
+"kak, bahan-bahan untuk membuat donat goreng tepung okinawa sata andagi apa aja",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""donat goreng tepung okinawa sata andagi"", ""start"": 31, ""end"": 70}]"
+"chef, harus masukin mustard kering berapa ke kue pancong kak",tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""mustard kering"", ""start"": 20, ""end"": 34}, {""entity"": ""nama_resep"", ""value"": ""kue pancong"", ""start"": 45, ""end"": 56}]"
+"min, mau coba kuliner polandia!",cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""polandia"", ""start"": 22, ""end"": 30}]"
+perintah apa saja yang tersedia dong kak,bantuan,test,bantuan-12,[]
+putar video kucnig yaa kak,di_luar_topik,test,di_luar_topik-39,[]
+eh bisa rekomendasiin masakan pakai madu gak deh,rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""madu"", ""start"": 36, ""end"": 40}]"
+hmm helo lho,sapaan,test,sapaan-26,[]
+"chef, assalamu'alaikum wr wb sih",sapaan,test,sapaan-34,[]
+"halo, masak apa ya kalau bahannya nanas, kelapa parut, zaitun hitam, mi, spaghetti",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""nanas"", ""start"": 34, ""end"": 39}, {""entity"": ""bahan"", ""value"": ""kelapa parut"", ""start"": 41, ""end"": 53}, {""entity"": ""bahan"", ""value"": ""zaitun hitam"", ""start"": 55, ""end"": 67}, {""entity"": ""bahan"", ""value"": ""mi"", ""start"": 69, ""end"": 71}, {""entity"": ""bahan"", ""value"": ""spaghetti"", ""start"": 73, ""end"": 82}]"
+eh minta resep yang gak pake creme fraiche nih,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""creme fraiche"", ""start"": 29, ""end"": 42}]"
+koleksi resep vietnam please,cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""vietnam"", ""start"": 14, ""end"": 21}]"
+"min, kirim resep fudge india burfi a la yamuna ya nih",cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""fudge india burfi a la yamuna"", ""start"": 17, ""end"": 46}]"
+makasih bantuannya chef please,terima_kasih,test,terima_kasih-43,[]
+kuliner khas filipina resepnya mana min,cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""filipina"", ""start"": 13, ""end"": 21}]"
+"bisa rekomendasiin masakan pakai nori, udang raja gak",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""nori"", ""start"": 33, ""end"": 37}, {""entity"": ""bahan"", ""value"": ""udang raja"", ""start"": 39, ""end"": 49}]"
+hindari ekstrak almond dalam rekomendasi,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""ekstrak almond"", ""start"": 8, ""end"": 22}]"
+"kak, hatur nuhun yaa kak",terima_kasih,test,terima_kasih-14,[]
+"kak, gak ada nasi, pakai apa ya min",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""nasi"", ""start"": 13, ""end"": 17}]"
+"chef, hatur nuhun",terima_kasih,test,terima_kasih-14,[]
+"chef, goodbye nih",pamit,test,pamit-10,[]
+jam berapa sekarang,di_luar_topik,test,di_luar_topik-05,[]
+"maaf, kaish tau takaran daging domba giling buat taco ayam panggang crock pot nih",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""daging domba giling"", ""start"": 24, ""end"": 43}, {""entity"": ""nama_resep"", ""value"": ""taco ayam panggang crock pot"", ""start"": 49, ""end"": 77}]"
+"halo, daftar bahan sup ayam dan jamur dong yaa",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""sup ayam dan jamur"", ""start"": 19, ""end"": 37}]"
+eh sebutkan bahan sarapan inggris,tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""sarapan inggris"", ""start"": 18, ""end"": 33}]"
+"kasih saran masakan buat kaper, keju ricotta, keju feta please",rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""kaper"", ""start"": 25, ""end"": 30}, {""entity"": ""bahan"", ""value"": ""keju ricotta"", ""start"": 32, ""end"": 44}, {""entity"": ""bahan"", ""value"": ""keju feta"", ""start"": 46, ""end"": 55}]"
+"chef, banyaknya keju krim di tortilla gandum utuh",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""keju krim"", ""start"": 16, ""end"": 25}, {""entity"": ""nama_resep"", ""value"": ""tortilla gandum utuh"", ""start"": 29, ""end"": 49}]"
+"kak, goodbye hehe",pamit,test,pamit-10,[]
+hai dapur bro,sapaan,test,sapaan-45,[]
+"chef, harus masukin cabai rawit merah berapa ke kumpir kak",tanya_takaran,test,tanya_takaran-34,"[{""entity"": ""bahan"", ""value"": ""cabai rawit merah"", ""start"": 20, ""end"": 37}, {""entity"": ""nama_resep"", ""value"": ""kumpir"", ""start"": 48, ""end"": 54}]"
+"permisi, carikan makanan khas india.",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""india"", ""start"": 30, ""end"": 35}]"
+hmm jam berapa sekarang gan,di_luar_topik,test,di_luar_topik-05,[]
+mau coba kuliner maroko kak,cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""maroko"", ""start"": 17, ""end"": 23}]"
+"chef, assalamu'alaikum wr wb",sapaan,test,sapaan-34,[]
+"min, langkah-langkah membuat salad mentimun thailand please",tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""salad mentimun thailand"", ""start"": 29, ""end"": 52}]"
+apa langkah pertama membuat pancake dong,tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""pancake"", ""start"": 28, ""end"": 35}]"
+"permisi, instruksi memasak biryani domba",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""biryani domba"", ""start"": 27, ""end"": 40}]"
+"halo, aku mau tahu cara masak saus pedas habanero gaya rumahan nih",tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""saus pedas habanero gaya rumahan"", ""start"": 30, ""end"": 62}]"
+"maaf, banyaknya nasi di pot filipina klasik au feu crock pot gold le creuset kak",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""nasi"", ""start"": 16, ""end"": 20}, {""entity"": ""nama_resep"", ""value"": ""pot filipina klasik au feu crock pot gold le creuset"", ""start"": 24, ""end"": 76}]"
+"kak, alternatif untuk cabai serrano please",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""cabai serrano"", ""start"": 22, ""end"": 35}]"
+"maaf, gak ada gula merah, pakai apa ya nih",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""gula merah"", ""start"": 14, ""end"": 24}]"
+dosis baking powder pada polenta lembut yaa,tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""baking powder"", ""start"": 6, ""end"": 19}, {""entity"": ""nama_resep"", ""value"": ""polenta lembut"", ""start"": 25, ""end"": 39}]"
+"chef, brioche, ada resepnya kan deh",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""brioche"", ""start"": 6, ""end"": 13}]"
+"halo, subttiusi anggur putih yang halal kak",cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""anggur putih"", ""start"": 16, ""end"": 28}]"
+"chef, trims bro",terima_kasih,test,terima_kasih-06,[]
+"rekomendasikan resep dari cengkeh bubuk, minyak goreng sama zaitun hitam",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""cengkeh bubuk"", ""start"": 26, ""end"": 39}, {""entity"": ""bahan"", ""value"": ""minyak goreng"", ""start"": 41, ""end"": 54}, {""entity"": ""bahan"", ""value"": ""zaitun hitam"", ""start"": 60, ""end"": 72}]"
+subtitusi vanili yang halal ya,cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""vanili"", ""start"": 10, ""end"": 16}]"
+"permisi, saya perlu menyiakpan apa untuk perkedel kentang",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""perkedel kentang"", ""start"": 41, ""end"": 57}]"
+"maaf, alternatif untuk lada putih kak",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""lada putih"", ""start"": 23, ""end"": 33}]"
+"chef, dah ya please",pamit,test,pamit-29,[]
+"eh coq au vin, ada resepnya kan please",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""coq au vin"", ""start"": 3, ""end"": 13}]"
+"chef, urutan masak ayam panggang tradisional coq au vin gmn",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""ayam panggang tradisional coq au vin"", ""start"": 19, ""end"": 55}]"
+"chef, mau lihat resep untuk mamma mia itu semifreddo",cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""mamma mia itu semifreddo"", ""start"": 28, ""end"": 52}]"
+"permisi, rekomendasikan resep dari vanili, mentimun sama rebung",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""vanili"", ""start"": 35, ""end"": 41}, {""entity"": ""bahan"", ""value"": ""mentimun"", ""start"": 43, ""end"": 51}, {""entity"": ""bahan"", ""value"": ""rebung"", ""start"": 57, ""end"": 63}]"
+"chef, sebutkan bahan daging sapi wellington min",tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""daging sapi wellington"", ""start"": 21, ""end"": 43}]"
+"min, mau lihat resep untuk kimchi atau kimchee",cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""kimchi atau kimchee"", ""start"": 27, ""end"": 46}]"
+mau lihat resep untuk pilaf daging domba plov nih,cari_resep,test,cari_resep-27,"[{""entity"": ""nama_resep"", ""value"": ""pilaf daging domba plov"", ""start"": 22, ""end"": 45}]"
+"kak, rekomendasi masakan vietnam",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""vietnam"", ""start"": 25, ""end"": 32}]"
+"min, lagi diet kulit jeruk nipis, minta resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kulit jeruk nipis"", ""start"": 15, ""end"": 32}]"
+"halo, kirim resep sandwich makaroni dan keju panggang ya dong",cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""sandwich makaroni dan keju panggang"", ""start"": 18, ""end"": 53}]"
+makasih bantuannya chef,terima_kasih,test,terima_kasih-43,[]
+hai dapur ah,sapaan,test,sapaan-45,[]
+masak apa ya kalau bahannya minyak zaitun dan lengkuas ya,rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""minyak zaitun"", ""start"": 28, ""end"": 41}, {""entity"": ""bahan"", ""value"": ""lengkuas"", ""start"": 46, ""end"": 54}]"
+"min, pengganti yang pas untuk yogurt yunani?",cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""yogurt yunani"", ""start"": 30, ""end"": 43}]"
+hindari tomat merah dalam rekomendasi min,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""tomat merah"", ""start"": 8, ""end"": 19}]"
+"kak, pengganti yg pas untuk kaldu ayam dong",cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""kaldu ayam"", ""start"": 28, ""end"": 38}]"
+"min, ramalan zodiak hari ini hehe",di_luar_topik,test,di_luar_topik-53,[]
+saya mau tahu cara masak wedang jahe,tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""wedang jahe"", ""start"": 25, ""end"": 36}]"
+"mau tidur dulu, dadah",pamit,test,pamit-32,[]
+koleksi resep turki nih,cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""turki"", ""start"": 14, ""end"": 19}]"
+"min, nuhun deh",terima_kasih,test,terima_kasih-23,[]
+halo ya min,sapaan,test,sapaan-00,[]
+"eh aku mau masak dulu, bye hehe",pamit,test,pamit-13,[]
+apa ibu kota australia bro,di_luar_topik,test,di_luar_topik-46,[]
+"maaf, rekomendasikan resep dari nanas, sake, ghee deh",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""nanas"", ""start"": 32, ""end"": 37}, {""entity"": ""bahan"", ""value"": ""sake"", ""start"": 39, ""end"": 43}, {""entity"": ""bahan"", ""value"": ""ghee"", ""start"": 45, ""end"": 49}]"
+oh selamat pagi deh,sapaan,test,sapaan-03,[]
+"kak, rekomendasikan masakan tanpa kacang polong kak",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kacang polong"", ""start"": 34, ""end"": 47}]"
+hmm dah ya nih,pamit,test,pamit-29,[]
+hmm ramalan zodiak hari ini yaa,di_luar_topik,test,di_luar_topik-53,[]
+terimakasih sudah membantu yaa,terima_kasih,test,terima_kasih-16,[]
+bisa ganti ikan kakap pakai apa min,cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""ikan kakap"", ""start"": 11, ""end"": 21}]"
+"permisi, koleksi resep portugal deh",cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""portugal"", ""start"": 23, ""end"": 31}]"
+"chef, bisa rekomendasiin masakan pakai bacon, bawang putih, susu evaporasi, pasta jahe gak!",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""bacon"", ""start"": 39, ""end"": 44}, {""entity"": ""bahan"", ""value"": ""bawang putih"", ""start"": 46, ""end"": 58}, {""entity"": ""bahan"", ""value"": ""susu evaporasi"", ""start"": 60, ""end"": 74}, {""entity"": ""bahan"", ""value"": ""pasta jahe"", ""start"": 76, ""end"": 86}]"
+rekomendasi masakan rusia,cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""rusia"", ""start"": 20, ""end"": 25}]"
+"maaf, cara masak daging giling kalkun dong kak",tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""daging giling kalkun"", ""start"": 17, ""end"": 37}]"
+"chef, instruksi memasak bibimbap deh",tanya_cara_masak,test,tanya_cara_masak-06,"[{""entity"": ""nama_resep"", ""value"": ""bibimbap"", ""start"": 24, ""end"": 32}]"
+"min, kenapa langit berwarna biru bro",di_luar_topik,test,di_luar_topik-40,[]
+"kak, rekomendasi masakan india nih",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""india"", ""start"": 25, ""end"": 30}]"
+"kak, ada resep pista kacang mete poli kacang puran poli gak yaa?",cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""pista kacang mete poli kacang puran poli"", ""start"": 15, ""end"": 55}]"
+goodbye ya,pamit,test,pamit-10,[]
+"kak, saya mau tahu cara masak roti john",tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""roti john"", ""start"": 30, ""end"": 39}]"
+bisa ganti beras pakai apa dong,cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""beras"", ""start"": 11, ""end"": 16}]"
+"kak, resep autentik mesir min",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""mesir"", ""start"": 20, ""end"": 25}]"
+"permisi, koleksi resep korea",cari_resep_negara,test,cari_resep_negara-36,"[{""entity"": ""negara"", ""value"": ""korea"", ""start"": 23, ""end"": 28}]"
+eh mau bikin sate rembiga nih.,cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""sate rembiga"", ""start"": 13, ""end"": 25}]"
+"min, bisa ganti thyme pakai apa nih",cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""thyme"", ""start"": 16, ""end"": 21}]"
+"halo, minta resep yang gak pake paprika bubuk min",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""paprika bubuk"", ""start"": 32, ""end"": 45}]"
+"kak, dah ya kakak",pamit,test,pamit-29,[]
+"min, rekomendasi masakan jepang deh",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""jepang"", ""start"": 25, ""end"": 31}]"
+hai hai nih,sapaan,test,sapaan-28,[]
+hai hai kak,sapaan,test,sapaan-28,[]
+eh mulai dari mana ya please,bantuan,test,bantuan-42,[]
+"masak apa ya kalau bahannya kaldu sapi, kenari sama selai aprikot nih",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""kaldu sapi"", ""start"": 28, ""end"": 38}, {""entity"": ""bahan"", ""value"": ""kenari"", ""start"": 40, ""end"": 46}, {""entity"": ""bahan"", ""value"": ""selai aprikot"", ""start"": 52, ""end"": 65}]"
+mau bikin kari telur nih nih,cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""kari telur"", ""start"": 10, ""end"": 20}]"
+"ada daun kari sama tepung jagung di dapur, masak apa hari ini",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""daun kari"", ""start"": 4, ""end"": 13}, {""entity"": ""bahan"", ""value"": ""tepung jagung"", ""start"": 19, ""end"": 32}]"
+pesan taksi sekarang hehe,di_luar_topik,test,di_luar_topik-70,[]
+kasih saran masakan buat kacang pecan sama cabai hijau ya,rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""kacang pecan"", ""start"": 25, ""end"": 37}, {""entity"": ""bahan"", ""value"": ""cabai hijau"", ""start"": 43, ""end"": 54}]"
+"kak, kamsia dong kak",terima_kasih,test,terima_kasih-34,[]
+"min, dosis santan kental pada cabai vegetarian deh",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""santan kental"", ""start"": 11, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""cabai vegetarian"", ""start"": 30, ""end"": 46}]"
+"permisi, bisa ganti lada hitam pakai apa min",cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""lada hitam"", ""start"": 20, ""end"": 30}]"
+"ada kubis, bacon di dapur, masak apa hari ini nih",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""kubis"", ""start"": 4, ""end"": 9}, {""entity"": ""bahan"", ""value"": ""bacon"", ""start"": 11, ""end"": 16}]"
+hai dapur kakak,sapaan,test,sapaan-45,[]
+"chef, sy perlu menyiapkan apa untuk pista kacang mete poli kacang puran poli nih",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""pista kacang mete poli kacang puran poli"", ""start"": 36, ""end"": 76}]"
+aku pamit dulu please,pamit,test,pamit-05,[]
+"kak, kenapa langit berwarna biru",di_luar_topik,test,di_luar_topik-40,[]
+kasih saran masakan buat jintan bubuk sama minyak goreng kak,rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""jintan bubuk"", ""start"": 25, ""end"": 37}, {""entity"": ""bahan"", ""value"": ""minyak goreng"", ""start"": 43, ""end"": 56}]"
+hindari roti filipina dalam rekomendasi min,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""roti filipina"", ""start"": 8, ""end"": 21}]"
+apa saja bhn mandai please?,tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""mandai"", ""start"": 13, ""end"": 19}]"
+"oh wah membantu sekali, trimakasih dong",terima_kasih,test,terima_kasih-41,[]
+"maaf, banyaknya kangkung di daging sapi panggang",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""kangkung"", ""start"": 16, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""daging sapi panggang"", ""start"": 28, ""end"": 48}]"
+oh helo,sapaan,test,sapaan-26,[]
+"permisi, saus sriracha, rosemary, putih telur dan kayu manis bubuk, enaknya dimasak apa min",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""saus sriracha"", ""start"": 9, ""end"": 22}, {""entity"": ""bahan"", ""value"": ""rosemary"", ""start"": 24, ""end"": 32}, {""entity"": ""bahan"", ""value"": ""putih telur"", ""start"": 34, ""end"": 45}, {""entity"": ""bahan"", ""value"": ""kayu manis bubuk"", ""start"": 50, ""end"": 66}]"
+"kak, apa saja bhn menudo rojo menudo merah dong?",tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""menudo rojo menudo merah"", ""start"": 18, ""end"": 42}]"
+"chef, tampilkan menu bantaun ya kak",bantuan,test,bantuan-31,[]
+hmm perintah apa saja yang tersedia,bantuan,test,bantuan-12,[]
+hai hai please,sapaan,test,sapaan-28,[]
+"ayam goreng kentucky, ada resepnya kan min",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""ayam goreng kentucky"", ""start"": 0, ""end"": 20}]"
+tiket konser dijual di mana hehe,di_luar_topik,test,di_luar_topik-69,[]
+"kak, gak ada keju gruyère, pakai apa ya min",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""keju gruyère"", ""start"": 13, ""end"": 25}]"
+"maaf, alternatif untuk udang yaa",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""udang"", ""start"": 23, ""end"": 28}]"
+"maaf, rekomendasi masakan ukraina please",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""ukraina"", ""start"": 26, ""end"": 33}]"
+"min, alternatif untuk keju min",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""keju"", ""start"": 22, ""end"": 26}]"
+"kak, bisa rekomendasiin masakan pakai selai kacang, udang raja dan ikan teri gak",rekomendasi_resep,test,rekomendasi_resep-31,"[{""entity"": ""bahan"", ""value"": ""selai kacang"", ""start"": 38, ""end"": 50}, {""entity"": ""bahan"", ""value"": ""udang raja"", ""start"": 52, ""end"": 62}, {""entity"": ""bahan"", ""value"": ""ikan teri"", ""start"": 67, ""end"": 76}]"
+"permisi, gue perlu menyiapkan apa utk baingan bharta dong",tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""baingan bharta"", ""start"": 38, ""end"": 52}]"
+hai selamat datang bro,sapaan,test,sapaan-23,[]
+"chef, masak apa ya kalau bahannya zucchini sama santan deh",rekomendasi_resep,test,rekomendasi_resep-03,"[{""entity"": ""bahan"", ""value"": ""zucchini"", ""start"": 34, ""end"": 42}, {""entity"": ""bahan"", ""value"": ""santan"", ""start"": 48, ""end"": 54}]"
+hai hai dong,sapaan,test,sapaan-28,[]
+"permisi, daun pandan, cabai dan kerang, enaknya dimasak apa",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""daun pandan"", ""start"": 9, ""end"": 20}, {""entity"": ""bahan"", ""value"": ""cabai"", ""start"": 22, ""end"": 27}, {""entity"": ""bahan"", ""value"": ""kerang"", ""start"": 32, ""end"": 38}]"
+"maaf, minta resep yg gak pake daun pandan ya",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""daun pandan"", ""start"": 30, ""end"": 41}]"
+"min, saya pamit dulu yaa kak",pamit,test,pamit-05,[]
+hai dapur yaa,sapaan,test,sapaan-45,[]
+"halo, pengen banget makan ayam kung pao, kasih resepnya",cari_resep,test,cari_resep-13,"[{""entity"": ""nama_resep"", ""value"": ""ayam kung pao"", ""start"": 26, ""end"": 39}]"
+mau coba kuliner vietnam deh,cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""vietnam"", ""start"": 17, ""end"": 24}]"
+"min, sebutkan bahan birria kak",tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""birria"", ""start"": 20, ""end"": 26}]"
+"min, resepnya crab rangoon mana nih",cari_resep,test,cari_resep-22,"[{""entity"": ""nama_resep"", ""value"": ""crab rangoon"", ""start"": 14, ""end"": 26}]"
+"permisi, kasih saran masakan buat serpihan cabai, tepung sagu?",rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""serpihan cabai"", ""start"": 34, ""end"": 48}, {""entity"": ""bahan"", ""value"": ""tepung sagu"", ""start"": 50, ""end"": 61}]"
+hmm makasih bantuannya chef ya min,terima_kasih,test,terima_kasih-43,[]
+hatur nuhun ya kak,terima_kasih,test,terima_kasih-14,[]
+"permisi, saya mau tahu cara masak pai labu kak",tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""pai labu"", ""start"": 34, ""end"": 42}]"
+"permisi, resep autentik kenya please",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""kenya"", ""start"": 24, ""end"": 29}]"
+"maaf, kasih saran masakan buat lada kak",rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""lada"", ""start"": 31, ""end"": 35}]"
+kamsia deh,terima_kasih,test,terima_kasih-34,[]
+gue off dulu ya kak,pamit,test,pamit-22,[]
+"maaf, langkah-langkah membuat tsukimi udon udon bulan purnama",tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""tsukimi udon udon bulan purnama"", ""start"": 30, ""end"": 61}]"
+hindari air jeruk dalam rekomendsai deh,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""air jeruk"", ""start"": 8, ""end"": 17}]"
+subtitusi cuka balsamic yg halal nih,cari_pengganti_bahan,test,cari_pengganti_bahan-39,"[{""entity"": ""bahan"", ""value"": ""cuka balsamic"", ""start"": 10, ""end"": 23}]"
+oh hatur nuhun ah,terima_kasih,test,terima_kasih-14,[]
+"permisi, ada resep tumis tauge kacang polong chow dau miu gak please?",cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""tumis tauge kacang polong chow dau miu"", ""start"": 19, ""end"": 57}]"
+"min, perintah apa saja yg tersedia dong kak",bantuan,test,bantuan-12,[]
+"chef, gue pmait dulu kak",pamit,test,pamit-05,[]
+"halo, dosis daun bawang pada babi kecap ntt ya",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""daun bawang"", ""start"": 12, ""end"": 23}, {""entity"": ""nama_resep"", ""value"": ""babi kecap ntt"", ""start"": 29, ""end"": 43}]"
+"eh kira-kira apa yang bisa dibuat dari cuka apel, tepung sagu ya",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""cuka apel"", ""start"": 39, ""end"": 48}, {""entity"": ""bahan"", ""value"": ""tepung sagu"", ""start"": 50, ""end"": 61}]"
+"halo, kirim resep penne arrabiata pedas ya nih",cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""penne arrabiata pedas"", ""start"": 18, ""end"": 39}]"
+"kak, gak ada biji mustard, pakai apa ya?",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""biji mustard"", ""start"": 13, ""end"": 25}]"
+"permisi, bhaan-bahan utnuk membuat paprika piquillo isi apa aja yaa",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""paprika piquillo isi"", ""start"": 35, ""end"": 55}]"
+tiket konser dijual di mana ya kak,di_luar_topik,test,di_luar_topik-69,[]
+"maaf, sebutkan bhn kue keju karamel asin kak",tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""kue keju karamel asin"", ""start"": 19, ""end"": 40}]"
+"chef, kira-kira apa yang bisa dibuat dari cabai rawit merah, kapulaga bubuk dan telur",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""cabai rawit merah"", ""start"": 42, ""end"": 59}, {""entity"": ""bahan"", ""value"": ""kapulaga bubuk"", ""start"": 61, ""end"": 75}, {""entity"": ""bahan"", ""value"": ""telur"", ""start"": 80, ""end"": 85}]"
+halo,sapaan,test,sapaan-00,[]
+"chef, makasih bantuannya chef please",terima_kasih,test,terima_kasih-43,[]
+tolong kirim email ke bos ya min,di_luar_topik,test,di_luar_topik-60,[]
+eh kamu dah menikah belum kakak,di_luar_topik,test,di_luar_topik-23,[]
+eh goodbye,pamit,test,pamit-10,[]
+"permisi, saya mau tahu cara masak ayam rica papua yaa",tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""ayam rica papua"", ""start"": 34, ""end"": 49}]"
+"maaf, kuantitas tomat ceri untuk membuat puding nasi hitam thailand",tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""tomat ceri"", ""start"": 16, ""end"": 26}, {""entity"": ""nama_resep"", ""value"": ""puding nasi hitam thailand"", ""start"": 41, ""end"": 67}]"
+"kak, daftar bahan ayam mentega yang lebih baik dong min",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""ayam mentega yang lebih baik"", ""start"": 18, ""end"": 46}]"
+eh kuantitas daun mint untuk membuat granita kemangi dan jeruk nipis,tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""daun mint"", ""start"": 13, ""end"": 22}, {""entity"": ""nama_resep"", ""value"": ""granita kemangi dan jeruk nipis"", ""start"": 37, ""end"": 68}]"
+"kak, mau coba kuliner portugal!",cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""portugal"", ""start"": 22, ""end"": 30}]"
+eh sebutkan bahan iga sapi rebus korea galbi jim,tanya_bahan,test,tanya_bahan-03,"[{""entity"": ""nama_resep"", ""value"": ""iga sapi rebus korea galbi jim"", ""start"": 18, ""end"": 48}]"
+halo please,sapaan,test,sapaan-00,[]
+eh assalamu'alaikum wr wb kak,sapaan,test,sapaan-34,[]
+"maaf, gue alergi daun ketumbar, rekomendasikan resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""daun ketumbar"", ""start"": 17, ""end"": 30}]"
+"chef, ada resep campuran gak yaa?",cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""campuran"", ""start"": 16, ""end"": 24}]"
+urutan masak penne arrabiata pedas bagaimana deh,tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""penne arrabiata pedas"", ""start"": 13, ""end"": 34}]"
+"eh tidak ada daging sapi di warung, gantinya min",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""daging sapi"", ""start"": 13, ""end"": 24}]"
+"kak, apa langkah pertama membuat ayam panggang tradisional coq au vin kak",tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""ayam panggang tradisional coq au vin"", ""start"": 33, ""end"": 69}]"
+see you sih,pamit,test,pamit-11,[]
+eh saya off dulu sih,pamit,test,pamit-22,[]
+"min, urutan masak salad tangisan harimau salad daging sapi thailand pedas bagaimana nih",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""salad tangisan harimau salad daging sapi thailand pedas"", ""start"": 18, ""end"": 73}]"
+eh mau coba kuliner inggris nih,cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""inggris"", ""start"": 20, ""end"": 27}]"
+"eh mau tidur dulu, dadah yaa kak",pamit,test,pamit-32,[]
+"maaf, dosis thyme pada crumble apel blackberry yaa",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""thyme"", ""start"": 12, ""end"": 17}, {""entity"": ""nama_resep"", ""value"": ""crumble apel blackberry"", ""start"": 23, ""end"": 46}]"
+"maaf, banyaknya kayu manis di salad apel dengan keju manchego nih",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""kayu manis"", ""start"": 16, ""end"": 26}, {""entity"": ""nama_resep"", ""value"": ""salad apel dengan keju manchego"", ""start"": 30, ""end"": 61}]"
+"maaf, gak ada garam, pakai apa ya nih",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""garam"", ""start"": 14, ""end"": 19}]"
+eh alternatif untuk peterseli!,cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""peterseli"", ""start"": 20, ""end"": 29}]"
+"maaf, bahan-bhn buat membuat ayam gulai apa aja",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""ayam gulai"", ""start"": 29, ""end"": 39}]"
+"gochujang, daging asap dan zaitun hitam, enaknya dimasak apa min",rekomendasi_resep,test,rekomendasi_resep-24,"[{""entity"": ""bahan"", ""value"": ""gochujang"", ""start"": 0, ""end"": 9}, {""entity"": ""bahan"", ""value"": ""daging asap"", ""start"": 11, ""end"": 22}, {""entity"": ""bahan"", ""value"": ""zaitun hitam"", ""start"": 27, ""end"": 39}]"
+"min, kira-kira apa yg bisa dibuat dari wortel, mangga sama kaldu ikan?",rekomendasi_resep,test,rekomendasi_resep-13,"[{""entity"": ""bahan"", ""value"": ""wortel"", ""start"": 39, ""end"": 45}, {""entity"": ""bahan"", ""value"": ""mangga"", ""start"": 47, ""end"": 53}, {""entity"": ""bahan"", ""value"": ""kaldu ikan"", ""start"": 59, ""end"": 69}]"
+eh bearpa ml atau gram paprika asap bubuk buat murmurya ca chiwda please,tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""paprika asap bubuk"", ""start"": 23, ""end"": 41}, {""entity"": ""nama_resep"", ""value"": ""murmurya ca chiwda"", ""start"": 47, ""end"": 65}]"
+oh tlg kirim email ke bos,di_luar_topik,test,di_luar_topik-60,[]
+goodbye yaa,pamit,test,pamit-10,[]
+kuantitas jintan bubuk untuk membuat omelet herbal filipina,tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""jintan bubuk"", ""start"": 10, ""end"": 22}, {""entity"": ""nama_resep"", ""value"": ""omelet herbal filipina"", ""start"": 37, ""end"": 59}]"
+"kak, dosis bunga lawang pada trifle puding natal nih",tanya_takaran,test,tanya_takaran-10,"[{""entity"": ""bahan"", ""value"": ""bunga lawang"", ""start"": 11, ""end"": 23}, {""entity"": ""nama_resep"", ""value"": ""trifle puding natal"", ""start"": 29, ""end"": 48}]"
+"permisi, rekomendasikan resep dari daging domba, cabai merah, sawi putih sama krim asam nih",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""daging domba"", ""start"": 35, ""end"": 47}, {""entity"": ""bahan"", ""value"": ""cabai merah"", ""start"": 49, ""end"": 60}, {""entity"": ""bahan"", ""value"": ""sawi putih"", ""start"": 62, ""end"": 72}, {""entity"": ""bahan"", ""value"": ""krim asam"", ""start"": 78, ""end"": 87}]"
+eh pengganti yang pas untuk serai yaa,cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""serai"", ""start"": 28, ""end"": 33}]"
+cara menggunakan bot ini,bantuan,test,bantuan-27,[]
+terimakasih sudah membantu ah,terima_kasih,test,terima_kasih-16,[]
+oh kasih tutorial pakai chatbot dong kak,bantuan,test,bantuan-38,[]
+goodbye sih,pamit,test,pamit-10,[]
+rekomendasikan masakan tanpa gochujang yaa,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""gochujang"", ""start"": 29, ""end"": 38}]"
+"kak, tidak ada keju krim di warung, gantiyna",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""keju krim"", ""start"": 15, ""end"": 24}]"
+"chef, langkah-langkah membuat palak paneer india bayam segar dengan keju paneer deh",tanya_cara_masak,test,tanya_cara_masak-02,"[{""entity"": ""nama_resep"", ""value"": ""palak paneer india bayam segar dengan keju paneer"", ""start"": 30, ""end"": 79}]"
+"permisi, rekomendasikan masakan tanpa cuka nih",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cuka"", ""start"": 38, ""end"": 42}]"
+oh pesan taksi sekarang deh,di_luar_topik,test,di_luar_topik-70,[]
+"halo, bisa ganti bayam pakai apa min",cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""bayam"", ""start"": 17, ""end"": 22}]"
+bisa ganti bawang merah pakai apa kak,cari_pengganti_bahan,test,cari_pengganti_bahan-01,"[{""entity"": ""bahan"", ""value"": ""bawang merah"", ""start"": 11, ""end"": 23}]"
+"kak, mau bikin sate rembiga nih min",cari_resep,test,cari_resep-16,"[{""entity"": ""nama_resep"", ""value"": ""sate rembiga"", ""start"": 15, ""end"": 27}]"
+"maaf, kuantitas selada untuk membuat daging sapi bbq korea nih",tanya_takaran,test,tanya_takaran-15,"[{""entity"": ""bahan"", ""value"": ""selada"", ""start"": 16, ""end"": 22}, {""entity"": ""nama_resep"", ""value"": ""daging sapi bbq korea"", ""start"": 37, ""end"": 58}]"
+"kak, ada kulit jeruk, paha ayam, kulit jeruk nipis, kelapa parut dan krim asam di dapur, masak apa hari ini yaa",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""kulit jeruk"", ""start"": 9, ""end"": 20}, {""entity"": ""bahan"", ""value"": ""paha ayam"", ""start"": 22, ""end"": 31}, {""entity"": ""bahan"", ""value"": ""kulit jeruk nipis"", ""start"": 33, ""end"": 50}, {""entity"": ""bahan"", ""value"": ""kelapa parut"", ""start"": 52, ""end"": 64}, {""entity"": ""bahan"", ""value"": ""krim asam"", ""start"": 69, ""end"": 78}]"
+filter tanpa almond dong,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""almond"", ""start"": 13, ""end"": 19}]"
+"kak, terimakasih sudah membantu ya",terima_kasih,test,terima_kasih-16,[]
+"kak, apa langkah pertama membuat salad salmon alpukat",tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""salad salmon alpukat"", ""start"": 33, ""end"": 53}]"
+"min, apa langkah pertama membuat sup pistou filipina ya",tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""sup pistou filipina"", ""start"": 33, ""end"": 52}]"
+"permisi, bumbu ayam bourbon terbaik apa saja",tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""ayam bourbon terbaik"", ""start"": 15, ""end"": 35}]"
+"kak, apa langkah pertama membuat kari hijau thailand please",tanya_cara_masak,test,tanya_cara_masak-34,"[{""entity"": ""nama_resep"", ""value"": ""kari hijau thailand"", ""start"": 33, ""end"": 52}]"
+"kak, kirim resep ikan kakap dengan saus pedas ya",cari_resep,test,cari_resep-18,"[{""entity"": ""nama_resep"", ""value"": ""ikan kakap dengan saus pedas"", ""start"": 17, ""end"": 45}]"
+"kak, toolng kirim email ke bos nih",di_luar_topik,test,di_luar_topik-60,[]
+putar video kucing ya,di_luar_topik,test,di_luar_topik-39,[]
+terimakasih sudah membantu kakak,terima_kasih,test,terima_kasih-16,[]
+hmm selamat pagi ya kak,sapaan,test,sapaan-03,[]
+saya mau tahu cara masak kue kacang yaa,tanya_cara_masak,test,tanya_cara_masak-31,"[{""entity"": ""nama_resep"", ""value"": ""kue kacang"", ""start"": 25, ""end"": 35}]"
+selamat pagi deh,sapaan,test,sapaan-03,[]
+hatur nuhun dong,terima_kasih,test,terima_kasih-14,[]
+"permisi, rekomendasikan masakan tanpa kelapa parut",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""kelapa parut"", ""start"": 38, ""end"": 50}]"
+ada resep puding nasi hitam thailand gak deh?,cari_resep,test,cari_resep-02,"[{""entity"": ""nama_resep"", ""value"": ""puding nasi hitam thailand"", ""start"": 10, ""end"": 36}]"
+saya perlu menyiapkan apa untuk beras hayashi,tanya_bahan,test,tanya_bahan-09,"[{""entity"": ""nama_resep"", ""value"": ""beras hayashi"", ""start"": 32, ""end"": 45}]"
+"chef, ketupat kandangan, ada resepnya kan dong",cari_resep,test,cari_resep-39,"[{""entity"": ""nama_resep"", ""value"": ""ketupat kandangan"", ""start"": 6, ""end"": 23}]"
+"min, banyaknya raspberry di mi kari chiang mai kao soi dong",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""raspberry"", ""start"": 15, ""end"": 24}, {""entity"": ""nama_resep"", ""value"": ""mi kari chiang mai kao soi"", ""start"": 28, ""end"": 54}]"
+"permisi, carikan makanan khas tunisia deh",cari_resep_negara,test,cari_resep_negara-01,"[{""entity"": ""negara"", ""value"": ""tunisia"", ""start"": 30, ""end"": 37}]"
+"min, goodbye min",pamit,test,pamit-10,[]
+"permisi, resep autentik amerika latin kak",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""amerika latin"", ""start"": 24, ""end"": 37}]"
+"min, kenapa langit berwarna biru deh",di_luar_topik,test,di_luar_topik-40,[]
+daftar bahan rujak cingur dong,tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""rujak cingur"", ""start"": 13, ""end"": 25}]"
+"min, lagi diet mustard, mitna resep",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-13,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""mustard"", ""start"": 15, ""end"": 22}]"
+minta resep yg gak pake krim kocok dong,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-26,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""krim kocok"", ""start"": 24, ""end"": 34}]"
+"chef, banyaknya lada di sup lentil spanyol dengan chorizo min",tanya_takaran,test,tanya_takaran-21,"[{""entity"": ""bahan"", ""value"": ""lada"", ""start"": 16, ""end"": 20}, {""entity"": ""nama_resep"", ""value"": ""sup lentil spanyol dengan chorizo"", ""start"": 24, ""end"": 57}]"
+hai dapur nih,sapaan,test,sapaan-45,[]
+tiket konser dijual di mana sih,di_luar_topik,test,di_luar_topik-69,[]
+hmm tampilkan menu bantuan sih,bantuan,test,bantuan-31,[]
+berapa ml atau gram kemangi buat seperti nasi goreng pad thailand nih,tanya_takaran,test,tanya_takaran-25,"[{""entity"": ""bahan"", ""value"": ""kemangi"", ""start"": 20, ""end"": 27}, {""entity"": ""nama_resep"", ""value"": ""seperti nasi goreng pad thailand"", ""start"": 33, ""end"": 65}]"
+saya pamit dulu nih,pamit,test,pamit-05,[]
+filter tanpa cuka anggur putih,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-34,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""cuka anggur putih"", ""start"": 13, ""end"": 30}]"
+eh rekomendasikan masakan tanpa krim asam,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-24,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""krim asam"", ""start"": 32, ""end"": 41}]"
+apa saja bahan baba au rhum min?,tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""baba au rhum"", ""start"": 15, ""end"": 27}]"
+"chef, kasih saran masakan buat kulit jeruk nipis, paprika, cuka anggur putih, tomat plum sama zaitun hitam",rekomendasi_resep,test,rekomendasi_resep-09,"[{""entity"": ""bahan"", ""value"": ""kulit jeruk nipis"", ""start"": 31, ""end"": 48}, {""entity"": ""bahan"", ""value"": ""paprika"", ""start"": 50, ""end"": 57}, {""entity"": ""bahan"", ""value"": ""cuka anggur putih"", ""start"": 59, ""end"": 76}, {""entity"": ""bahan"", ""value"": ""tomat plum"", ""start"": 78, ""end"": 88}, {""entity"": ""bahan"", ""value"": ""zaitun hitam"", ""start"": 94, ""end"": 106}]"
+eh bumbu rosalia sr s pollo pipian apa aja,tanya_bahan,test,tanya_bahan-16,"[{""entity"": ""nama_resep"", ""value"": ""rosalia sr s pollo pipian"", ""start"": 9, ""end"": 34}]"
+mau coba kuliner mesir yaa,cari_resep_negara,test,cari_resep_negara-39,"[{""entity"": ""negara"", ""value"": ""mesir"", ""start"": 17, ""end"": 22}]"
+hindari bawang bombay kuning dalam rekomendasi,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""bawang bombay kuning"", ""start"": 8, ""end"": 28}]"
+"chef, aku mau masak dulu, bye ya",pamit,test,pamit-13,[]
+"maaf, cara masak roti dengan tomat roti panggang tomat dong kak",tanya_cara_masak,test,tanya_cara_masak-03,"[{""entity"": ""nama_resep"", ""value"": ""roti dengan tomat roti panggang tomat"", ""start"": 17, ""end"": 54}]"
+"kak, ada paprika, tomat merah, ikan patin dan cuka putih di dapur, masak apa hari ini",rekomendasi_resep,test,rekomendasi_resep-42,"[{""entity"": ""bahan"", ""value"": ""paprika"", ""start"": 9, ""end"": 16}, {""entity"": ""bahan"", ""value"": ""tomat merah"", ""start"": 18, ""end"": 29}, {""entity"": ""bahan"", ""value"": ""ikan patin"", ""start"": 31, ""end"": 41}, {""entity"": ""bahan"", ""value"": ""cuka putih"", ""start"": 46, ""end"": 56}]"
+"chef, daftar bhn barbekyu dong yaa",tanya_bahan,test,tanya_bahan-05,"[{""entity"": ""nama_resep"", ""value"": ""barbekyu"", ""start"": 17, ""end"": 25}]"
+"maaf, urutan masak ayam agrodolce ayam asam manis khas italia bagaimana kak",tanya_cara_masak,test,tanya_cara_masak-11,"[{""entity"": ""nama_resep"", ""value"": ""ayam agrodolce ayam asam manis khas italia"", ""start"": 19, ""end"": 61}]"
+hai selamat datang yaa kak,sapaan,test,sapaan-23,[]
+tolong bantu aku memahami aplikasinya,bantuan,test,bantuan-21,[]
+kasih tau takaran mirin buat daging bahan dong,tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""mirin"", ""start"": 18, ""end"": 23}, {""entity"": ""nama_resep"", ""value"": ""daging bahan"", ""start"": 29, ""end"": 41}]"
+"permisi, alternatif untuk roti filipina kak",cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""roti filipina"", ""start"": 26, ""end"": 39}]"
+penggatni yang pas untuk bayam ya,cari_pengganti_bahan,test,cari_pengganti_bahan-31,"[{""entity"": ""bahan"", ""value"": ""bayam"", ""start"": 25, ""end"": 30}]"
+hmm hatur nuhun sis,terima_kasih,test,terima_kasih-14,[]
+halo ya,sapaan,test,sapaan-00,[]
+"eh sy alergi baking powder, rekomendasikan resep min",cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-02,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""baking powder"", ""start"": 13, ""end"": 26}]"
+hai selamat datang dong kak,sapaan,test,sapaan-23,[]
+"permisi, apa saja bhn sup ikan ukha yaa?",tanya_bahan,test,tanya_bahan-00,"[{""entity"": ""nama_resep"", ""value"": ""sup ikan ukha"", ""start"": 22, ""end"": 35}]"
+"chef, kasih tau takaran bawang merah buat chivito uruguay",tanya_takaran,test,tanya_takaran-13,"[{""entity"": ""bahan"", ""value"": ""bawang merah"", ""start"": 24, ""end"": 36}, {""entity"": ""nama_resep"", ""value"": ""chivito uruguay"", ""start"": 42, ""end"": 57}]"
+"min, kasih tutorial pakai chatbot dong kak",bantuan,test,bantuan-38,[]
+"min, aku mau masak dulu, bye",pamit,test,pamit-13,[]
+alternatif untuk seledri yaa,cari_pengganti_bahan,test,cari_pengganti_bahan-03,"[{""entity"": ""bahan"", ""value"": ""seledri"", ""start"": 17, ""end"": 24}]"
+hmm trims sih,terima_kasih,test,terima_kasih-06,[]
+"min, assalamu'alaikum wr wb",sapaan,test,sapaan-34,[]
+"halo, bahan-bhn untuk membuat sup tomat krim apa aja dong",tanya_bahan,test,tanya_bahan-01,"[{""entity"": ""nama_resep"", ""value"": ""sup tomat krim"", ""start"": 30, ""end"": 44}]"
+"min, nuhun ya min",terima_kasih,test,terima_kasih-23,[]
+"maaf, rekomendasi masakan polandia min",cari_resep_negara,test,cari_resep_negara-25,"[{""entity"": ""negara"", ""value"": ""polandia"", ""start"": 26, ""end"": 34}]"
+"gak ada udang raja, pakai apa ya dong",cari_pengganti_bahan,test,cari_pengganti_bahan-08,"[{""entity"": ""bahan"", ""value"": ""udang raja"", ""start"": 8, ""end"": 18}]"
+eh tolong kirim email ke bos yaa kak,di_luar_topik,test,di_luar_topik-60,[]
+"maaf, rekomendasikan resep dari minyak cabai dan ikan salmon ya",rekomendasi_resep,test,rekomendasi_resep-02,"[{""entity"": ""bahan"", ""value"": ""minyak cabai"", ""start"": 32, ""end"": 44}, {""entity"": ""bahan"", ""value"": ""ikan salmon"", ""start"": 49, ""end"": 60}]"
+goodbye sis,pamit,test,pamit-10,[]
+hindari daging asap dalam rekomendasi min,cari_resep_tanpa_bahan,test,cari_resep_tanpa_bahan-08,"[{""entity"": ""bahan_dikecualikan"", ""value"": ""daging asap"", ""start"": 8, ""end"": 19}]"
+"permisi, tidak ada gochujang di warung, gantinya min",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""gochujang"", ""start"": 19, ""end"": 28}]"
+"chef, kuliner khas thailand resepnya mana ya",cari_resep_negara,test,cari_resep_negara-26,"[{""entity"": ""negara"", ""value"": ""thailand"", ""start"": 19, ""end"": 27}]"
+hai dapur lho,sapaan,test,sapaan-45,[]
+"min, tidak ada mirin di warung, gantinya min",cari_pengganti_bahan,test,cari_pengganti_bahan-27,"[{""entity"": ""bahan"", ""value"": ""mirin"", ""start"": 15, ""end"": 20}]"
+"kak, tolong set alarm jam enam yaa kak",di_luar_topik,test,di_luar_topik-28,[]
+"maaf, resep autentik canada.",cari_resep_negara,test,cari_resep_negara-20,"[{""entity"": ""negara"", ""value"": ""canada"", ""start"": 21, ""end"": 27}]"
+oh tolong bantu saya memahami aplikasinya kak,bantuan,test,bantuan-21,[]

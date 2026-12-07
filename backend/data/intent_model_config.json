@@ -1,0 +1,43 @@
+{
+  "model": "SVM_C1",
+  "algoritma": "LinearSVC",
+  "C": 1.0,
+  "tfidf": {
+    "word_ngram": [
+      1,
+      2
+    ],
+    "char_wb_ngram": [
+      2,
+      5
+    ],
+    "sublinear_tf": true
+  },
+  "confidence_threshold": -0.3,
+  "fallback_label": "tidak_yakin",
+  "random_seed": 42,
+  "preprocessing": [
+    "lowercase",
+    "angka-><num>",
+    "hapus tanda baca",
+    "normalisasi slang",
+    "pertahankan kata negasi"
+  ],
+  "n_train": 4420,
+  "n_test": 780,
+  "labels": [
+    "bantuan",
+    "cari_pengganti_bahan",
+    "cari_resep",
+    "cari_resep_negara",
+    "cari_resep_tanpa_bahan",
+    "di_luar_topik",
+    "pamit",
+    "rekomendasi_resep",
+    "sapaan",
+    "tanya_bahan",
+    "tanya_cara_masak",
+    "tanya_takaran",
+    "terima_kasih"
+  ]
+}
