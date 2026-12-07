@@ -86,3 +86,12 @@ T084,5_pertanyaan_lanjutan,L9,1,aku ingin masak yang pedas,picks|pref:pedas
 T085,5_pertanyaan_lanjutan,L9,2,tidak,intent:tolak_tawaran|no_picks
 T086,6_pengaman_dan_edge,,,boleh,intent:ok_tanpa_konteks|no_picks
 T087,6_pengaman_dan_edge,,,ya pedas dong,picks|pref:pedas
+T088,6_pengaman_dan_edge,L10,1,Sup Asam Pedas mengandung babi nggak?,intent:cek_kandungan_bahan|no_picks|reply_has:babi
+T089,6_pengaman_dan_edge,L10,2,Aku gabisa makan babi.,intent:atur_pantangan|no_picks
+T090,6_pengaman_dan_edge,L10,3,Rekomendasikan makanan pedas dan berkuah.,picks|pref:pedas|pref:berkuah|avoid:babi
+T091,6_pengaman_dan_edge,L11,1,Aku tidak boleh makan babi dan udang.,intent:atur_pantangan|no_picks
+T092,6_pengaman_dan_edge,L11,2,Carikan resep makanan berkuah.,picks|pref:berkuah|avoid:babi|avoid:udang
+T093,6_pengaman_dan_edge,L12,1,Aku alergi kacang.,intent:atur_pantangan|no_picks
+T094,6_pengaman_dan_edge,L12,2,Rekomendasikan makanan Thailand.,picks|negara:Thailand|avoid:kacang
+T095,6_pengaman_dan_edge,L13,1,"Aku tidak boleh makan babi, udang, dan telur.",intent:atur_pantangan|no_picks
+T096,6_pengaman_dan_edge,L13,2,Carikan resep Babi Asam Manis,no_picks|reply_has:belum menemukan

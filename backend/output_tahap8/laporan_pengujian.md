@@ -1,8 +1,8 @@
 # Laporan Pengujian Tahap 8
 
 - Mode jawaban: **templat offline (GEMINI_API_KEY belum diisi)**
-- Jumlah pertanyaan: 87 (termasuk 9 dialog berantai)
-- Lulus pemeriksaan otomatis: **87/87 (100.0%)**
+- Jumlah pertanyaan: 96 (termasuk 13 dialog berantai)
+- Lulus pemeriksaan otomatis: **96/96 (100.0%)**
 
 ## Hasil per kategori
 
@@ -13,7 +13,7 @@
 | 3_preferensi | 16 | 16 | 100.0 |
 | 4_bahan_alternatif | 11 | 11 | 100.0 |
 | 5_pertanyaan_lanjutan | 28 | 28 | 100.0 |
-| 6_pengaman_dan_edge | 10 | 10 | 100.0 |
+| 6_pengaman_dan_edge | 19 | 19 | 100.0 |
 
 ## Kualitas rekomendasi
 
@@ -22,17 +22,13 @@
 
 ## Kesesuaian jawaban dengan konteks resep
 
-- Jawaban yang dicek: 76; tanpa masalah: **71/76**.
-- Sumber jawaban: {'templat': 76, 'baku': 11}.
+- Jawaban yang dicek: 81; tanpa masalah: **80/81**.
+- Sumber jawaban: {'templat': 80, 'baku': 11, 'profil_pantangan': 4, 'validasi_bahan': 1}.
 - **Catatan:** mode offline memakai templat dari hasil retrieval, sehingga pemeriksaan ini belum menguji Gemini. Jalankan ulang dengan GEMINI_API_KEY untuk menilai Gemini.
 
 Jawaban yang ditandai:
 
-- T039 "pengganti santan apa ya?": {"bahan_tidak_ada_di_konteks": ["minyak goreng"]}
-- T050 "yang kedua cara bikinnya gimana?": {"bahan_tidak_ada_di_konteks": ["minyak goreng", "bawang bombay"]}
-- T059 "kalau tidak ada santan gantinya apa?": {"bahan_tidak_ada_di_konteks": ["minyak goreng"]}
-- T065 "yang kedua bahannya apa?": {"bahan_tidak_ada_di_konteks": ["minyak goreng"]}
-- T078 "gak ada santan, gantinya apa?": {"bahan_tidak_ada_di_konteks": ["minyak goreng"]}
+- T094 "Rekomendasikan makanan Thailand.": {"bahan_tidak_ada_di_konteks": ["saus ikan thailand"]}
 
 ## Pertanyaan yang gagal
 

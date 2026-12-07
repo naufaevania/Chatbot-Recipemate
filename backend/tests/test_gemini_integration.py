@@ -66,7 +66,8 @@ def test_gemini_multi_turn_mock_with_allergy_guardrail():
         schema = getattr(config, "response_schema", None)
         prompt_text = contents[-1].parts[0].text
         if schema is TurnUnderstanding:
-            if "alergi" in prompt_text.lower() or "telur" in prompt_text.lower():
+            user_msg = prompt_text.split("PESAN TERBARU PENGGUNA:")[-1].lower()
+            if "alergi" in user_msg or "telur" in user_msg:
                 # Sengaja kosongkan bahan_dikecualikan dari Gemini untuk menguji pengaman RuleExtractor
                 parsed = TurnUnderstanding(
                     intent="rekomendasi_resep",

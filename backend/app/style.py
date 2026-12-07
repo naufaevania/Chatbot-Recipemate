@@ -82,7 +82,22 @@ def _join(xs: list[str], n: int = 3) -> str:
 def search_reply(picks: list[dict], f: dict, rng: random.Random, more: bool = False, rand: bool = False) -> str:
     bahan, negara, diet, prefs, excl = (f.get(k) or [] for k in ("bahan", "negara", "diet", "prefs", "excluded"))
     if not picks:
+        if f.get("blocked_dish"):
+            rest_desc = _join(excl + diet, 5)
+            return (
+                f"Maaf, aku belum menemukan variasi resep **{f['blocked_dish']}** di database yang bisa dipastikan "
+                f"bebas dari pantanganmu ({rest_desc or 'pantangan aktif'}). "
+                "Semua resep yang cocok mengandung bahan yang kamu hindari, jadi tidak kutampilkan agar tetap aman. "
+                "Mau kucarikan jenis masakan lain yang sesuai pantanganmu?"
+            )
         crit = _join(bahan + negara + diet + [PREF_LABEL[p] for p in prefs], 5)
+        if excl or diet:
+            rest_desc = _join(excl + diet, 5)
+            return (
+                f"Maaf, aku belum menemukan resep di database untuk {crit or 'kriteria itu'} yang dapat dipastikan "
+                f"sesuai pantanganmu ({rest_desc}). Aku tidak menghilangkan pantanganmu demi memaksakan hasil. "
+                "Coba ubah bahan, negara, atau jenis masakan lainnya ya."
+            )
         return rng.choice([
             f"Waduh, aku belum nemu resep di database yang pas untuk {crit or 'kriteria itu'}. Coba kurangi syaratnya, atau tambah bahan dan negara lain ya.",
             f"Hmm, kombinasi {crit or 'itu'} belum ketemu di koleksiku. Mau coba longgarkan salah satu syaratnya?",
@@ -116,15 +131,25 @@ def search_reply(picks: list[dict], f: dict, rng: random.Random, more: bool = Fa
     elif diet and not (negara or prefs):
         notes.append("Semuanya sudah kusaring untuk yang " + _join(diet, 3) + ".")
     if excl:
-        notes.append("Tanpa " + _join(excl, 3) + " juga ya.")
+        notes.append("Seluruh bahan resep sudah kuperiksa terhadap pantangan " + _join(excl, 4) + ".")
     lines = []
+    has_unverified = False
     for i, p in enumerate(picks, 1):
         tail = ""
         if p.get("matched"):
-            tail = f": pakai {_join(p['matched'], 3)} kamu"
+            tail = f": pakai {_join(p['matched'], 4)} kamu"
         if p.get("missing_main"):
-            tail += (", " if tail else ": ") + f"tinggal siapkan {_join(p['missing_main'], 2)}"
-        lines.append(f"{i}. **{p['name']}** ({p['country']}){tail}")
+            tail += (", " if tail else ": ") + f"tinggal siapkan {_join(p['missing_main'], 3)}"
+        if p.get("optional_ingredients"):
+            tail += f" (opsional: {_join(p['optional_ingredients'], 2)})"
+        badge = ""
+        if p.get("dietary_status") == "belum_terverifikasi":
+            has_unverified = True
+            dnote = (p.get("dietary_notes") or [""])[0]
+            badge = f" — *belum terverifikasi* ({dnote})" if dnote else " — *belum terverifikasi*"
+        lines.append(f"{i}. **{p['name']}** ({p['country']}){tail}{badge}")
+    if has_unverified:
+        notes.append("Catatan: resep bertanda *belum terverifikasi* memakai saus/bumbu/bahan olahan yang komposisinya belum rinci di database, jadi pastikan cek label kemasannya sebelum memasak.")
     caveat = (
         "(Tingkat pedas dan kemudahan kuperkirakan dari bahan dan jumlah langkahnya, ya.)"
         if set(prefs) & {"pedas", "mudah", "cepat"}
@@ -239,9 +264,96 @@ def culinary_reply(picks: list[dict], filt: dict, rng: random.Random) -> str:
     return "\n\n".join(parts)
 
 
+def content_check_reply(filt: dict, rng: random.Random) -> str:
+    info = filt.get("inspection") or {}
+    terms = _join(info.get("queried_terms") or [], 3) or "bahan tersebut"
+    dish = info.get("dish_query") or "masakan tersebut"
+    if not info.get("found"):
+        return (
+            f"Komposisi **{dish}** bisa berbeda tergantung resep dan penjualnya, termasuk penggunaan bahan utama, "
+            "kaldu, maupun saus/bumbu olahan. Di database RecipeMate, daftar bahan spesifik untuk masakan tersebut "
+            f"belum tersedia sehingga aku belum bisa memastikan apakah mengandung **{terms}** tanpa memeriksa daftar bahannya terlebih dahulu.\n\n"
+            f"Kalau kamu tidak boleh atau menghindari {terms}, beri tahu aku ya supaya seluruh rekomendasi berikutnya langsung kusaring."
+        )
+
+    lines = []
+    for item in info.get("inspections", []):
+        nm, ct, cnt = item["name"], item["country"], item["checked_count"]
+        if item["contains"]:
+            found = ", ".join(dict.fromkeys(f"{m['ingredient']} ({m['section']})" for m in item["matched_ingredients"]))
+            lines.append(f"- **Ya**, pada resep **{nm}** ({ct}) di database RecipeMate ({cnt} bahan diperiksa), terdeteksi mengandung **{terms}**: {found}.")
+        elif item["status"] == "belum_terverifikasi":
+            unc = ", ".join(dict.fromkeys(u["ingredient"] for u in item["unverified_ingredients"]))
+            lines.append(
+                f"- Pada resep **{nm}** ({ct}) di database RecipeMate ({cnt} bahan diperiksa), tidak tercantum **{terms}** secara langsung, "
+                f"tetapi statusnya **belum terverifikasi** karena menggunakan bahan olahan/saus berikut yang perlu dicek komposisinya: {unc}."
+            )
+        else:
+            lines.append(
+                f"- Pada resep **{nm}** ({ct}) di database RecipeMate ({cnt} bahan diperiksa), **tidak ditemukan** kandungan **{terms}** "
+                f"(bahan utama: {', '.join(item['breakdown'].get('utama', [])[:5]) or '-'})."
+            )
+    lines.append(
+        "Catatan: komposisi masakan di luar koleksi ini bisa berbeda tergantung resep atau penjual (misalnya pilihan daging, kaldu, atau saus). "
+        f"Jika kamu ingin menghindari {terms} untuk semua rekomendasi berikutnya, tinggal bilang saja ya."
+    )
+    return "\n".join(lines)
+
+
+def restriction_reply(filt: dict, rng: random.Random) -> str:
+    upd = filt.get("update") or {}
+    prof = filt.get("profile") or {}
+    action = upd.get("action")
+    cat_label = {
+        "alergi": "alergi",
+        "pantangan": "pantangan",
+        "tidak_suka": "bahan tidak disukai",
+        "diet": "pilihan diet",
+    }
+
+    if action == "clear_all":
+        return "Siap, seluruh pantangan, alergi, dan preferensi diet pada sesi ini sudah kuhapus. Kamu mau cari resep apa sekarang?"
+
+    if action == "remove":
+        rem = upd.get("removed") or []
+        req = upd.get("requested") or []
+        if rem:
+            msg = f"Siap, pantangan **{_join(rem, 4)}** sudah kuhapus dari sesi ini."
+        else:
+            msg = f"Pantangan **{_join(req, 4)}** sebelumnya memang belum tercatat di sesi ini."
+        active_parts = []
+        for k in ("alergi", "pantangan", "tidak_suka", "diet"):
+            if prof.get(k):
+                active_parts.append(f"{cat_label[k]}: {', '.join(prof[k])}")
+        if active_parts:
+            msg += " Batasan yang masih aktif: " + "; ".join(active_parts) + "."
+        else:
+            msg += " Saat ini tidak ada pantangan aktif tersisa."
+        return msg + " Mau cari resep apa sekarang?"
+
+    added = upd.get("added") or []
+    desc = ", ".join(f"**{a['term']}** ({cat_label.get(a['category'], a['category'])})" for a in added)
+    active_parts = []
+    for k in ("alergi", "pantangan", "tidak_suka", "diet"):
+        if prof.get(k):
+            active_parts.append(f"{cat_label[k]}: {', '.join(prof[k])}")
+    summary = " | ".join(active_parts)
+    return (
+        f"Siap, aku sudah mencatat {desc} ke dalam konteks sesi percakapan ini.\n"
+        f"- Profil batasan aktif: {summary}.\n"
+        "Mulai sekarang, seluruh rekomendasi resep akan kuperiksa bahan utama, tambahan, bumbu/saus, kaldu, dan bahan olahannya "
+        "terhadap batasan tersebut tanpa perlu kamu ulangi lagi.\n"
+        "Mau kucarikan rekomendasi resep yang sesuai sekarang, atau lagi pengin jenis masakan tertentu?"
+    )
+
+
 def quick_replies(intent: str, mode: str, picks: list[dict], f: dict) -> list[str]:
     if intent == "pamit":
         return []
+    if mode == "content_check":
+        return ["Aku tidak boleh makan babi", "Rekomendasikan makanan berkuah", "Resep masakan Indonesia"]
+    if mode == "restriction":
+        return ["Rekomendasikan makanan pedas", "Carikan resep berkuah", "Resep masakan Indonesia"]
     if mode == "search" and picks:
         q = ["Bahan-bahannya apa saja?", "Cara masaknya gimana?"]
         if len(picks) > 1:

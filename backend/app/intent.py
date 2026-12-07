@@ -24,22 +24,37 @@ def preprocess(t: str) -> str:
     return ' '.join(w for w in toks if w)
 
 
-def _build() -> Pipeline:
+def _load_intent_config() -> dict:
+    cfg_path = DATA_DIR / 'intent_model_config.json'
+    if cfg_path.exists():
+        try:
+            return json.loads(cfg_path.read_text(encoding='utf-8'))
+        except Exception:
+            pass
+    return {}
+
+
+def _build(c_value: float = 1.0, seed: int = 42) -> Pipeline:
     feats = FeatureUnion([
         ('word', TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1)),
         ('char', TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 5), sublinear_tf=True, min_df=2))])
-    return Pipeline([('tfidf', feats), ('clf', LinearSVC(C=1.0, random_state=42))])
+    return Pipeline([('tfidf', feats), ('clf', LinearSVC(C=c_value, random_state=seed))])
 
 
-def train_from_csv() -> Pipeline:
+def train_from_csv(c_value: float = 1.0, seed: int = 42) -> Pipeline:
     df = pd.concat([pd.read_csv(DATA_DIR / f, encoding='utf-8-sig') for f in ('intent_train.csv', 'intent_validation.csv')])
-    m = _build()
+    m = _build(c_value=c_value, seed=seed)
     m.fit(df.text.map(preprocess), df.intent)
     return m
 
 
 class IntentClassifier:
     def __init__(self):
+        self.config = _load_intent_config()
+        c_val = float(self.config.get('C', 1.0))
+        seed = int(self.config.get('random_seed', 42))
+        self.default_threshold = float(self.config.get('confidence_threshold', INTENT_THRESHOLD))
+        self.fallback_label = str(self.config.get('fallback_label', 'tidak_yakin'))
         self.model = None
         try:
             with warnings.catch_warnings():
@@ -47,14 +62,26 @@ class IntentClassifier:
                 self.model = joblib.load(DATA_DIR / 'intent_model.joblib')
             self.model.decision_function(['tes'])
         except Exception:
-            self.model = train_from_csv()
-        self.labels = list(self.model.classes_)
+            self.model = train_from_csv(c_value=c_val, seed=seed)
+        labels_path = DATA_DIR / 'intent_labels.joblib'
+        if labels_path.exists():
+            try:
+                loaded_labels = list(joblib.load(labels_path))
+                if loaded_labels == list(self.model.classes_):
+                    self.labels = loaded_labels
+                else:
+                    self.labels = list(self.model.classes_)
+            except Exception:
+                self.labels = list(self.model.classes_)
+        else:
+            self.labels = list(self.model.classes_)
 
-    def predict(self, text: str, threshold: float = INTENT_THRESHOLD) -> dict:
+    def predict(self, text: str, threshold: float | None = None) -> dict:
+        th = self.default_threshold if threshold is None else threshold
         d = self.model.decision_function([preprocess(text)])[0]
         order = d.argsort()[::-1]
         i = int(order[0])
-        return {'intent': self.labels[i] if d[i] >= threshold else 'tidak_yakin', 'raw_intent': self.labels[i],
+        return {'intent': self.labels[i] if d[i] >= th else self.fallback_label, 'raw_intent': self.labels[i],
                 'score': float(d[i]), 'top3': [(self.labels[j], round(float(d[j]), 3)) for j in order[:3]]}
 
 

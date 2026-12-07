@@ -8,9 +8,13 @@ export type RecipeCardData = {
   n_steps: number
   matched?: string[]
   missing_main?: string[]
+  optional_ingredients?: string[]
   score?: number | null
   emoji: string
   hue: number
+  dietary_status?: 'terverifikasi' | 'belum_terverifikasi' | string | null
+  dietary_notes?: string[]
+  checked_ingredients?: number | null
 }
 export type IngredientLine = { text: string; ingredient: string; role: 'utama' | 'tambahan'; optional: boolean; garnish: boolean }
 export type RecipeDetail = RecipeCardData & { ingredients: IngredientLine[]; steps: string[] }
@@ -37,6 +41,7 @@ export type ChatReply = {
   fallback_reason?: string | null
   quick_replies: string[]
   focus_recipe?: RecipeCardData | null
+  active_restrictions?: Record<string, string[]>
 }
 export type SessionItem = { id: string; title: string; updated: number; n: number }
 export type HealthInfo = {

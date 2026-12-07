@@ -40,9 +40,13 @@ DIET_WORDS = {
     "pescatarian": ("pescatarian", "pescetarian"),
 }
 NEG_TRIGGER = re.compile(
-    r"\b(?:tanpa|bebas|alergi(?:\s+(?:sama|terhadap))?|alergik|pantang(?:an)?|hindari|menghindari|jangan(?:\s+(?:pakai|pake|pakek|ada))?|"
-    r"(?:tidak|nggak|ngga|gak|ga|enggak|tdk)\s+(?:usah\s+|mau\s+|boleh\s+)?(?:pakai|pake|pakek|ada|makan|suka|mengandung|ngandung|pengen|mau|ingin)|"
-    r"lagi\s+diet|sedang\s+diet|diet|anti)\s+"
+    r"\b(?:tanpa|bebas|alergi(?:\s+(?:sama|terhadap|dengan))?|alergik|intoleran(?:\s+terhadap)?|"
+    r"pantang(?:an)?|hindari|menghindari|dilarang(?:\s+(?:makan|minum|pakai|pake))?|"
+    r"jangan(?:\s+(?:rekomendasikan|kasih|beri|berikan|sarankan|tampilkan|masukkan|pakai|pake|pakek|ada))?(?:\s+(?:resep|makanan|masakan|menu))?(?:\s+yang)?(?:\s+(?:mengandung|ngandung|pakai|pake|berbahan|ada))?|"
+    r"(?:tidak|nggak|ngga|gak|ga|enggak|tdk|tak)\s+(?:usah\s+|mau\s+|boleh\s+|bisa\s+|dapat\s+)?(?:pakai|pake|pakek|ada|punya|makan|minum|konsumsi|suka|doyan|mengandung|ngandung|pengen|mau|ingin)|"
+    r"(?:tidak|nggak|ngga|gak|ga|enggak|tdk|tak)\s+(?:boleh|bisa|dapat)(?:\s+(?:makan|minum|konsumsi|pakai|pake))?|"
+    r"(?:gabisa|gakbisa|nggabisa|nggakbisa|gaboleh|gakboleh|nggakboleh|gboleh|gbs|gblh|gamakan|gakmakan|gapunya|gakpunya|nggakpunya|gasuka|gaksuka|nggaksuka)(?:\s+(?:makan|minum|konsumsi|pakai|pake))?|"
+    r"kurang\s+suka|lagi\s+diet|sedang\s+diet|diet|anti)\s+"
 )
 NEG_CUT = re.compile(
     r"[.?!;]|\b(?:tapi|tetapi|namun|pakai|pake|pakek|dengan|yang|untuk|buat|supaya|karena|lalu|terus|dan (?:aku|saya|ada|punya)|tolong|please|min|kak|dong|deh|nih|ya)\b|\b(?:dalam|di)\s+rekomendasi"
@@ -65,8 +69,13 @@ class RuleExtractor:
                 continue
             names.setdefault(nm, nm)
         self.name_list = sorted(names, key=len, reverse=True)
+        hyphen_space = [k for k in self.rec._hyphen_map if k not in self.rec.vocab_set]
         self._cand_ings = sorted(
-            list(self.rec.vocab_list) + [a for a in ALIASES if a not in self.rec.vocab_set],
+            list(dict.fromkeys(
+                list(self.rec.vocab_list)
+                + hyphen_space
+                + [a for a in ALIASES if a not in self.rec.vocab_set]
+            )),
             key=len,
             reverse=True,
         )
@@ -96,7 +105,7 @@ class RuleExtractor:
         return spans, t
 
     def _ingredients_in(self, text: str) -> list[str]:
-        t = re.sub(r"[^a-z\s]", " ", text.lower())
+        t = re.sub(r"[^a-z\s]", " ", text.lower().replace("-", " "))
         t = re.sub(r"\b(?:mau|ingin|pengen|biar|supaya|tidak|nggak|gak|ga|belum|kurang)\s+tahu\b", " ", t)
         t = re.sub(r"\b(?:bumbu|bumbunya|rempah|rempahnya)\b(?!\s+(?:dapur|kari|rendang|bubuk|halus))", " ", t)
         t = self._strip_nya(t)
@@ -104,9 +113,10 @@ class RuleExtractor:
         found: list[tuple[int, str]] = []
         taken = [False] * len(t)
         for ing in self._cand_ings:
-            if len(ing) < 3:
+            surf = ing.replace("-", " ")
+            if len(surf) < 3:
                 continue
-            for m in re.finditer(rf"(?<=\s){re.escape(ing)}(?=\s)", t):
+            for m in re.finditer(rf"(?<=\s){re.escape(surf)}(?=\s)", t):
                 if not any(taken[m.start():m.end()]):
                     for i in range(m.start(), m.end()):
                         taken[i] = True
@@ -160,14 +170,36 @@ class RuleExtractor:
         return re.sub(r"\s+", " ", low).strip()
 
     def extract(self, text: str) -> EntityExtraction:
+        from .dietary import detect_content_question, extract_restriction_terms_from_clause
+
         low = text.lower()
         excluded: list[str] = []
         positive_text = low
+
+        # Pertanyaan kandungan ("Sup asam pedas mengandung babi ngga?"): jangan masukkan bahan yang ditanyakan ke bahan dimiliki/dikecualikan
+        cq = detect_content_question(text, self.rec)
+        if cq is not None:
+            return EntityExtraction(
+                bahan=[],
+                bahan_dikecualikan=[],
+                nama_resep=cq.get("dish_query"),
+                negara=[],
+                diet=[],
+                preferensi=[],
+                referensi="resep_terakhir" if cq.get("refers_active") else "tidak_ada",
+                nomor_resep=None,
+            )
+
         for m in list(NEG_TRIGGER.finditer(low)):
             rest = low[m.end():]
             cut = NEG_CUT.search(rest)
             clause = rest[:cut.start()] if cut else rest
+            if re.match(r"^\s*(?:terlalu\s+)?(?:pedas|manis|asin|ribet|lama)\b", clause):
+                continue
             found = self._ingredients_in(clause)
+            for term in extract_restriction_terms_from_clause(clause, self.rec):
+                if term not in found:
+                    found.append(term)
             if re.search(r"\b(susu|laktosa|dairy|susunya)\b", clause) and "susu" not in found:
                 found.append("susu")
             for n in found:
@@ -259,10 +291,12 @@ def validate(ent: EntityExtraction, rec: Recommender) -> EntityExtraction:
             b.satuan if b.satuan in UNIT_ALIASES.values() else None
         )
         bahan.append(Bahan(nama=n, jumlah=b.jumlah, satuan=unit))
+    from .dietary import canonicalize_restriction_term
+
     excl = []
     for e in ent.bahan_dikecualikan:
         e = e.strip().lower()
-        n = e if e in rec.DAIRY_TERMS else (rec.normalize(e) or e)
+        n = canonicalize_restriction_term(e, rec) or (e if e in rec.DAIRY_TERMS else (rec.normalize(e) or e))
         if n and n not in excl and n not in seen:
             excl.append(n)
     place = {c.lower(): c for c in rec.countries + rec.regions}

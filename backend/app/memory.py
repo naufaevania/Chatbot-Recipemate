@@ -23,6 +23,8 @@ EMPTY_STATE = {
     "last_entities": {},
     "pantry_ingredients": [],
     "allergies": [],
+    "prohibitions": [],
+    "dislikes": [],
     "diet_profile": [],
     "preferred_cuisines": [],
     "cooking_prefs": [],

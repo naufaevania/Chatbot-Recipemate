@@ -4,11 +4,20 @@ import random
 import re
 from .config import DATA_DIR, MEMORY_TURNS, TOP_K
 from .culinary_knowledge import lookup_knowledge
+from .dietary import (
+    all_active_forbidden,
+    apply_dietary_update,
+    detect_content_question,
+    extract_dietary_update,
+    get_active_restrictions,
+    is_standalone_restriction_statement,
+    validate_picks_final,
+)
 from .extractor import RuleExtractor, validate
 from .gemini_client import GeminiService
 from .intent import get_intent_classifier
 from .memory import Memory
-from .rag import DETAIL_INTENTS, MORE_WORDS, Retriever, SEARCH_INTENTS
+from .rag import ADD_ING_CUE, DETAIL_INTENTS, MORE_WORDS, REPLACE_ING_CUE, Retriever, SEARCH_INTENTS
 from .recipes import RecipeStore
 from .recommender import get_recommender
 from .schemas import EntityExtraction, TurnUnderstanding
@@ -16,10 +25,12 @@ from .style import (
     CANNED,
     START_CHIPS,
     canned,
+    content_check_reply,
     culinary_reply,
     detail_reply,
     modify_reply,
     quick_replies,
+    restriction_reply,
     search_reply,
     substitute_reply,
 )
@@ -39,6 +50,8 @@ INTENTS = {
     "cari_pengganti_bahan",
     "modifikasi_resep",
     "tanya_kuliner",
+    "cek_kandungan_bahan",
+    "atur_pantangan",
     "di_luar_topik",
 }
 
@@ -55,9 +68,11 @@ OFFER_TEXT = {
 }
 
 MOD_PATTERN = re.compile(
-    r"\b(?:lebih\s+(?:manis|pedas|gurih|asin|ringan|sehat|mudah|cepat)|"
+    r"\b(?:lebih\s+(?:manis|pedas|gurih|asin|ringan|sehat|mudah|cepat|tidak\s+pedas)|"
     r"kurangi\s+(?:pedas|gula|garam|minyak|manis)|"
+    r"kurang\s+(?:pedas|manis|asin)|"
     r"(?:tidak|nggak|gak|ga)\s+terlalu\s+(?:pedas|manis|asin)|"
+    r"biar\s+(?:tidak|nggak|gak|ga)\s+(?:pedas|manis|asin)|"
     r"untuk\s+\d+\s*(?:porsi|orang)|jadi\s+\d+\s*(?:porsi|orang)|"
     r"versi\s+(?:vegetarian|vegan|halal)|"
     r"kalau\s+(?:mau|ingin|pengen|pengin)\s+lebih)\b"
@@ -102,9 +117,13 @@ class ChatService:
         if state.get("pantry_ingredients"):
             lines.append("- Bahan yang disebut dimiliki pengguna: " + ", ".join(state["pantry_ingredients"][-10:]))
         if state.get("allergies"):
-            lines.append("- Alergi / bahan pantangan persisten: " + ", ".join(state["allergies"]))
+            lines.append("- Alergi (kategori medis, wajib dipatuhi): " + ", ".join(state["allergies"]))
+        if state.get("prohibitions"):
+            lines.append("- Pantangan wajib (tidak boleh/tidak bisa dimakan): " + ", ".join(state["prohibitions"]))
+        if state.get("dislikes"):
+            lines.append("- Bahan tidak disukai: " + ", ".join(state["dislikes"]))
         if state.get("diet_profile"):
-            lines.append("- Preferensi diet sesi: " + ", ".join(state["diet_profile"]))
+            lines.append("- Pilihan diet sesi: " + ", ".join(state["diet_profile"]))
         if state.get("cooking_prefs"):
             lines.append("- Preferensi memasak: " + ", ".join(state["cooking_prefs"]))
         if state.get("discussed_subs"):
@@ -216,17 +235,38 @@ class ChatService:
         if state.get("current_key") is not None and MOD_PATTERN.search(low) and not ent.bahan and not ent.negara:
             return "modifikasi_resep"
 
+        # 1b. Permintaan resep lain / resep mirip ("ada resep lain yang mirip?", "resep yang serupa")
+        if re.search(r"\b(resep|masakan|makanan|hidangan|menu)\b", low) and re.search(
+            r"\b(mirip|serupa|sejenis|similar|lain|lainnya|berbeda|variasi)\b", low
+        ) and not re.search(r"\b(ganti|gantinya|pengganti|diganti|substitusi)\b", low):
+            return "cari_resep"
+
+        # 1c. Penambahan atau penggantian daftar bahan di sesi ("Tambahkan telur ke bahan yang tadi")
+        if ent.bahan and (ADD_ING_CUE.search(low) or REPLACE_ING_CUE.search(low)):
+            return "cari_resep"
+
         # 2. Pertanyaan substitusi kontekstual ("susunya bisa diganti nggak?", "kalau nggak punya mentega?")
-        if SUB_CUE_PATTERN.search(low) and (ent.bahan or ent.bahan_dikecualikan) and re.search(
-            r"\b(ganti|gantinya|pengganti|diganti|substitusi|pakai apa|pake apa|nggak punya|gak punya|tidak punya|tidak ada|gak ada|nggak ada)\b",
-            low,
-        ) and not re.search(r"\b(resep|masakan|makanan|cari|rekomendasi)\b", low):
+        explicit_sub_word = bool(re.search(r"\b(ganti|gantinya|pengganti|diganti|substitusi|pakai apa|pake apa)\b", low))
+        stock_absence_q = bool(
+            not ent.bahan
+            and re.search(r"\b(nggak punya|gak punya|tidak punya|tidak ada|gak ada|nggak ada)\b", low)
+            and (has_active or "?" in text)
+        )
+        if SUB_CUE_PATTERN.search(low) and (ent.bahan or ent.bahan_dikecualikan) and (explicit_sub_word or stock_absence_q) and not re.search(
+            r"\b(resep|masakan|makanan|cari|rekomendasi)\b", low
+        ):
             return "cari_pengganti_bahan"
 
         # 3. Pengetahuan kuliner umum (jika tidak langsung meminta pencarian resep berbasis stok bahan/negara)
         k_hits = lookup_knowledge(text)
-        if k_hits and not (len(ent.bahan) >= 2 or ent.negara or re.search(r"\b(resep.*(?:dari|pakai|dengan)|rekomendasi)\b", low)):
-            if any(w in low for w in ("kenapa", "mengapa", "beda", "perbedaan", "fungsi", "cara simpan", "menyimpan", "tahan", "tips", "meal prep", "siapkan", "takaran", "konversi", "berapa ml", "berapa gram", "tanpa susu", "nasi sisa", "leftover", "autentik", "authentic", "dense", "bantat", "heavy cream", "baking powder", "baking soda", "taste better", "kurangi pedas", "less spicy", "vegetarian")):
+        explicit_knowledge = bool(
+            re.search(r"\b(apa\s+beda|bedanya|perbedaan|kenapa|mengapa|fungsi|cara\s+simpan|menyimpan|meal\s+prep|konversi|berapa\s+(?:ml|gram))\b", low)
+        ) and not re.search(r"\b(resep|rekomendasi|masak\s+apa)\b", low)
+        if k_hits and (
+            explicit_knowledge
+            or not (len(ent.bahan) >= 2 or ent.negara or re.search(r"\b(resep.*(?:dari|pakai|dengan)|rekomendasi)\b", low))
+        ):
+            if any(w in low for w in ("kenapa", "mengapa", "beda", "perbedaan", "fungsi", "cara simpan", "menyimpan", "tahan", "tips", "meal prep", "siapkan", "takaran", "konversi", "berapa ml", "berapa gram", "tanpa susu", "nasi sisa", "leftover", "autentik", "authentic", "dense", "bantat", "heavy cream", "baking powder", "baking soda", "taste better", "lebih enak", "kurangi pedas", "less spicy", "vegetarian")):
                 return "tanya_kuliner"
 
         intent = pred["intent"]
@@ -277,6 +317,10 @@ class ChatService:
             return modify_reply(r.filters, rng)
         if r.mode == "culinary":
             return culinary_reply(r.picks, r.filters, rng)
+        if r.mode == "content_check":
+            return content_check_reply(r.filters, rng)
+        if r.mode == "restriction":
+            return restriction_reply(r.filters, rng)
         return search_reply(
             r.picks,
             r.filters,
@@ -294,6 +338,8 @@ class ChatService:
             return {"rewrite": "cara masaknya gimana?", "key": r.focus_key}, "bahan"
         if r.mode == "substitute" and r.filters.get("offer_ing"):
             return {"rewrite": f"resep dengan {r.filters['offer_ing']}", "key": None}, "sub"
+        if r.mode == "restriction":
+            return {"rewrite": "rekomendasikan resep yang sesuai pantanganku", "key": None}, None
         return None, None
 
     def _canned_or_gemini(self, intent: str, message: str, history: list[dict], state: dict, rng: random.Random) -> tuple[str, bool, str]:
@@ -334,9 +380,6 @@ class ChatService:
             state["current_key"] = fid
             state["last_keys"] = [fid] + [k for k in state["last_keys"] if k != fid]
             state.setdefault("last_names", {})[str(fid)] = self.store.card(fid)["name"]
-
-        if CLEAR_ALLERGY_PATTERN.search(message.lower()):
-            state["allergies"] = []
 
         rng = random.Random(f"{sid}-{len(history)}")
         original, pend = message, state.get("pending")
@@ -381,14 +424,85 @@ class ChatService:
                 "context": "",
                 "quick_replies": q_rep,
                 "focus_recipe": self._focus_card(state),
+                "active_restrictions": get_active_restrictions(state),
                 "intent_score": 0.0,
             }
 
         pred = self.intent.predict(message)
+
+        # Prioritas 1: Pertanyaan kandungan bahan ("Sup asam pedas mengandung babi ngga?")
+        # Jawab langsung dari pemeriksaan bahan resep, jangan simpan bahan ke pantangan / pantry, jangan lempar rekomendasi tak diminta.
+        cq = detect_content_question(message, self.rec)
+        if cq is not None:
+            r = self.retriever.check_content(message, cq, state)
+            gem_reply = self.gemini.answer(original, history, r.context, self._state_summary(state)) if self.gemini.enabled else None
+            used_gemini = bool(gem_reply)
+            if gem_reply:
+                answer_by, reply, fallback_reason = "gemini", gem_reply, None
+            else:
+                answer_by, reply, fallback_reason = "validasi_bahan", content_check_reply(r.filters, rng), self.gemini.last_error_reason
+            q_rep = quick_replies("cek_kandungan_bahan", "content_check", [], r.filters)
+            ent_dict = EntityExtraction(nama_resep=cq.get("dish_query")).model_dump()
+            meta = {"used_gemini": used_gemini, "answer_by": answer_by, "fallback_reason": fallback_reason, "quick_replies": q_rep}
+            self.memory.add(sid, "user", original, "cek_kandungan_bahan")
+            self.memory.add(sid, "ai", reply, "cek_kandungan_bahan", [], ent_dict, meta=meta)
+            self.memory.save_state(sid, state)
+            return {
+                "session_id": sid,
+                "intent": "cek_kandungan_bahan",
+                "reply": reply,
+                "picks": [],
+                "entities": ent_dict,
+                "used_gemini": used_gemini,
+                "answer_by": answer_by,
+                "fallback_reason": fallback_reason,
+                "context": r.context,
+                "quick_replies": q_rep,
+                "focus_recipe": self._focus_card(state),
+                "active_restrictions": get_active_restrictions(state),
+                "intent_score": round(pred["score"], 3),
+            }
+
+        # Prioritas 2: Pembaruan pantangan terstruktur (alergi / pantangan wajib / tidak disukai / diet / penghapusan eksplisit)
+        diet_upd = extract_dietary_update(message, self.rec)
         u = self._understand_turn(message, history, state, pred)
         ent: EntityExtraction = u["ent"]
         intent: str = u["intent"]
         is_new_topic: bool = u["is_new_topic"]
+
+        # Pastikan penghapusan eksplisit atau penambahan pantangan tersimpan dengan kategori yang benar
+        upd_result = apply_dietary_update(state, diet_upd) if diet_upd.is_explicit_update else None
+        if diet_upd.is_explicit_update and is_standalone_restriction_statement(message, diet_upd, ent, state):
+            r = self.retriever.manage_restrictions(upd_result, state)
+            offer, _ = self._offer("atur_pantangan", r, [])
+            state["pending"] = offer
+            gem_reply = self.gemini.answer(original, history, r.context, self._state_summary(state)) if self.gemini.enabled else None
+            used_gemini = u["used_extract"] or bool(gem_reply)
+            if gem_reply:
+                answer_by, reply, fallback_reason = "gemini", gem_reply, None
+            else:
+                answer_by, reply, fallback_reason = "profil_pantangan", restriction_reply(r.filters, rng), self.gemini.last_error_reason
+            q_rep = quick_replies("atur_pantangan", "restriction", [], r.filters)
+            ent_dict = ent.model_dump()
+            meta = {"used_gemini": used_gemini, "answer_by": answer_by, "fallback_reason": fallback_reason, "quick_replies": q_rep}
+            self.memory.add(sid, "user", original, "atur_pantangan")
+            self.memory.add(sid, "ai", reply, "atur_pantangan", [], ent_dict, meta=meta)
+            self.memory.save_state(sid, state)
+            return {
+                "session_id": sid,
+                "intent": "atur_pantangan",
+                "reply": reply,
+                "picks": [],
+                "entities": ent_dict,
+                "used_gemini": used_gemini,
+                "answer_by": answer_by,
+                "fallback_reason": fallback_reason,
+                "context": r.context,
+                "quick_replies": q_rep,
+                "focus_recipe": self._focus_card(state),
+                "active_restrictions": get_active_restrictions(state),
+                "intent_score": round(pred["score"], 3),
+            }
 
         # Pertanyaan detail tanpa menanyakan bahan/langkah spesifik, namun membawa filter -> cari/saring resep
         if intent in DETAIL_INTENTS and not ent.nama_resep and (ent.bahan or ent.preferensi or ent.negara or ent.diet or ent.bahan_dikecualikan):
@@ -399,15 +513,26 @@ class ChatService:
             if state.get("current_key") is None or not asks_detail:
                 intent = "cari_resep"
 
-        # Perbarui profil sesi persisten dari entitas yang baru disebut
-        for b in ent.bahan:
-            if b.nama not in state["pantry_ingredients"]:
-                state["pantry_ingredients"].append(b.nama)
-        for ex_ing in ent.bahan_dikecualikan:
-            if ex_ing not in state["allergies"]:
-                state["allergies"].append(ex_ing)
-            if ex_ing in state["pantry_ingredients"]:
-                state["pantry_ingredients"].remove(ex_ing)
+        # Perbarui profil sesi persisten dari entitas yang baru disebut.
+        # Bedakan "tidak punya X" (stok sementara, hanya dikecualikan pada pencarian ini) vs pantangan/alergi persisten.
+        is_stock_absence_only = bool(
+            re.search(r"\b(?:tidak|nggak|ngga|gak|ga|enggak)\s+punya\b|\b(?:gapunya|gakpunya|nggakpunya)\b", message.lower())
+            and not diet_upd.is_explicit_update
+        )
+        active_forb = set(all_active_forbidden(state))
+        if not is_stock_absence_only:
+            for ex_ing in ent.bahan_dikecualikan:
+                if ex_ing not in active_forb:
+                    state.setdefault("prohibitions", []).append(ex_ing)
+                    active_forb.add(ex_ing)
+                if ex_ing in state["pantry_ingredients"]:
+                    state["pantry_ingredients"].remove(ex_ing)
+        if REPLACE_ING_CUE.search(message.lower()) and ent.bahan:
+            state["pantry_ingredients"] = [b.nama for b in ent.bahan if b.nama not in active_forb]
+        else:
+            for b in ent.bahan:
+                if b.nama not in state["pantry_ingredients"] and b.nama not in active_forb:
+                    state["pantry_ingredients"].append(b.nama)
         for d in ent.diet:
             if d not in state["diet_profile"]:
                 state["diet_profile"].append(d)
@@ -463,6 +588,19 @@ class ChatService:
                 r = None
 
             if r is not None:
+                # Gerbang validasi akhir wajib sebelum dikirim ke Gemini atau frontend (LLM tidak dapat melewati aturan ini)
+                final_forbidden = all_active_forbidden(state, ent.bahan_dikecualikan)
+                final_diets = list(dict.fromkeys(list(state.get("diet_profile", [])) + list(ent.diet)))
+                if r.mode in {"search", "culinary"} and r.picks and (final_forbidden or final_diets):
+                    r.picks, rejected_gate = validate_picks_final(
+                        r.picks, self.rec, self.store, final_forbidden, final_diets
+                    )
+                    if rejected_gate and not r.picks and r.mode == "search":
+                        r.context = (
+                            "TIDAK ADA RESEP YANG LOLOS VALIDASI AKHIR PANTANGAN. "
+                            f"Pantangan aktif: {final_forbidden or '-'}, diet: {final_diets or '-'}. "
+                            "Jelaskan jujur kepada pengguna bahwa belum ditemukan resep yang dapat dipastikan aman."
+                        )
                 picks = r.picks
                 ctx = r.context
                 no_filter = (
@@ -552,6 +690,7 @@ class ChatService:
             "context": ctx,
             "quick_replies": q_rep,
             "focus_recipe": self._focus_card(state),
+            "active_restrictions": get_active_restrictions(state),
             "intent_score": round(pred["score"], 3),
         }
 

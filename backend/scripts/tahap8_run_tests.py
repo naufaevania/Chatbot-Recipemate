@@ -16,7 +16,7 @@ OUT = ROOT / "output_tahap8"; OUT.mkdir(exist_ok=True)
 svc = ChatService(); rec = svc.rec; pf = svc.retriever.prefs
 MODE = f"Gemini ({GEMINI_MODEL})" if svc.gemini.enabled else "templat offline (GEMINI_API_KEY belum diisi)"
 DELAY = float(os.getenv("TEST_DELAY", "6" if svc.gemini.enabled else "0"))
-Q = pd.read_csv(ROOT / "tahap8" / "test_questions.csv", encoding="utf-8-sig").fillna("")
+Q = pd.read_csv(ROOT / "tahap8" / "test_questions.csv", encoding="utf-8-sig", dtype=str).fillna("")
 
 
 # ---------------------------------------------------------------- pemeriksaan per resep (dipakai juga untuk metrik kepatuhan filter)
@@ -78,7 +78,7 @@ names_idx = [(k, re.sub(r"\s+\d{3,}$", "", n)) for k, n in rec.names.items() if 
 
 def grounding(resp, message):
     ctx = resp.get("context", "")
-    if not ctx or resp["answer_by"] == "baku":
+    if not ctx or resp["answer_by"] in ("baku", "profil_pantangan"):
         return None
     reply = resp["reply"].lower(); c = ctx.lower(); m = message.lower()
     pick_names = {p["name"].lower() for p in resp["picks"]}
@@ -87,7 +87,8 @@ def grounding(resp, message):
     body = reply
     for pn in sorted(pick_names, key=len, reverse=True):   # nama resep bukan klaim bahan
         body = body.replace(pn, " ")
-    ings = [i for i in svc.rules._ingredients_in(body) if i not in c and i not in m]
+    ctx_ings = set(svc.rules._ingredients_in(c)) | set(svc.rules._ingredients_in(m))
+    ings = [i for i in svc.rules._ingredients_in(body) if i not in c and i not in m and i not in ctx_ings]
     issues = {"resep_asing": foreign[:3], "angka_tidak_ada_di_konteks": nums[:3], "bahan_tidak_ada_di_konteks": ings[:5]}
     return {k: v for k, v in issues.items() if v}
 

@@ -31,6 +31,22 @@ export default function RecipeCard({ recipe, onOpen, compact }: { recipe: Recipe
         {recipe.missing_main && recipe.missing_main.length > 0 && (
           <p className="line-clamp-1 text-xs text-[#a0705a]">Belum ada: {recipe.missing_main.slice(0, 3).join(', ')}</p>
         )}
+        {!compact && recipe.optional_ingredients && recipe.optional_ingredients.length > 0 && (
+          <p className="line-clamp-1 text-[11px] text-[#7c8379]">Opsional: {recipe.optional_ingredients.slice(0, 2).join(', ')}</p>
+        )}
+        {recipe.dietary_status === 'terverifikasi' && (
+          <span className="mt-0.5 inline-flex w-fit items-center rounded-full bg-[#e6f3ea] px-2 py-0.5 text-[11px] font-medium text-[#245937]">
+            ✓ Bahan diperiksa{recipe.checked_ingredients ? ` (${recipe.checked_ingredients})` : ''}
+          </span>
+        )}
+        {recipe.dietary_status === 'belum_terverifikasi' && (
+          <span
+            title={recipe.dietary_notes?.join(' ') || 'Ada bahan olahan/saus yang perlu dicek labelnya'}
+            className="mt-0.5 inline-flex w-fit items-center rounded-full bg-[#fef3db] px-2 py-0.5 text-[11px] font-medium text-[#8a5311]"
+          >
+            ⚠ Belum terverifikasi (cek label saus/olahan)
+          </span>
+        )}
       </div>
     </button>
   )

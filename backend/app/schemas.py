@@ -33,7 +33,7 @@ class TurnUnderstanding(BaseModel):
         description=(
             "Salah satu dari: sapaan, terima_kasih, pamit, bantuan, cari_resep, cari_resep_negara, "
             "cari_resep_tanpa_bahan, rekomendasi_resep, tanya_bahan, tanya_cara_masak, tanya_takaran, "
-            "cari_pengganti_bahan, modifikasi_resep, tanya_kuliner, di_luar_topik"
+            "cari_pengganti_bahan, modifikasi_resep, tanya_kuliner, cek_kandungan_bahan, atur_pantangan, di_luar_topik"
         ),
     )
     is_new_topic: bool = Field(
@@ -70,9 +70,13 @@ class RecipeCardOut(BaseModel):
     n_steps: int
     matched: list[str] = []
     missing_main: list[str] = []
+    optional_ingredients: list[str] = []
     score: Optional[float] = None
     emoji: str = "🍽️"
     hue: int = 140
+    dietary_status: Optional[str] = None
+    dietary_notes: list[str] = []
+    checked_ingredients: Optional[int] = None
 
 
 class ChatIn(BaseModel):
@@ -104,3 +108,4 @@ class ChatOut(BaseModel):
     fallback_reason: Optional[str] = None
     quick_replies: list[str] = []
     focus_recipe: Optional[RecipeCardOut] = None
+    active_restrictions: dict = {}

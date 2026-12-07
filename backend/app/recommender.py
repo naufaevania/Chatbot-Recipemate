@@ -12,21 +12,30 @@ from .config import DATA_DIR
 
 warnings.filterwarnings("ignore", message=".*InconsistentVersionWarning.*")
 
-# Alias umum (salah ketik / ejaan lain) -> nama baku di kosakata
+# Alias umum (sinonim bahasa Indonesia/Inggris, salah ketik, dan variasi penulisan) -> nama baku di kosakata
 ALIASES = {
     "telor": "telur", "telur ayam": "telur", "egg": "telur", "eggs": "telur",
+    "cumi": "cumi-cumi", "cumi cumi": "cumi-cumi", "cumi-cumi": "cumi-cumi",
+    "squid": "cumi-cumi", "calamari": "cumi-cumi", "sotong": "cumi-cumi",
     "cabe": "cabai", "cabe rawit": "cabai rawit", "cabe merah": "cabai merah",
-    "cabe hijau": "cabai hijau", "lombok": "cabai", "chili": "cabai",
-    "bwang putih": "bawang putih", "garlic": "bawang putih",
+    "cabe hijau": "cabai hijau", "lombok": "cabai", "chili": "cabai", "chilli": "cabai",
+    "chilies": "cabai", "chillies": "cabai", "red chili": "cabai merah", "green chili": "cabai hijau",
+    "bird eye chili": "cabai rawit", "cabe keriting": "cabai keriting",
+    "bwang putih": "bawang putih", "baput": "bawang putih", "garlic": "bawang putih",
+    "bamer": "bawang merah", "shallot": "bawang merah", "shallots": "bawang merah",
     "bawang bombai": "bawang bombay", "bombay": "bawang bombay", "onion": "bawang bombay", "onions": "bawang bombay",
     "kentang": "kentang", "potato": "kentang", "potatoes": "kentang",
     "tomat": "tomat", "tomato": "tomat", "tomatoes": "tomat",
     "wortel": "wortel", "carrot": "wortel", "carrots": "wortel",
-    "ayam fillet": "dada ayam", "fillet ayam": "dada ayam", "chicken": "ayam", "chicken breast": "dada ayam",
-    "daging sapi cincang": "daging sapi giling", "sapi giling": "daging sapi giling", "beef": "daging sapi", "ground beef": "daging sapi giling",
+    "ayam fillet": "dada ayam", "fillet ayam": "dada ayam", "chicken": "ayam",
+    "daging ayam": "ayam", "chicken breast": "dada ayam", "chicken thigh": "paha ayam",
+    "daging sapi cincang": "daging sapi giling", "sapi giling": "daging sapi giling",
+    "beef": "daging sapi", "ground beef": "daging sapi giling",
     "keju mozarella": "keju mozzarella", "mozarella": "mozzarella", "cheese": "keju",
-    "terigu": "tepung terigu", "tepung": "tepung terigu", "flour": "tepung terigu", "maizena": "tepung maizena", "cornstarch": "tepung maizena",
-    "kecap": "kecap manis", "soy sauce": "kecap asin",
+    "terigu": "tepung terigu", "tepung": "tepung terigu", "flour": "tepung terigu",
+    "maizena": "tepung maizena", "cornstarch": "tepung maizena",
+    "kecap": "kecap manis", "sweet soy sauce": "kecap manis", "soy sauce": "kecap asin",
+    "oyster sauce": "saus tiram", "fish sauce": "saus ikan",
     "sawi": "sawi hijau", "pisang": "pisang", "banana": "pisang",
     "gula pasir": "gula", "sugar": "gula", "brown sugar": "gula merah",
     "minyak": "minyak goreng", "oil": "minyak goreng", "olive oil": "minyak zaitun",
@@ -34,13 +43,87 @@ ALIASES = {
     "susu cair": "susu", "milk": "susu", "heavy cream": "krim kental", "whipping cream": "krim kental", "cream": "krim kental",
     "nasi putih": "nasi", "nasi sisa": "nasi", "leftover rice": "nasi", "rice": "nasi", "beras": "beras",
     "jeruk nipis": "jeruk nipis", "limau": "jeruk nipis", "lime": "jeruk nipis",
-    "bawang": "bawang merah", "shallot": "bawang merah",
-    "tahu putih": "tahu", "tofu": "tahu", "ikan": "ikan", "fish": "ikan",
-    "udang": "udang", "shrimp": "udang", "prawns": "udang",
-    "santan instan": "santan", "coconut milk": "santan",
+    "bawang": "bawang merah",
+    "tofu": "tahu", "tempeh": "tempe", "ikan": "ikan", "fish": "ikan",
+    "udang": "udang", "shrimp": "udang", "prawn": "udang", "prawns": "udang",
+    "santan instan": "santan", "coconut milk": "santan", "coconut": "kelapa",
     "mie": "mi", "noodle": "mi", "noodles": "mi",
     "baking soda": "soda kue", "garam": "garam", "salt": "garam",
+    "merica": "lada", "pepper": "lada", "black pepper": "lada hitam",
+    "daun sop": "seledri", "celery": "seledri",
+    "kol": "kubis", "cabbage": "kubis", "broccoli": "brokoli", "cauliflower": "kembang kol",
+    "spinach": "bayam", "mushroom": "jamur", "mushrooms": "jamur",
+    "toge": "tauge", "bean sprouts": "tauge", "corn": "jagung", "green beans": "buncis",
+    "terung": "terong", "eggplant": "terong", "timun": "mentimun", "ketimun": "mentimun", "cucumber": "mentimun",
+    "ginger": "jahe", "turmeric": "kunyit", "laos": "lengkuas", "galangal": "lengkuas",
+    "sereh": "serai", "lemongrass": "serai",
+    "scallion": "daun bawang", "scallions": "daun bawang", "spring onion": "daun bawang", "green onion": "daun bawang",
 }
+
+# Keluarga varian yang lazim saling menggantikan (Tahap 3, Langkah 3.1.1)
+SUBSTITUTABLE_FAMILIES = {
+    "ayam", "dada ayam", "paha ayam", "daging sapi", "daging babi", "ikan", "udang", "pasta", "mi",
+    "tahu", "bawang bombay", "lada", "cabai merah", "cabai rawit", "cabai hijau", "jamur", "tomat",
+    "santan", "beras", "nasi",
+}
+
+
+def _words_pattern(words: str) -> re.Pattern:
+    return re.compile(r"(?<![a-z])(?:" + words + r")(?![a-z])")
+
+
+_FISH = (
+    "ikan|salmon|tuna|sarden|teri|tongkol|cakalang|tenggiri|kakap|kerapu|lele|patin|gabus|nila|baronang|"
+    "bonito|katsuobushi|dashi|worcestershire|kimchi|caviar|masago|surimi"
+)
+_SHELLFISH = (
+    "udang|ebi|terasi|petis|cumi|cumi-cumi|gurita|kerang|remis|tiram|kepiting|lobster|scallop|siput|"
+    "teripang|belut|calamari|makanan laut|seafood"
+)
+# Aturan kelompok pantangan & pengecualian aman dari Tahap 3 (Langkah 3.2.1)
+ALLERGEN_GROUPS = {
+    "susu": {
+        "alias": ["susu", "dairy", "produk susu", "olahan susu", "laktosa"],
+        "pattern": _words_pattern(
+            "susu|keju|krim|mentega|yogurt|ghee|samin|buttermilk|creme|mascarpone|ricotta|"
+            "parmesan|mozzarella|pecorino|paneer|khoya|margarin|custard|gelato|es krim|"
+            "dulce de leche|whey|kefir|dadih|cokelat putih|karamel|pesto|butter"
+        ),
+        "subcategories": {"DAI_BUTTER", "DAI_CHEESE", "DAI_MILK", "DAI_YOGURT"},
+        "safe": _words_pattern(
+            "susu kedelai|susu almond|krim kelapa|krim kelapa kental|krim tartar|mentega putih|"
+            "mentega vegan|mentega kacang|kacang mentega|alpukat mentega|selada mentega|"
+            "selai kacang krim"
+        ),
+    },
+    "telur": {
+        "alias": ["telur", "egg", "telor"],
+        "pattern": _words_pattern("telur|mayones|meringue|custard"),
+        "subcategories": {"DAI_EGG"},
+        "safe": _words_pattern("telur rami|telur ikan|telur ikan smelt|mayones vegan"),
+    },
+    "kacang": {
+        "alias": ["kacang", "kacang-kacangan", "nut", "nuts", "peanut"],
+        "pattern": _words_pattern(
+            "kacang|almond|kenari|pecan|pistachio|hazelnut|macadamia|mete|marzipan|amaretto|pesto|oncom"
+        ),
+        "subcategories": {"NUT_TREE"},
+        "safe": None,
+    },
+    "ikan": {
+        "alias": ["ikan", "fish"],
+        "pattern": _words_pattern(_FISH),
+        "subcategories": {"SEA_FISH"},
+        "safe": None,
+    },
+    "seafood": {
+        "alias": ["seafood", "makanan laut", "hasil laut"],
+        "pattern": _words_pattern(_FISH + "|" + _SHELLFISH),
+        "subcategories": {"SEA_FISH", "SEA_CRUST", "SEA_CEPH", "SEA_SHELL"},
+        "safe": _words_pattern("jamur tiram|jamur tiram raja|pasta kerang"),
+    },
+}
+GROUP_OF_ALIAS = {alias: group for group, info in ALLERGEN_GROUPS.items() for alias in info["alias"]}
 
 
 NOT_INGREDIENT = {"mau", "ingin", "yang", "dengan", "tanpa", "dong", "saja", "bisa", "masak", "resep", "pakai", "punya", "apa", "vegetarian", "vegan", "halal"}
@@ -72,9 +155,26 @@ class Recommender:
         self.keys = [int(k) for k in art["recipe_keys"]]
         self.key_pos = {k: i for i, k in enumerate(self.keys)}
         self.idf = dict(zip(self.vocab.ingredient, self.vocab.idf))
+        self.n_recipes = dict(zip(self.vocab.ingredient, self.vocab.n_recipes))
         self.vocab_set = set(self.vocab.ingredient)
-        self.parent = {r.ingredient: r.parent for r in self.vocab.itertuples() if isinstance(r.parent, str)}
+        self.parent = {r.ingredient: r.parent for r in self.vocab.itertuples() if isinstance(r.parent, str) and r.parent}
+        self.relation = {r.ingredient: r.relation for r in self.vocab.itertuples() if isinstance(r.relation, str) and r.relation}
+        # Hubungkan varian bentuk potongan cumi ke induk cumi-cumi bila belum bertaut di kosakata
+        if "cincin cumi" in self.vocab_set and "cumi-cumi" in self.vocab_set and "cincin cumi" not in self.parent:
+            self.parent["cincin cumi"] = "cumi-cumi"
+            self.relation["cincin cumi"] = "variant"
+        self.known_set = self.vocab_set | set(self.parent.values())
+        self._hyphen_map = {n.replace("-", " "): n for n in self.known_set if "-" in n}
+        self._known_by_freq = sorted(self.known_set, key=lambda n: (-self.n_recipes.get(n, 0), n))
         self.category = dict(zip(self.vocab.ingredient, self.vocab.category_code))
+        norm_df = pd.read_csv(d / "ingredient_normalization.csv", encoding="utf-8-sig")
+        self.subcategory: dict[str, str] = {}
+        if "ingredient_name" in norm_df.columns and "subcategory_code" in norm_df.columns:
+            self.subcategory = {
+                str(r.ingredient_name): str(r.subcategory_code)
+                for r in norm_df.itertuples()
+                if isinstance(r.ingredient_name, str) and isinstance(r.subcategory_code, str)
+            }
         self.vocab_list = sorted(self.vocab_set, key=len, reverse=True)
         self.countries = sorted(self.recipes.country.dropna().unique().tolist())
         self.regions = sorted(self.recipes.region.dropna().unique().tolist())
@@ -83,35 +183,72 @@ class Recommender:
 
     # ---------------------------------------------------------------- normalisasi bahan
     def normalize(self, text: str) -> str | None:
-        """Ubah teks bahan dari pengguna menjadi nama baku di kosakata (atau None)."""
-        t = re.sub(r"\s+", " ", re.sub(r"[^a-z\s]", " ", str(text).lower())).strip()
-        t = re.sub(r"^(sedikit|beberapa|banyak|secukupnya|buah|butir|siung|batang|lembar|potong|ekor)\s+", "", t)
+        """Ubah teks bahan dari pengguna menjadi nama baku di kosakata (mendukung tanda hubung & sinonim)."""
+        raw = re.sub(r"\s+", " ", re.sub(r"[^a-z\-\s]", " ", str(text).lower())).strip(" -")
+        raw = re.sub(r"^(sedikit|beberapa|banyak|secukupnya|buah|butir|siung|batang|lembar|potong|ekor)\s+", "", raw)
+        if not raw:
+            return None
+        if raw in self.known_set:
+            return raw
+        if raw in ALIASES and ALIASES[raw] in self.known_set:
+            return ALIASES[raw]
+        t = re.sub(r"\s+", " ", raw.replace("-", " ")).strip()
         if not t:
             return None
-        if t in self.vocab_set:
+        if t in self.known_set:
             return t
-        if t in ALIASES and ALIASES[t] in self.vocab_set:
+        if t in self._hyphen_map:
+            return self._hyphen_map[t]
+        if t in ALIASES and ALIASES[t] in self.known_set:
             return ALIASES[t]
-        if len(t) < 5 or t in NOT_INGREDIENT:   # koreksi salah ketik hanya untuk kata yang cukup panjang
+        if len(t) < 4 or t in NOT_INGREDIENT:   # koreksi salah ketik hanya untuk kata yang cukup panjang
             return None
-        m = difflib.get_close_matches(t, self.vocab_set, n=1, cutoff=0.84)
-        return m[0] if m else None
+        close = difflib.get_close_matches(t, self._known_by_freq, n=5, cutoff=0.80)
+        if not close:
+            return None
+        best_ratio = max(difflib.SequenceMatcher(None, t, c).ratio() for c in close)
+        near = [c for c in close if difflib.SequenceMatcher(None, t, c).ratio() >= best_ratio - 0.04]
+        return max(near, key=lambda c: self.n_recipes.get(c, 0))
 
-    def ancestors(self, ing: str) -> list[str]:
-        out, cur = [], ing
-        while cur in self.parent and self.parent[cur] not in out:
-            cur = self.parent[cur]
-            out.append(cur)
+    def ancestor_chain(self, ing: str) -> list[tuple[str, str]]:
+        """Rantai (induk, relasi) dari `ing` ke atas ('variant' atau 'derived'), sesuai Tahap 2 & 3."""
+        out: list[tuple[str, str]] = []
+        seen: set[str] = {ing}
+        cur = ing
+        while cur in self.parent:
+            par = self.parent[cur]
+            if par in seen:
+                break
+            rel = self.relation.get(cur, "variant")
+            out.append((par, rel))
+            seen.add(par)
+            cur = par
         return out
 
+    def ancestors(self, ing: str) -> list[str]:
+        return [p for p, _ in self.ancestor_chain(ing)]
+
     def credit(self, u: str, r: str, role: str = "utama") -> Match:
+        """Kredit searah (0..1) bila pengguna punya `u` dan resep butuh `r` (Tahap 3, Langkah 3.1.1)."""
         if u == r:
             return Match(1.0, "exact")
-        if r in self.ancestors(u) or u in self.ancestors(r):
-            return Match(self.variant_credit, "variant")
-        pu, pr = self.parent.get(u), self.parent.get(r)
-        # hasil validasi terhadap output tahap 3: kredit sibling hanya berlaku untuk bahan utama
-        if pu and pu == pr and role == "utama":
+        needed_chain = self.ancestor_chain(r)
+        owned_chain = self.ancestor_chain(u)
+        # Pengguna punya induk dari bahan yang dibutuhkan (ayam -> dada ayam = 0.8; telur -> kuning telur = 1.0)
+        value = 1.0
+        for parent, kind in needed_chain:
+            value *= self.variant_credit if kind == "variant" else 1.0
+            if parent == u:
+                return Match(value, "variant" if value < 1.0 else "derived")
+        # Pengguna punya varian dari bahan yang dibutuhkan (dada ayam -> ayam = 1.0)
+        for parent, kind in owned_chain:
+            if kind != "variant":
+                break
+            if parent == r:
+                return Match(1.0, "variant")
+        # Sesama varian pada keluarga yang lazim saling menggantikan (dada ayam <-> paha ayam = 0.5)
+        shared = {p for p, k in needed_chain if k == "variant"} & {p for p, k in owned_chain if k == "variant"}
+        if shared & SUBSTITUTABLE_FAMILIES:
             return Match(self.sibling_credit, "sibling")
         return Match(0.0, "none")
 
@@ -121,49 +258,101 @@ class Recommender:
         for opt in slot["options"]:
             cs = []
             for r in opt:
-                cs.append(max((self.credit(u, r, slot["role"]).credit for u in user), default=0.0))
-            c = float(np.mean(cs)) if cs else 0.0
+                if r in self.pantry:
+                    cs.append(1.0)
+                else:
+                    cs.append(max((self.credit(u, r, slot["role"]).credit for u in user), default=0.0))
+            c = min(float(np.mean(cs)), 1.0) if cs else 0.0
             if c > best:
                 best = c
-                who = next((u for u in user if any(self.credit(u, r, slot["role"]).credit == c for r in opt)), None)
+                who = next((u for u in user if any(self.credit(u, r, slot["role"]).credit > 0 for r in opt if r not in self.pantry)), None)
         return best, who
 
     def score_recipe(self, key: int, user: list[str]) -> dict:
-        slots = [s for s in self.slots[key] if not s["optional"] and not all(o in self.pantry for opt in s["options"] for o in opt)]
+        all_slots = self.slots[key]
+        slots = [
+            s for s in all_slots
+            if not s["optional"]
+            and not s.get("garnish", False)
+            and not any(all(o in self.pantry for o in opt) for opt in s["options"])
+        ]
+        optional_ings: list[str] = []
+        for s in all_slots:
+            if s["optional"] or s.get("garnish", False):
+                label = " atau ".join(" + ".join(o) for o in s["options"] if not all(x in self.pantry for x in o))
+                if label and label not in optional_ings:
+                    optional_ings.append(label)
+
         num = den = 0.0
         main_total = main_hit = 0.0
-        matched, miss_main, miss_add, used = [], [], [], set()
+        matched, miss_main, miss_add = [], [], []
         for s in slots:
             w = self.role_w[s["role"]]
-            c, who = self._slot_credit(s, user)
+            # Pilih opsi alternatif dengan kredit rata-rata tertinggi (selaras Tahap 3, Langkah 3.2.2)
+            best_c = -1.0
+            best_opt: list[str] = s["options"][0] if s["options"] else []
+            for opt in s["options"]:
+                cs = [
+                    1.0 if r in self.pantry else max((self.credit(u, r, s["role"]).credit for u in user), default=0.0)
+                    for r in opt
+                ]
+                c_opt = min(float(np.mean(cs)), 1.0) if cs else 0.0
+                if c_opt > best_c:
+                    best_c = c_opt
+                    best_opt = opt
+            c = max(best_c, 0.0)
             num += w * c
             den += w
-            name = " / ".join(" + ".join(o) for o in s["options"])
             if s["role"] == "utama":
                 main_total += 1
                 main_hit += c
             if c > 0:
-                matched.append(name)
-                if who:
-                    used.add(who)
+                have = [
+                    r for r in best_opt
+                    if r not in self.pantry and max((self.credit(u, r, s["role"]).credit for u in user), default=0.0) > 0
+                ]
+                lacking = [
+                    r for r in best_opt
+                    if r not in self.pantry and max((self.credit(u, r, s["role"]).credit for u in user), default=0.0) == 0
+                ]
+                for item in have:
+                    if item not in matched:
+                        matched.append(item)
+                target_miss = miss_main if s["role"] == "utama" else miss_add
+                for item in lacking:
+                    if item not in target_miss:
+                        target_miss.append(item)
             else:
-                (miss_main if s["role"] == "utama" else miss_add).append(name)
+                name = " atau ".join(" + ".join(o) for o in s["options"])
+                target_miss = miss_main if s["role"] == "utama" else miss_add
+                if name not in target_miss:
+                    target_miss.append(name)
+
         cov_recipe = num / den if den else 0.0
         cov_main = main_hit / main_total if main_total else 0.0
-        # cakupan bahan pengguna: seberapa banyak bahan input yang terpakai (dibobot IDF)
-        wsum = sum(self.w_user(u) for u in user)
+        # Pemanfaatan input (cakupan bahan pengguna): dihitung terhadap seluruh bahan resep non-pantry (Tahap 3, Langkah 3.2.2)
+        all_recipe_ings = {
+            r for s in all_slots for opt in s["options"] for r in opt if r not in self.pantry
+        }
+        wsum = sum(self.w_user(u) for u in user if u not in self.pantry)
         usum = 0.0
         for u in user:
-            best = 0.0
-            for s in slots:
-                for opt in s["options"]:
-                    for r in opt:
-                        best = max(best, self.credit(u, r, s["role"]).credit)
+            if u in self.pantry:
+                continue
+            best = max((self.credit(u, r).credit for r in all_recipe_ings), default=0.0)
             usum += self.w_user(u) * best
         cov_user = usum / wsum if wsum else 0.0
         kecocokan = (1 - self.beta) * cov_user + self.beta * cov_recipe
-        return dict(kecocokan=kecocokan, cakupan_resep=cov_recipe, cakupan_utama=cov_main, cakupan_pengguna=cov_user,
-                    bahan_cocok=matched, kurang_utama=miss_main, kurang_tambahan=miss_add)
+        return dict(
+            kecocokan=kecocokan,
+            cakupan_resep=cov_recipe,
+            cakupan_utama=cov_main,
+            cakupan_pengguna=cov_user,
+            bahan_cocok=matched,
+            kurang_utama=miss_main,
+            kurang_tambahan=miss_add,
+            opsional=optional_ings,
+        )
 
     def w_user(self, u: str) -> float:
         """Bobot bahan pengguna = IDF dari TfidfVectorizer tahap 3."""
@@ -171,8 +360,12 @@ class Recommender:
         return float(self.vec.idf_[i]) if i is not None else 1.0
 
     def similarity(self, user: list[str]) -> np.ndarray:
-        terms = list(dict.fromkeys(user + [a for u in user for a in self.ancestors(u)]))
-        q = self.vec.transform([terms])
+        """Cosine similarity TF-IDF kueri terhadap resep (selaras Tahap 3, Langkah 3.4.1)."""
+        tokens: list[str] = []
+        for u in user:
+            tokens += [u] * 2
+            tokens += [p for p, kind in self.ancestor_chain(u) if kind == "variant"]
+        q = self.vec.transform([tokens])
         return (self.M @ q.T).toarray().ravel()
 
     # ---------------------------------------------------------------- filter
@@ -209,27 +402,60 @@ class Recommender:
     GLUTEN_TERMS = {"gluten", "gandum", "terigu"}
     GLUTEN_WORDS = ("terigu", "gandum", "roti", "pasta", "spaghetti", "makaroni", "mi ", "mie", "udon", "ramen", "lasagna", "puff pastry", "biskuit")
 
+    def is_forbidden_ingredient(self, name: str, avoid: list[str]) -> bool:
+        """Benar bila bahan `name` termasuk salah satu pantangan (Tahap 3 + kelompok babi, alkohol, udang, gluten)."""
+        from .dietary import ALIAS_TO_GROUP, RESTRICTION_GROUPS
+
+        for raw in avoid:
+            term = ALIAS_TO_GROUP.get(raw.lower(), GROUP_OF_ALIAS.get(raw.lower(), raw.lower()))
+            info = RESTRICTION_GROUPS.get(term) or ALLERGEN_GROUPS.get(term)
+            if info:
+                rest = info["safe"].sub(" ", name) if info.get("safe") else name
+                if info["pattern"].search(rest):
+                    return True
+                if rest == name and self.subcategory.get(name) in info.get("subcategories", set()):
+                    return True
+            elif term in self.GLUTEN_TERMS:
+                if any(w in name for w in self.GLUTEN_WORDS):
+                    return True
+            else:
+                related = {name} | set(self.ancestors(name))
+                if term in related or re.search(rf"(?<![a-z]){re.escape(term)}(?![a-z])", name):
+                    return True
+        return False
+
     def avoid_ok(self, key: int, avoid: list[str]) -> bool:
-        ings = self.recipe_ings.get(key, set())
-        for a in avoid:
-            # pantangan "susu" dimaknai seluruh produk susu (mentega, keju, krim, ghee), telur tidak ikut
-            if a in self.DAIRY_TERMS and any(self.category.get(i) == "DAI" and "telur" not in i for i in ings):
+        """Resep ditolak bila ada slot wajib yang semua pilihannya mengandung bahan pantangan (Tahap 3)."""
+        if not avoid:
+            return True
+        slots = self.slots.get(int(key))
+        if not slots:
+            ings = self.recipe_ings.get(int(key), set())
+            return not any(self.is_forbidden_ingredient(i, avoid) for i in ings)
+        for slot in slots:
+            if slot["optional"] or slot.get("garnish", False):
+                continue  # bahan opsional / hiasan boleh ditinggalkan pada skor dasar Tahap 3
+            if all(any(self.is_forbidden_ingredient(n, avoid) for n in option) for option in slot["options"]):
                 return False
-            if a in self.SEAFOOD_TERMS and any(self.category.get(i) == "SEA" for i in ings):
-                return False
-            if a in self.GLUTEN_TERMS and any(any(w in i for w in self.GLUTEN_WORDS) for i in ings):
-                return False
-            for i in ings:
-                if i == a or a in self.ancestors(i) or i in self.ancestors(a) or re.search(rf"\b{re.escape(a)}\b", i):
-                    return False
         return True
 
     # ---------------------------------------------------------------- API utama
     def recommend(self, ingredients: list[str], avoid: list[str] | None = None, countries: list[str] | None = None,
                   diets: list[str] | None = None, top_k: int = 5, exclude: set[int] | None = None,
                   diversify: bool = True) -> list[dict]:
+        from .dietary import ALIAS_TO_GROUP
+
         user = list(dict.fromkeys(n for n in (self.normalize(i) for i in ingredients) if n and n not in self.pantry))
-        avoid_n = list(dict.fromkeys(n for n in ((a if a in self.DAIRY_TERMS else self.normalize(a) or a.strip().lower()) for a in (avoid or [])) if n))
+        avoid_n = list(dict.fromkeys(
+            ALIAS_TO_GROUP.get(
+                a.strip().lower(),
+                GROUP_OF_ALIAS.get(
+                    a.strip().lower(),
+                    a.strip().lower() if a.strip().lower() in self.GLUTEN_TERMS else (self.normalize(a) or a.strip().lower()),
+                ),
+            )
+            for a in (avoid or []) if a and a.strip()
+        ))
         if not user:
             return []
         sim = self.similarity(user)
@@ -244,12 +470,12 @@ class Recommender:
                 continue
             if diets and not all(self.diet_ok(key, d) for d in diets):
                 continue
-            if sim[pos] <= 0 and not any(self.credit(u, i, "utama").credit for u in user for i in self.recipe_ings.get(key, ())):
-                continue
             s = self.score_recipe(key, user)
+            if s["cakupan_pengguna"] <= 0:
+                continue
             s.update(recipe_key=key, similarity=float(sim[pos]), skor=self.alpha * s["kecocokan"] + (1 - self.alpha) * float(sim[pos]))
             cand.append(s)
-        cand.sort(key=lambda x: -x["skor"])
+        cand.sort(key=lambda x: (-round(x["skor"], 12), -round(x["cakupan_utama"], 12), x["recipe_key"]))
         if diversify and len(cand) > top_k:
             out, seen_names = [], set()
             for c in cand:
