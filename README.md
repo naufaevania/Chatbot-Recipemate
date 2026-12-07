@@ -1,6 +1,6 @@
-# RecipeMate (Integrasi Penuh Tahap 2–8)
+# RecipeMate (Tahap 5, 6, 7)
 
-Chatbot rekomendasi resep makanan berbasis AI: **React + Vite + Tailwind** (frontend) dan **FastAPI** (backend) yang mengintegrasikan dataset Tahap 2, sistem rekomendasi Tahap 3, klasifikasi intent Tahap 4, ekstraksi entitas Tahap 5, retrieval/RAG + memori percakapan Tahap 6, antarmuka web + Gemini API Tahap 7, dan evaluasi Tahap 8.
+Chatbot rekomendasi resep: React + Vite + Tailwind (UI kamu) dan FastAPI (backend).
 
 ## Alur satu pesan
 1. **Intent classification (Tahap 4):** `IntentClassifier` (`TF-IDF word+char + LinearSVC C=1.0`) membaca `intent_model.joblib`, `intent_labels.joblib`, dan `intent_model_config.json` dengan preprocessing identik saat training.
