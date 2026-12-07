@@ -9,7 +9,7 @@ os.environ.setdefault("RECIPEMATE_DB", tempfile.mktemp(suffix=".db"))
 from app.chat_service import ChatService
 from app.config import GEMINI_MODEL
 
-OUT = Path(__file__).resolve().parent.parent / "output_tahap6"; OUT.mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent.parent / "retrieval_rag"; OUT.mkdir(exist_ok=True)
 svc = ChatService(); rec = svc.rec
 MODE = f"Gemini ({GEMINI_MODEL})" if svc.gemini.enabled else "templat offline (GEMINI_API_KEY belum diisi)"
 checks, log = [], []

@@ -13,7 +13,7 @@ from app.extractor import RuleExtractor, validate
 from app.gemini_client import GeminiService
 from app.schemas import EntityExtraction
 
-OUT = Path(__file__).resolve().parent.parent / "output_tahap5"
+OUT = Path(__file__).resolve().parent.parent / "entity_extraction"
 OUT.mkdir(exist_ok=True)
 rec = get_recommender(); rules = RuleExtractor(rec); gem = GeminiService()
 MODE = f"Gemini ({GEMINI_MODEL}) + validasi" if gem.enabled else "ekstraktor aturan (GEMINI_API_KEY belum diisi)"

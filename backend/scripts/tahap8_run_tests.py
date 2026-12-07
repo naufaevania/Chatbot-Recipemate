@@ -12,11 +12,11 @@ from app.chat_service import ChatService
 from app.config import GEMINI_MODEL
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "output_tahap8"; OUT.mkdir(exist_ok=True)
+OUT = ROOT / "evaluasi"; OUT.mkdir(exist_ok=True)
 svc = ChatService(); rec = svc.rec; pf = svc.retriever.prefs
 MODE = f"Gemini ({GEMINI_MODEL})" if svc.gemini.enabled else "templat offline (GEMINI_API_KEY belum diisi)"
 DELAY = float(os.getenv("TEST_DELAY", "6" if svc.gemini.enabled else "0"))
-Q = pd.read_csv(ROOT / "tahap8" / "test_questions.csv", encoding="utf-8-sig", dtype=str).fillna("")
+Q = pd.read_csv(OUT / "test_questions.csv", encoding="utf-8-sig", dtype=str).fillna("")
 
 
 # ---------------------------------------------------------------- pemeriksaan per resep (dipakai juga untuk metrik kepatuhan filter)

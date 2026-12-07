@@ -35,7 +35,7 @@
       "hasil": {
         "bahan": [],
         "bahan_dikecualikan": [],
-        "nama_resep": "Kaserol Vegetarian",
+        "nama_resep": null,
         "negara": [
           "Italia"
         ],
@@ -54,7 +54,7 @@
         "bahan_dikecualikan": [
           "santan"
         ],
-        "nama_resep": null,
+        "nama_resep": "Rendang Jengkol",
         "negara": [],
         "diet": [],
         "preferensi": [],
@@ -151,7 +151,7 @@
       "hasil": {
         "bahan": [],
         "bahan_dikecualikan": [],
-        "nama_resep": null,
+        "nama_resep": "Churros Dari Casa Marcela",
         "negara": [
           "India"
         ],

@@ -31,10 +31,10 @@ Cek `GET /api/health`: `gemini_enabled` harus `true` bila API key terbaca, dan `
 
 ## Skrip uji & evaluasi (Tahap 2–8)
 ```powershell
-python -m pytest tests -v                      # uji integrasi Tahap 2-7 (28 passed, 1 live Gemini optional)
-python -m scripts.tahap5_entity_extraction     # menulis ke backend/output_tahap5/
-python -m scripts.tahap6_rag_conversation      # menulis ke backend/output_tahap6/
-python -m scripts.tahap8_run_tests             # menulis ke backend/output_tahap8/
+python -m pytest tests -v                      # uji integrasi Tahap 2-7 (39 passed, 1 live Gemini optional)
+python -m scripts.tahap5_entity_extraction     # menulis ke backend/entity_extraction/
+python -m scripts.tahap6_rag_conversation      # menulis ke backend/retrieval_rag/
+python -m scripts.tahap8_run_tests             # menulis ke backend/evaluasi/
 ```
 Jika `GEMINI_API_KEY` diisi di `backend/.env`, skrip otomatis memakai Gemini (dengan jeda `TEST_DELAY=6` detik per pertanyaan pada Tahap 8 untuk menghindari batas kuota).
 
