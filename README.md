@@ -1,5 +1,3 @@
-# RecipeMate (Tahap 5, 6, 7)
-
 Chatbot rekomendasi resep: React + Vite + Tailwind (UI kamu) dan FastAPI (backend).
 
 ## Alur satu pesan
