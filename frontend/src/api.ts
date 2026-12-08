@@ -15,6 +15,10 @@ export type RecipeCardData = {
   dietary_status?: 'terverifikasi' | 'belum_terverifikasi' | string | null
   dietary_notes?: string[]
   checked_ingredients?: number | null
+  image_url?: string | null
+  image_credit?: string | null
+  image_source_url?: string | null
+  image_verified?: boolean
 }
 export type IngredientLine = { text: string; ingredient: string; role: 'utama' | 'tambahan'; optional: boolean; garnish: boolean }
 export type RecipeDetail = RecipeCardData & { ingredients: IngredientLine[]; steps: string[] }
@@ -55,6 +59,9 @@ export type HealthInfo = {
 }
 
 const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? ''
+
+// URL gambar dari backend berupa path relatif (/api/images/...); tambahkan BASE bila API berada di domain lain.
+export const imgSrc = (u: string) => `${BASE}${u}`
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })

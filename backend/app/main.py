@@ -4,7 +4,8 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from .config import CORS_ORIGINS, GEMINI_MODEL
+from fastapi.staticfiles import StaticFiles
+from .config import CORS_ORIGINS, GEMINI_MODEL, IMAGES_DIR, IMAGES_URL_PREFIX
 from .schemas import ChatIn, ChatOut, RegenerateIn
 from .chat_service import ChatService
 
@@ -23,6 +24,20 @@ app = FastAPI(title="RecipeMate API", version="1.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
 
+class _CachedStatic(StaticFiles):
+    """Gambar resep jarang berubah: izinkan cache browser 1 hari."""
+
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        if resp.status_code == 200:
+            resp.headers["Cache-Control"] = "public, max-age=86400"
+        return resp
+
+
+if IMAGES_DIR.is_dir():
+    app.mount(IMAGES_URL_PREFIX, _CachedStatic(directory=str(IMAGES_DIR)), name="recipe-images")
+
+
 @app.get("/api/health")
 def health():
     return {
@@ -32,6 +47,7 @@ def health():
         "gemini_last_error": svc.gemini.last_error,
         "gemini_reason": svc.gemini.last_error_reason,
         "n_recipes": len(svc.rec.recipes),
+        "n_images": len(svc.store.images),
         "intents": svc.intent.labels,
     }
 

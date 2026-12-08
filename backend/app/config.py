@@ -13,6 +13,11 @@ except Exception:
 DATA_DIR = Path(os.getenv("RECIPEMATE_DATA_DIR", BASE_DIR / "data"))
 DB_PATH = Path(os.getenv("RECIPEMATE_DB", BASE_DIR / "recipemate.db"))
 
+# Gambar resep: berkas bernama {id_resep}_{nama}_{asal}.jpg + indeks JSON (id_resep -> berkas, kredit, status verifikasi).
+IMAGES_DIR = Path(os.getenv("RECIPEMATE_IMAGES_DIR", DATA_DIR / "images"))
+IMAGE_INDEX_PATH = Path(os.getenv("RECIPEMATE_IMAGE_INDEX", DATA_DIR / "image_index.json"))
+IMAGES_URL_PREFIX = "/api/images"
+
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 GEMINI_TIMEOUT_S = float(os.getenv("GEMINI_TIMEOUT_S", "25"))

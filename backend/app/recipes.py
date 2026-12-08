@@ -3,6 +3,7 @@ from __future__ import annotations
 import re, math
 import pandas as pd
 from .recommender import Recommender
+from .images import ImageStore
 
 UNIT_LABEL = {"sendok_makan": "sdm", "sendok_teh": "sdt", "mililiter": "ml", "gram": "g", "kilogram": "kg", "pinch": "sejumput", "liter": "l"}
 REGION_EMOJI = {"Asia": "🍜", "Eropa": "🥖", "Amerika": "🌮", "Afrika": "🍲"}
@@ -44,6 +45,7 @@ def split_steps(text: str) -> list[str]:
 class RecipeStore:
     def __init__(self, rec: Recommender):
         self.rec = rec
+        self.images = ImageStore()
         self._rows = {int(k): g.sort_values(["slot_no", "option_no"]) for k, g in rec.rows.groupby("recipe_key")}
 
     def card(self, key: int, extra: dict | None = None) -> dict:
@@ -52,6 +54,7 @@ class RecipeStore:
         d = {"id": int(key), "name": clean_name(r.recipe_name_bersih), "country": r.country, "region": r.region,
              "n_ingredients": int(r.n_main + r.n_additional), "n_steps": len(split_steps(r.instructions_text)),
              "emoji": COUNTRY_EMOJI.get(r.country) or REGION_EMOJI.get(r.region, "🍽️"), "hue": int(h)}
+        d.update(self.images.info(int(key)))
         if extra:
             d.update(extra)
         return d

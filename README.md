@@ -27,11 +27,35 @@ npm run dev       # atau: pnpm dev -> http://localhost:5173 (/api diteruskan ke 
 Cek `GET /api/health`: `gemini_enabled` harus `true` bila API key terbaca, dan `gemini_last_error` menunjukkan galat bila ada.
 
 ## Endpoint
-`POST /api/chat {message, session_id?, focus_recipe_id?}` | `POST /api/chat/regenerate {session_id}` | `GET /api/recipes?q=&country=&page=` | `GET /api/recipes/{id}` | `GET /api/countries` | `GET /api/sessions` | `GET /api/sessions/{id}` | `DELETE /api/sessions/{id}` | `GET /api/health` | `GET /api/gemini-test`
+`POST /api/chat {message, session_id?, focus_recipe_id?}` | `POST /api/chat/regenerate {session_id}` | `GET /api/recipes?q=&country=&page=` | `GET /api/recipes/{id}` | `GET /api/images/{berkas}` | `GET /api/countries` | `GET /api/sessions` | `GET /api/sessions/{id}` | `DELETE /api/sessions/{id}` | `GET /api/health` | `GET /api/gemini-test`
+
+## Gambar resep (versi belum diverifikasi)
+Setiap resep dapat memiliki satu foto. Gambar dicari lewat **id resep dataset** (`recipe_key`), dan berkasnya diberi nama `{id_resep}_{nama}_{asal}.jpg`, mis. `692_arroz-imperial-con-pollo_amerika-latin.jpg`.
+
+| Berkas | Fungsi |
+|---|---|
+| `backend/data/images/` | 947 foto (53 resep belum punya foto: lihat `resep_tanpa_gambar.csv` pada zip gambar) |
+| `backend/data/image_index.json` | indeks `id_resep -> berkas, kredit, sumber, verified` (dibaca saat server start) |
+| `backend/data/image_manifest.csv` | sumber, skor pencarian, kelas lisensi, dan kredit tiap gambar |
+| `backend/data/image_attribution.csv` | pembuat, lisensi, dan URL halaman sumber |
+| `backend/app/images.py` | `ImageStore`: mengisi `image_url`, `image_credit`, `image_source_url`, `image_verified` pada setiap kartu resep |
+| `frontend/src/components/RecipeImage.tsx` | menampilkan foto; bila tidak ada atau gagal dimuat, kembali ke gradien + emoji |
+
+- API: setiap kartu resep (`/api/recipes`, `/api/recipes/{id}`, `picks` dan `focus_recipe` pada `/api/chat`) membawa `image_url` (mis. `/api/images/692_...jpg`), `image_credit`, `image_source_url`, dan `image_verified`. Gambar disajikan dengan cache browser 1 hari. `/api/health` melaporkan `n_images`.
+- **Semua gambar saat ini `verified: false`.** Halaman detail menampilkan kredit, tautan sumber, dan catatan "Foto belum diverifikasi". Beberapa gambar memang tidak persis sama dengan hidangannya (otomatis dari pencarian nama), jadi periksa sebelum rilis.
+- Setelah memeriksa gambar:
+  ```powershell
+  cd backend
+  python -m scripts.build_image_index --verify 692 684 4   # tandai terverifikasi (status tidak direset saat indeks dibangun ulang)
+  python -m scripts.build_image_index --unverify 4         # kembalikan
+  ```
+  Untuk mengganti gambar: taruh berkas baru di `data/images/` (nama `{id}_{nama}_{asal}.jpg`), ubah kolom `file`/`kredit`/`url_sumber` pada `data/image_manifest.csv`, lalu jalankan `python -m scripts.build_image_index`.
+- Variabel lingkungan opsional: `RECIPEMATE_IMAGES_DIR`, `RECIPEMATE_IMAGE_INDEX`. Bila API berada di domain lain, set `VITE_API_URL` agar URL gambar mengikutinya.
+- **Lisensi:** gambar berasal dari Wikimedia Commons/Wikipedia (CC BY, CC BY-SA, CC0, dsb.) dan TheMealDB. Kredit wajib tetap tampil di halaman detail; untuk gambar TheMealDB berlaku syarat mereka (kunci gratis hanya untuk pengembangan/edukasi). Periksa kolom `kelas_lisensi` pada `image_manifest.csv` (`UNKNOWN` perlu dicek manual) sebelum dipublikasikan.
 
 ## Skrip uji & evaluasi (Tahap 2–8)
 ```powershell
-python -m pytest tests -v                      # uji integrasi Tahap 2-7 (39 passed, 1 live Gemini optional)
+python -m pytest tests -v                      # uji integrasi Tahap 2-7 + gambar (50 passed, 1 live Gemini optional)
 python -m scripts.tahap5_entity_extraction     # menulis ke backend/entity_extraction/
 python -m scripts.tahap6_rag_conversation      # menulis ke backend/retrieval_rag/
 python -m scripts.tahap8_run_tests             # menulis ke backend/evaluasi/
@@ -49,5 +73,5 @@ Itu berarti pemanggilan Gemini belum aktif atau gagal, sehingga sistem memakai j
 - **Efek "sedang berpikir":** jeda minimum `750 ms` dengan status bertahap, lalu jawaban muncul kata demi kata (klik gelembung untuk melewatkan). Atur `MIN_THINK_MS` di `frontend/src/App.tsx`.
 - `backend/data/substitusi_umum.json` berisi pengetahuan pengganti bahan yang ditulis manual (bukan dari dataset). Jawaban bertanda "umum" berasal dari file ini.
 - Preferensi `pedas`, `mudah`, dan `cepat` adalah perkiraan: `pedas` dari bahan cabai/sambal, `mudah` dan `cepat` dari jumlah bahan dan langkah yang sedikit (dataset tidak memuat tingkat kepedasan atau waktu masak resmi).
-- Dataset tidak punya foto, waktu masak, dan tingkat kesulitan. Kartu resep memakai gradien + emoji per negara.
+- Dataset tidak punya waktu masak dan tingkat kesulitan. Foto ditambahkan terpisah (lihat "Gambar resep"); resep tanpa foto memakai gradien + emoji per negara.
 - Filter diet (`vegetarian`, `vegan`, `halal`, `pescatarian`) adalah heuristik dari kategori bahan, bukan label resmi. Untuk alergi berat, tetap periksa bahan sendiri.

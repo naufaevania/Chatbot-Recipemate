@@ -77,6 +77,10 @@ class RecipeCardOut(BaseModel):
     dietary_status: Optional[str] = None
     dietary_notes: list[str] = []
     checked_ingredients: Optional[int] = None
+    image_url: Optional[str] = None
+    image_credit: Optional[str] = None
+    image_source_url: Optional[str] = None
+    image_verified: bool = False
 
 
 class ChatIn(BaseModel):
