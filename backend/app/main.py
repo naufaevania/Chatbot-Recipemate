@@ -4,7 +4,7 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from .config import CORS_ORIGINS, GEMINI_MODEL
+from .config import CORS_ORIGINS, GEMINI_MODEL, GEMINI_NLU_MODE
 from .schemas import ChatIn, ChatOut, RegenerateIn
 from .chat_service import ChatService
 
@@ -28,7 +28,8 @@ def health():
     return {
         "status": "ok",
         "gemini_enabled": svc.gemini.enabled,
-        "gemini_model": GEMINI_MODEL if svc.gemini.enabled else None,
+        "gemini_model": svc.gemini.model if svc.gemini.enabled else None,
+        "gemini_nlu_mode": GEMINI_NLU_MODE if svc.gemini.enabled else "offline",
         "gemini_last_error": svc.gemini.last_error,
         "gemini_reason": svc.gemini.last_error_reason,
         "n_recipes": len(svc.rec.recipes),
@@ -42,11 +43,11 @@ def gemini_test():
     if not svc.gemini.enabled:
         return {"ok": False, "error": "GEMINI_API_KEY belum terbaca oleh server (isi di backend/.env, lalu jalankan ulang uvicorn)."}
     try:
-        r = svc.gemini._call(svc.gemini._contents([], "Balas hanya dengan satu kata: siap"), temperature=0.0, max_output_tokens=64)
+        r = svc.gemini._call(svc.gemini._contents([], "Balas hanya dengan satu kata: siap"), max_output_tokens=32)
         cands = getattr(r, "candidates", None) or []
-        return {"ok": bool((r.text or "").strip()), "model": GEMINI_MODEL, "teks": r.text, "finish_reason": str(getattr(cands[0], "finish_reason", None)) if cands else None}
+        return {"ok": bool((r.text or "").strip()), "model": svc.gemini.model, "teks": r.text, "finish_reason": str(getattr(cands[0], "finish_reason", None)) if cands else None}
     except Exception as e:
-        return {"ok": False, "model": GEMINI_MODEL, "error": f"{type(e).__name__}: {e}"}
+        return {"ok": False, "model": svc.gemini.model, "error": f"{type(e).__name__}: {e}"}
 
 
 @app.post("/api/chat", response_model=ChatOut)

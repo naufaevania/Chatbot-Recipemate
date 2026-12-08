@@ -7,9 +7,13 @@ import random
 import time
 from .config import (
     GEMINI_API_KEY,
+    GEMINI_HISTORY_MAX_CHARS,
+    GEMINI_MAX_CONTEXT_CHARS,
+    GEMINI_MAX_OUTPUT_TOKENS,
     GEMINI_MAX_RETRIES,
     GEMINI_MODEL,
     GEMINI_TEMPERATURE,
+    GEMINI_THINKING_LEVEL,
     GEMINI_TIMEOUT_S,
 )
 from .schemas import EntityExtraction, TurnUnderstanding
@@ -83,31 +87,43 @@ Format jawaban:
 - Saat merekomendasikan 2-3 resep dari database, jelaskan secara singkat dan menarik MENGAPA tiap resep cocok (bahan yang terpakai, bahan utama yang masih perlu disiapkan, atau kesesuaian selera/negara). Jangan menyalin semua langkah resep saat masih tahap rekomendasi."""
 
 
+def _is_gemini3_or_newer(model_name: str) -> bool:
+    """Gemini 3.x/4.x mendeprekasi sampling parameter (temperature/top_p/top_k) dan memakai thinking_level."""
+    m = (model_name or "").lower()
+    return any(tok in m for tok in ("gemini-3", "gemini-4"))
+
+
 def _sanitize_error(err: Exception) -> tuple[str, str]:
     """Kembalikan (kode_singkat, pesan_ramah_pengguna) tanpa pernah membocorkan API key."""
     msg = str(err)
     low = msg.lower()
-    if "api_key" in low or "api key" in low or "401" in low or "403" in low or "permission" in low or ("invalid" in low and "key" in low):
-        return "auth_error", "API key Gemini tidak valid atau ditolak."
+    if "403" in low or "permission_denied" in low or "permission" in low:
+        return "forbidden", "Akses Gemini API ditolak (HTTP 403). Periksa izin API key atau ketersediaan model di Free Tier."
+    if "api_key" in low or "api key" in low or "401" in low or ("invalid" in low and "key" in low):
+        return "auth_error", "API key Gemini tidak valid atau ditolak (HTTP 401)."
     if "429" in low or "quota" in low or "rate" in low or "resource_exhausted" in low:
-        return "rate_limit", "Kuota / batas laju Gemini API sedang penuh."
+        return "rate_limit", "Kuota / batas laju Free Tier Gemini API sedang penuh (HTTP 429). Menggunakan mode lokal sementara."
     if "timeout" in low or "timed out" in low or "deadline" in low:
         return "timeout", "Koneksi ke Gemini API melebihi batas waktu."
     if "404" in low or ("not found" in low and "model" in low):
         return "model_not_found", f"Model Gemini '{GEMINI_MODEL}' tidak tersedia."
     if any(tok in low for tok in ("500", "502", "503", "504", "unavailable", "connection")):
-        return "transient_error", "Layanan Gemini sedang sibuk atau koneksi terganggu."
+        return "transient_error", "Layanan Gemini sedang tidak tersedia atau sibuk (HTTP 503). Menggunakan mode lokal sementara."
     return "api_error", f"Gangguan sementara pada Gemini ({type(err).__name__})."
 
 
 def _is_retryable(err: Exception) -> bool:
+    """Retry terbatas hanya untuk gangguan sementara (503/timeout/rate limit sesaat), JANGAN retry 403/401 atau kuota habis permanen (limit: 0)."""
     low = str(err).lower()
-    return any(tok in low for tok in ("429", "rate", "quota", "resource_exhausted", "500", "502", "503", "504", "unavailable", "timeout", "timed out", "connection", "reset"))
+    if any(tok in low for tok in ("401", "403", "404", "permission", "invalid", "api_key", "api key", "limit: 0", "per_day", "daily")):
+        return False
+    return any(tok in low for tok in ("429", "rate", "resource_exhausted", "500", "502", "503", "504", "unavailable", "timeout", "timed out", "connection", "reset"))
 
 
 class GeminiService:
     def __init__(self, client=None):
         self.client = client
+        self.model = GEMINI_MODEL
         self.last_error: str | None = None
         self.last_error_reason: str | None = None
         if self.client is None and GEMINI_API_KEY:
@@ -126,12 +142,19 @@ class GeminiService:
     def enabled(self) -> bool:
         return self.client is not None
 
-    @staticmethod
-    def _thinking_cfg():
-        """Gemini 2.5 Flash 'berpikir' memakai kuota output; dimatikan default agar jawaban cepat & tidak terpotong."""
+    def _thinking_cfg(self):
+        """Atur mode berpikir seminimal mungkin agar respons cepat dan hemat kuota token output Free Tier."""
         from google.genai import types
+        if _is_gemini3_or_newer(self.model):
+            lvl = os.getenv("GEMINI_THINKING_LEVEL", GEMINI_THINKING_LEVEL).strip().lower()
+            if not lvl or lvl == "default":
+                return None
+            try:
+                return types.ThinkingConfig(thinking_level=lvl)
+            except Exception:
+                return None
         raw = os.getenv("GEMINI_THINKING_BUDGET", "0")
-        if raw == "" or "flash" not in GEMINI_MODEL.lower():
+        if raw == "" or "flash" not in self.model.lower():
             return None
         try:
             return types.ThinkingConfig(thinking_budget=int(raw))
@@ -140,18 +163,23 @@ class GeminiService:
 
     def _call_once(self, contents, **kw):
         from google.genai import types
+        call_kw = dict(kw)
+        # Gemini 3.5+ mendeprekasi parameter sampling temperature/top_p/top_k -> buang agar sesuai spesifikasi resmi
+        if _is_gemini3_or_newer(self.model):
+            for dep in ("temperature", "top_p", "top_k"):
+                call_kw.pop(dep, None)
         th = self._thinking_cfg()
         try:
-            cfg = types.GenerateContentConfig(**kw, **({"thinking_config": th} if th else {}))
-            return self.client.models.generate_content(model=GEMINI_MODEL, contents=contents, config=cfg)
+            cfg = types.GenerateContentConfig(**call_kw, **({"thinking_config": th} if th else {}))
+            return self.client.models.generate_content(model=self.model, contents=contents, config=cfg)
         except Exception as e:
             if th and "thinking" in str(e).lower():
-                return self.client.models.generate_content(model=GEMINI_MODEL, contents=contents, config=types.GenerateContentConfig(**kw))
+                return self.client.models.generate_content(model=self.model, contents=contents, config=types.GenerateContentConfig(**call_kw))
             raise
 
     def _call(self, contents, **kw):
-        """Panggil Gemini dengan retry + exponential backoff untuk rate limit / gangguan sementara."""
-        attempts = max(1, GEMINI_MAX_RETRIES + 1)
+        """Panggil Gemini dengan retry terbatas + exponential backoff (maksimal GEMINI_MAX_RETRIES)."""
+        attempts = max(1, min(3, GEMINI_MAX_RETRIES + 1))
         last_exc: Exception | None = None
         for i in range(attempts):
             try:
@@ -159,7 +187,7 @@ class GeminiService:
             except Exception as e:
                 last_exc = e
                 if i < attempts - 1 and _is_retryable(e):
-                    delay = min(4.0, (0.7 * (2 ** i)) + random.uniform(0.0, 0.35))
+                    delay = min(3.0, (0.7 * (2 ** i)) + random.uniform(0.0, 0.3))
                     log.info("Gemini retry %d/%d setelah %.2fs (%s)", i + 1, attempts - 1, delay, type(e).__name__)
                     time.sleep(delay)
                     continue
@@ -174,6 +202,8 @@ class GeminiService:
             txt = (m.get("text") or "").strip()
             if not txt:
                 continue
+            if len(txt) > GEMINI_HISTORY_MAX_CHARS:
+                txt = txt[:GEMINI_HISTORY_MAX_CHARS].rstrip() + "..."
             items.append(types.Content(role="user" if m["role"] == "user" else "model", parts=[types.Part.from_text(text=txt)]))
         items.append(types.Content(role="user", parts=[types.Part.from_text(text=user_text)]))
         return items
@@ -244,9 +274,10 @@ class GeminiService:
             return None
         parts = []
         if session_summary:
-            parts.append(f"MEMORI & PREFERENSI PENGGUNA:\n{session_summary}")
+            parts.append(f"MEMORI & PREFERENSI PENGGUNA:\n{session_summary[:1000]}")
         if context:
-            parts.append(f"KONTEKS RETRIEVAL & PENGETAHUAN:\n{context}")
+            trimmed_ctx = context if len(context) <= GEMINI_MAX_CONTEXT_CHARS else (context[:GEMINI_MAX_CONTEXT_CHARS].rstrip() + "\n...(ringkasan konteks dibatasi demi efisiensi kuota)")
+            parts.append(f"KONTEKS RETRIEVAL & PENGETAHUAN:\n{trimmed_ctx}")
         parts.append(f"PESAN PENGGUNA:\n{text}")
         prompt = "\n\n".join(parts)
         try:
@@ -254,7 +285,7 @@ class GeminiService:
                 self._contents(history, prompt),
                 system_instruction=ANSWER_SYSTEM,
                 temperature=GEMINI_TEMPERATURE,
-                max_output_tokens=2048,
+                max_output_tokens=GEMINI_MAX_OUTPUT_TOKENS,
             )
             out = (resp.text or "").strip()
             if not out:

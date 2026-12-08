@@ -2,7 +2,7 @@
 from __future__ import annotations
 import random
 import re
-from .config import DATA_DIR, MEMORY_TURNS, TOP_K
+from .config import DATA_DIR, GEMINI_NLU_MODE, MEMORY_TURNS, TOP_K
 from .culinary_knowledge import lookup_knowledge
 from .dietary import (
     all_active_forbidden,
@@ -143,10 +143,18 @@ class ChatService:
     ) -> dict:
         rule = self.rules.extract(text)
         low = text.lower()
+        local_intent = self._resolve_intent_offline(text, pred, rule, state)
         tu: TurnUnderstanding | None = None
         used_gemini = False
 
-        if self.gemini.enabled:
+        # Optimasi kuota Free Tier:
+        # Mode default ("fallback") memakai SVM Tahap 4 + RuleExtractor Tahap 5 dulu (0 kuota API).
+        # Gemini NLU (understand) hanya dipanggil bila lokal tidak yakin ("klarifikasi") atau bila GEMINI_NLU_MODE="always".
+        need_gemini_nlu = self.gemini.enabled and (
+            GEMINI_NLU_MODE == "always"
+            or (GEMINI_NLU_MODE != "off" and local_intent == "klarifikasi")
+        )
+        if need_gemini_nlu:
             tu = self.gemini.understand(text, history, self._state_summary(state), self.rec.countries)
             if tu is not None:
                 used_gemini = True
@@ -343,8 +351,9 @@ class ChatService:
         return None, None
 
     def _canned_or_gemini(self, intent: str, message: str, history: list[dict], state: dict, rng: random.Random) -> tuple[str, bool, str]:
-        """Untuk sapaan/terima_kasih/pamit/bantuan/di_luar_topik/klarifikasi: pakai Gemini bila aktif agar tidak robotik."""
-        if self.gemini.enabled:
+        """Untuk sapaan/terima_kasih/pamit singkat hemat kuota pakai lokal; bantuan/klarifikasi/di_luar_topik pakai Gemini bila aktif."""
+        local_save_quota = {"sapaan", "terima_kasih", "pamit", "ok_tanpa_konteks", "tolak_tawaran", "tanya_langkah"}
+        if self.gemini.enabled and intent not in local_save_quota:
             hint_map = {
                 "sapaan": "Sapa pengguna dengan ramah dan ajak bercerita soal bahan atau masakan yang diinginkan.",
                 "terima_kasih": "Balas ucapan terima kasih dengan hangat dan tawarkan bantuan memasak lain bila perlu.",

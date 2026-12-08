@@ -104,6 +104,57 @@ def test_gemini_multi_turn_mock_with_allergy_guardrail():
     assert any("MEMORI & PREFERENSI PENGGUNA" in p and "susu" in p.lower() for p in seen_prompts)
 
 
+def test_quota_optimization_single_call_and_error_handling():
+    """Hemat kuota: 1 panggilan Gemini per pesan resep normal, 0 untuk sapaan singkat, dan 403 / 429 limit:0 tidak retry."""
+    calls = []
+
+    def handler_ok(model, contents, config):
+        calls.append((model, getattr(config, "temperature", None)))
+        return types.SimpleNamespace(text="Berikut rekomendasi resep sesuai bahanmu!", candidates=[])
+
+    gem = GeminiService(client=_FakeClient(handler_ok))
+    svc = ChatService(gemini=gem, memory=Memory(tempfile.mktemp(suffix=".db")))
+
+    # Sapaan singkat -> 0 panggilan Gemini
+    h = svc.handle("halo")
+    assert h["intent"] == "sapaan"
+    assert len(calls) == 0
+
+    # Pencarian resep normal -> tepat 1 panggilan Gemini (NLU ditangani SVM+Rule lokal)
+    r = svc.handle("aku punya telur dan tahu")
+    assert r["used_gemini"] is True and r["picks"]
+    assert len(calls) == 1
+    model_used, temp_used = calls[0]
+    if "gemini-3" in model_used or "gemini-4" in model_used:
+        assert temp_used is None  # temperature deprecated di Gemini 3.5+
+
+    # HTTP 403 -> tidak boleh retry, langsung fallback aman
+    err_calls = {"n": 0}
+
+    def handler_403(model, contents, config):
+        err_calls["n"] += 1
+        raise RuntimeError("403 PERMISSION_DENIED: API key not authorized")
+
+    gem_403 = GeminiService(client=_FakeClient(handler_403))
+    out_403 = gem_403.answer("tes", [], "KONTEKS")
+    assert out_403 is None
+    assert err_calls["n"] == 1
+    assert "403" in (gem_403.last_error_reason or "")
+
+    # HTTP 429 limit: 0 -> fail fast tanpa retry sia-sia
+    err_429 = {"n": 0}
+
+    def handler_429_zero(model, contents, config):
+        err_429["n"] += 1
+        raise RuntimeError("429 RESOURCE_EXHAUSTED: Quota exceeded, limit: 0")
+
+    gem_429 = GeminiService(client=_FakeClient(handler_429_zero))
+    out_429 = gem_429.answer("tes", [], "KONTEKS")
+    assert out_429 is None
+    assert err_429["n"] == 1
+    assert "429" in (gem_429.last_error_reason or "")
+
+
 @pytest.mark.skipif(not os.getenv("GEMINI_API_KEY"), reason="GEMINI_API_KEY tidak tersedia untuk pengujian live")
 def test_live_gemini_multi_turn_connectivity():
     """Pengujian langsung ke Gemini API jika GEMINI_API_KEY tersedia."""
