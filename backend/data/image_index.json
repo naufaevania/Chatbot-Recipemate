@@ -152,24 +152,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Zinger_Double_Stacker_(Kentucky_Fried_Chicken),_Rotterdam-Centrum,_Rotterdam_(2022)_01.jpg",
   "verified": false
  },
- "18": {
-  "file": "18_key-lime-pie_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: tidak diketahui / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Esther_Staat_Recipe_-_DPLA_-_efe735d152436947171c1bf0a277dd94_(page_2).jpg",
-  "verified": false
- },
- "19": {
-  "file": "19_krispy-kreme-donut_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: BrokenSphere / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Krispy_Kreme_football-themed_donut.JPG",
-  "verified": false
- },
  "20": {
   "file": "20_lasagna-sandwiches_amerika-serikat.jpg",
   "status": "OK",
@@ -197,15 +179,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
   "verified": false
  },
- "23": {
-  "file": "23_peach-blueberry-grunt_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Shuvaev / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Dianthus_%27American_Pie_Georgia_Peach%27,_Longwood_Gardens_2024_01.jpg",
-  "verified": false
- },
  "24": {
   "file": "24_peanut-butter-cheesecake_amerika-serikat.jpg",
   "status": "OK",
@@ -224,69 +197,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:2018.09.27_Low_Carbohydrate_Peanut_Butter_and_Jelly_Cookies,_Washington,_DC_USA_06341_(31112367178).jpg",
   "verified": false
  },
- "26": {
-  "file": "26_pumpkin-pie_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Evan-Amos / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Pop-Tarts-Pumpkin-Pie.jpg",
-  "verified": false
- },
- "27": {
-  "file": "27_roasted-eggplant_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: HaJunkiyada / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Roasted_Eggplant_Halves_(Base_Preparation).jpg",
-  "verified": false
- },
- "28": {
-  "file": "28_rocky-road-fudge_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Kimberly Vardeman from Lubbock, TX, USA / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Rocky_Road_Ice_Cream_(3577985489).jpg",
-  "verified": false
- },
- "29": {
-  "file": "29_salmon-eggs-benedict_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "UNKNOWN",
-  "credit": "Foto: Internet Archive Book Images / No restrictions via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:The_hunter_and_the_trapper_in_North_America;_or,_Romantic_adventures_in_field_and_forest._From_the_French_of_B%C3%A9n%C3%A9dict_R%C3%A9voil_(1875)_(14749980695).jpg",
-  "verified": false
- },
- "30": {
-  "file": "30_salted-caramel-cheesecake_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Aspensmonster / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Salted_Caramel,_heath,_and_cheesecake_Desert_at_Chip%27d.jpg",
-  "verified": false
- },
- "31": {
-  "file": "31_skillet-apple-pork-chops_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Donnie Nunley / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:In_The_Kitchen_At_Sunset_(47066366).jpeg",
-  "verified": false
- },
- "34": {
-  "file": "34_vegan-chocolate-cake_amerika-serikat.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Vegan Feast Catering / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Vegan_Chocolate_Cake_(3846343823).jpg",
-  "verified": false
- },
  "36": {
   "file": "36_apple-blackberry-crumble_inggris.jpg",
   "status": "OK",
@@ -303,15 +213,6 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52768",
-  "verified": false
- },
- "38": {
-  "file": "38_baked-salmon_inggris.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: White Star Line / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:The_first_class_menus_of_R.M.S.TITANIC_(April_14._1912).jpg",
   "verified": false
  },
  "39": {
@@ -395,15 +296,6 @@
   "source_url": "https://www.themealdb.com/meal/52792",
   "verified": false
  },
- "49": {
-  "file": "49_broccoli-stilton-soup_inggris.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Mike Pennington / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:PYO_Broccoli,_Garson%27s_Farm,_Esher_-_geograph.org.uk_-_6250930.jpg",
-  "verified": false
- },
  "50": {
   "file": "50_carrot-cake_inggris.jpg",
   "status": "OK",
@@ -420,15 +312,6 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52898",
-  "verified": false
- },
- "52": {
-  "file": "52_chicken-mushroom-hotpot_inggris.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: milo-photo from Dublin, Ireland / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Southern_Fried_Chicken_(17571213826).jpg",
   "verified": false
  },
  "53": {
@@ -627,15 +510,6 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52876",
-  "verified": false
- },
- "75": {
-  "file": "75_mushroom-chestnut-rotolo_inggris.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Dilbert2000 / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Mushroom_Studios.JPG",
   "verified": false
  },
  "76": {
@@ -1097,24 +971,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Kapsalon_Amstelveen.jpg",
   "verified": false
  },
- "127": {
-  "file": "127_snert_belanda.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Koen Suyk / Anefo / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Schaatsplezier_in_Noord_Holland_deelnemers_eten_snert_bij_Koek_en_Zopie,_Bestanddeelnr_930-6244.jpg",
-  "verified": false
- },
- "128": {
-  "file": "128_stamppot_belanda.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Dutch Ministry of Foreign Affairs / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Stamppot-01_(11993497346).jpg",
-  "verified": false
- },
  "129": {
   "file": "129_fatteh_mesir.jpg",
   "status": "OK",
@@ -1275,15 +1131,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Joy / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Potatoes_boulangere,_2013-(01).jpg",
-  "verified": false
- },
- "147": {
-  "file": "147_brie-wrapped-in-prosciutto-brioche_prancis.jpg",
-  "status": "OK",
-  "source": "en-wikipedia",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Coyau / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Brie_01.jpg",
   "verified": false
  },
  "149": {
@@ -2663,24 +2510,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fish_Taco_Ensenada_style.jpg",
   "verified": false
  },
- "305": {
-  "file": "305_margarita_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Gerardolagunes / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Margarita_Mexican_Drink_on_the_Rocks_20251010_171351_(4).jpg",
-  "verified": false
- },
- "306": {
-  "file": "306_menudo-rojo_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Grand Parc - Bordeaux, France from France / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cabine_t%C3%A9l%C3%A9phonique_rouge_-_Red_telephone_box_-_London_Londres_-_photo_picture_image_photography_(9583638675).jpg",
-  "verified": false
- },
  "307": {
   "file": "307_birria_meksiko.jpg",
   "status": "OK",
@@ -2706,15 +2535,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Chris Woodrich / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Chilaquiles_at_the_Grand_Cantina,_Windsor,_Ontario,_2025-09-01_04.jpg",
-  "verified": false
- },
- "310": {
-  "file": "310_nopal-breakfast_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Rolling Okie from Okie City, USA / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:McDonald%27s_-_Delhi_(5374834493).jpg",
   "verified": false
  },
  "311": {
@@ -2798,15 +2618,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:EnchiladasDivorciadas.JPG",
   "verified": false
  },
- "321": {
-  "file": "321_cabrito_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: ProtoplasmaKid / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cabrito_-_Monterrey.JPG",
-  "verified": false
- },
  "322": {
   "file": "322_guava-cheese-flan_meksiko.jpg",
   "status": "OK",
@@ -2843,24 +2654,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Aguachiles.jpg",
   "verified": false
  },
- "326": {
-  "file": "326_churros_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Dulcecamposh / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:%22Churros%22_of_all_flavors.jpg",
-  "verified": false
- },
- "327": {
-  "file": "327_elote_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: ProtoplasmaKid / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Elote_as%C3%A1ndose.jpg",
-  "verified": false
- },
  "328": {
   "file": "328_nopalitos-con-huevos_meksiko.jpg",
   "status": "OK",
@@ -2877,51 +2670,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Thelmadatter / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:SopaAlbondigasPot.JPG",
-  "verified": false
- },
- "330": {
-  "file": "330_horchata_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Sharon Hahn Darlin / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Horchata,_my_drink_of_choice_in_Mexico_-_Merida_Yucatan_21_March_2021.jpg",
-  "verified": false
- },
- "331": {
-  "file": "331_guacamole_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Nikodem Nijaki / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1265.jpg",
-  "verified": false
- },
- "332": {
-  "file": "332_sopa-de-lima_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Aome7937 / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sopa_de_lima.jpg",
-  "verified": false
- },
- "333": {
-  "file": "333_pico-de-gallo_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Hajor / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Salsa_mexicana.jpg",
-  "verified": false
- },
- "334": {
-  "file": "334_agua-de-tamarindo_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Edgar Vizuet Ordoñez,Jose Eduardo Carranza Maceda,Ricardo Javier Ayala Ramirez,Valentin Salazar Rojas,Lilia Diaz Flores,Hector Alfonso Reyes Ocampo,Cindy Arcelia Montaño Cruz,Jaqueline Mendoza Islas,Michel Morales Ramirez,Erik Arellano Mendoza,Selene Donaji Hernandex Calixto,Yazmin Patricia Morgado Salazar,Ricardo Javier Ayala Ramirez,Lucero Ariadna Ortiz Alvarez,Paloma Garcia Piña,Luisgaapartado / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Dulces_t%C3%ADpicos_mexicanos.jpg",
   "verified": false
  },
  "335": {
@@ -2942,24 +2690,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Caldo_de_pollo_tipico.jpg",
   "verified": false
  },
- "337": {
-  "file": "337_carnitas_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Tomascastelazo / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Carnitas_in_Mexico.jpg",
-  "verified": false
- },
- "338": {
-  "file": "338_caesar-salad_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Keizers / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Caesar%27s_salad_at_Caesar%27s_restaurant_2018.jpg",
-  "verified": false
- },
  "339": {
   "file": "339_corn-tortillas_meksiko.jpg",
   "status": "OK",
@@ -2967,15 +2697,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: T.Tseng / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Blue_corn_tortillas_(35782101800).jpg",
-  "verified": false
- },
- "340": {
-  "file": "340_chapulines_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Nsaum75 / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Chapulines_de_Oaxaca.jpg",
   "verified": false
  },
  "341": {
@@ -2987,15 +2708,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Tlayudas_en_Coatepec.jpg",
   "verified": false
  },
- "342": {
-  "file": "342_oaxacan-wedding-cake_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: tidak diketahui / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Wedding_dress_by_family_of_Virginia_S%C3%A1nchez_de_Cornelio.jpg",
-  "verified": false
- },
  "343": {
   "file": "343_tacos-al-pastor_meksiko.jpg",
   "status": "OK",
@@ -3003,15 +2715,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Popo le Chien / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Tacos_2.jpg",
-  "verified": false
- },
- "344": {
-  "file": "344_fish-wrapped-in-hoja-santa_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: USFWS Headquarters / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Smuggled_Mexican_box_turtle_wrapped_in_duct_tape_(51186850487).jpg",
   "verified": false
  },
  "345": {
@@ -3032,15 +2735,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Mole_casero,_picante,_M%C3%A9xico.jpg",
   "verified": false
  },
- "347": {
-  "file": "347_blue-corn-mushroom-and-cheese-quesadillas_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Matt @ PEK from Taipei, Taiwan / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:In_suite_breakfast_experience_(3119861609).jpg",
-  "verified": false
- },
  "348": {
   "file": "348_pollo-pipian_meksiko.jpg",
   "status": "OK",
@@ -3048,15 +2742,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: regan76 / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:A_Green_Meal_(0034).jpg",
-  "verified": false
- },
- "349": {
-  "file": "349_habanero-hot-sauce_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: La Meridana Hot Sauce / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:La_Meridana_Hot_Sauce.jpg",
   "verified": false
  },
  "350": {
@@ -3084,15 +2769,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Stourb / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Torta_ahogada_en_Guadalajara.jpg",
-  "verified": false
- },
- "354": {
-  "file": "354_salsa-verde_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: No machine-readable author provided. JEDIKNIGHT1970 assumed (based on copyright claims). / CC BY-SA 2.5 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:SALSA_VERDE.jpg",
   "verified": false
  },
  "355": {
@@ -3131,24 +2807,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Machaca_at_La_Imperial_(455833992).jpg",
   "verified": false
  },
- "359": {
-  "file": "359_tamales-de-pollo-con-chile-verde_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Alfonsobouchot / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tabasco_Tamal_de_Chipil%C3%ADn.jpg",
-  "verified": false
- },
- "360": {
-  "file": "360_cajeta_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Katia Flores Torres / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Rompope_y_cajeta_tradicionales_de_la_Dulcer%C3%ADa_Celaya.jpg",
-  "verified": false
- },
  "361": {
   "file": "361_carne-asada_meksiko.jpg",
   "status": "OK",
@@ -3165,24 +2823,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: ProtoplasmaKid / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Enchiladas_zacatecanas.JPG",
-  "verified": false
- },
- "363": {
-  "file": "363_whole-wheat-tortillas_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: USDAgov / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Infant_Nutrition_(Team_Nutrition)_(20210805-FNS-UNC-0008).jpg",
-  "verified": false
- },
- "364": {
-  "file": "364_agasajos_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Orozco / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Caricatura_de_Zapata_16.jpg",
   "verified": false
  },
  "365": {
@@ -3212,24 +2852,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Salsa_borracha_2006.jpg",
   "verified": false
  },
- "368": {
-  "file": "368_red-snapper-veracruz_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Алексей Курепин / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Red-snapper-moscow-2009.jpg",
-  "verified": false
- },
- "369": {
-  "file": "369_yucatan-marinade_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Adam & Tess / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Making_polo_Pibil.jpg",
-  "verified": false
- },
  "370": {
   "file": "370_papadzules_meksiko.jpg",
   "status": "OK",
@@ -3246,15 +2868,6 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Missvain / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Los_Moles_-_February_2025_-_Sarah_Stierch_04.jpg",
-  "verified": false
- },
- "372": {
-  "file": "372_chamoy_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Thayne Tuason / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Chamoy_flavored_Mexican_Candy.jpg",
   "verified": false
  },
  "373": {
@@ -3365,24 +2978,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Pasta_e_fagioli_rapida.jpg",
   "verified": false
  },
- "386": {
-  "file": "386_veal-milanese_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Mogens Engelund / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Veal-shank.jpg",
-  "verified": false
- },
- "387": {
-  "file": "387_almond-biscotti_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: OppidumNissenae / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Preparazione_dei_biscotti_da_dessert_di_pasta_di_mandorla_01.jpg",
-  "verified": false
- },
  "389": {
   "file": "389_pasta-carbonara_italia.jpg",
   "status": "OK",
@@ -3401,33 +2996,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Kobe_Meatball_Sliders_-_$14_(2950834176).jpg",
   "verified": false
  },
- "391": {
-  "file": "391_gelato-con-olio-e-sale_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Unknown authorUnknown author / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:L%27Osservatore_della_Domenica,_26_dicembre_1951.jpg",
-  "verified": false
- },
- "393": {
-  "file": "393_tomato-sausage-ragu_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: HarshLight / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Campanelle_Bolognese.jpg",
-  "verified": false
- },
- "394": {
-  "file": "394_stracciatella_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Florixc (original version) ; Off-shell (reprocessed version) / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Stracciatella_formaggio_fresco_2.jpg",
-  "verified": false
- },
  "395": {
   "file": "395_buridda_italia.jpg",
   "status": "OK",
@@ -3435,15 +3003,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Alessio Sbarbaro User_talk:Yoggysot / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Buridda_di_seppie_01.jpg",
-  "verified": false
- },
- "396": {
-  "file": "396_torrone_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Lasacrasillaba / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Torrone_aquilano.jpg",
   "verified": false
  },
  "397": {
@@ -3455,24 +3014,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Linguine_con_vongole_at_Gaspare,_Seattle_by_WordRidden.jpg",
   "verified": false
  },
- "398": {
-  "file": "398_risotto-coi-frutti-di-mare_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Adriano / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ristorante_Fiore_Risotto_coi_bruscandoli.jpg",
-  "verified": false
- },
- "399": {
-  "file": "399_sausage-and-pepperoni-calzone_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Michael Barera / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:2023_Wisconsin_State_Fair_57_(Mille%27s_Italian_Sausage).jpg",
-  "verified": false
- },
  "400": {
   "file": "400_penne-arrabbiata_italia.jpg",
   "status": "OK",
@@ -3480,15 +3021,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Petar Milošević / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Penne_Arrabbiata.jpg",
-  "verified": false
- },
- "401": {
-  "file": "401_limoncello_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Jgromine1 / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Homemade_Limoncello_Italian_Italian_Liquor_and_Cocktail_Drink_Rometti.jpg",
   "verified": false
  },
  "402": {
@@ -3590,15 +3122,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:CIABATTA_-_Vios_2025-08-08.jpg",
   "verified": false
  },
- "422": {
-  "file": "422_bruschetta_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Freelancecamp Italia / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ninni_Bruschetta_2021.png",
-  "verified": false
- },
  "423": {
   "file": "423_pesto_italia.jpg",
   "status": "OK",
@@ -3633,15 +3156,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Sv32000 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Cannoli_in_Italy.jpg",
-  "verified": false
- },
- "428": {
-  "file": "428_soft-polenta_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Joey Doll / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Soft_poppy_seed_polenta_(41367875410).jpg",
   "verified": false
  },
  "429": {
@@ -3741,15 +3255,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Ilaria22 / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Risi_e_bisi.JPG",
-  "verified": false
- },
- "443": {
-  "file": "443_calamari_italia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Popo le Chien / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Calamari_bulk.jpg",
   "verified": false
  },
  "444": {
@@ -3878,15 +3383,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Indian_naan_in_Singapore.jpg",
   "verified": false
  },
- "458": {
-  "file": "458_gajar-ka-halwa_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: BhargavVora / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Gajar_Ka_Halwa_(Indian_Dessert).PNG",
-  "verified": false
- },
  "459": {
   "file": "459_dal-chilla_india.jpg",
   "status": "OK",
@@ -3932,15 +3428,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Mango_Lassi_and_Butter_Milk_-_Vel_South_Indian_Kitchen_%2B_Bar.jpg",
   "verified": false
  },
- "465": {
-  "file": "465_kulfi_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Shreya13jain / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Kulfi_ice-cream.jpg",
-  "verified": false
- },
  "466": {
   "file": "466_thandai_india.jpg",
   "status": "OK",
@@ -3966,15 +3453,6 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52806",
-  "verified": false
- },
- "471": {
-  "file": "471_crescent-samosa_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Taylor, O.C.W.\nPaddio, Villard (photographer)\nGriffin, O.T. (designer) / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Crescent_City_Pictorial_06.jpg",
   "verified": false
  },
  "473": {
@@ -4031,15 +3509,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Dal_soup_(Indian_lentil_dish).jpg",
   "verified": false
  },
- "480": {
-  "file": "480_kofta_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Faisal Shaikh / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Veg_Kofta_Gravy_%26_Paratha.jpg",
-  "verified": false
- },
  "481": {
   "file": "481_mattar-paneer_india.jpg",
   "status": "OK",
@@ -4047,15 +3516,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Mdsmds0 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Matar-Paneer.JPG",
-  "verified": false
- },
- "482": {
-  "file": "482_mango-lassi_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Andy Li / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Mango_Lassi_and_Butter_Milk_-_Vel_South_Indian_Kitchen_%2B_Bar.jpg",
   "verified": false
  },
  "483": {
@@ -4148,15 +3608,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG",
   "verified": false
  },
- "493": {
-  "file": "493_dosa_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Marajozkee / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Masala_dosa_01.jpg",
-  "verified": false
- },
  "494": {
   "file": "494_gobi-manchurian_india.jpg",
   "status": "OK",
@@ -4191,15 +3642,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Jayanthkumar101 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Dahi_Puri_and_Pani_Puri_from_Bombay.jpg",
-  "verified": false
- },
- "498": {
-  "file": "498_tomato-poha_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Anikashchak / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Poha_cutlet.jpg",
   "verified": false
  },
  "499": {
@@ -4245,15 +3687,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: CNEcija12345 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Papadams.jpg",
-  "verified": false
- },
- "505": {
-  "file": "505_south-indian-filter-coffee_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: en:User:Cheeni / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Disassembled_South_Indian_coffee_filter.jpg",
   "verified": false
  },
  "506": {
@@ -4380,15 +3813,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Aparna Balasubramanian / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Gulab_Jamun_(Indian_Doughnuts).JPG",
-  "verified": false
- },
- "520": {
-  "file": "520_chapati_india.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Kritzolina / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Chapati_making_at_the_Chokhi_Dhani_Resort_Panchkula_12.jpg",
   "verified": false
  },
  "521": {
@@ -4562,15 +3986,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Thai_noodle_soup,_spicy,_Khao_Yai,_Thailand.jpg",
   "verified": false
  },
- "541": {
-  "file": "541_thai-iced-tea_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Vee Satayamas / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Thai_iced_milk_tea.jpg",
-  "verified": false
- },
  "542": {
   "file": "542_thai-coconut-rice_thailand.jpg",
   "status": "OK",
@@ -4643,15 +4058,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Shrimp_Pad_Thai_2026-09-11_classic_02.jpg",
   "verified": false
  },
- "550": {
-  "file": "550_thai-chicken-cashews_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: calflier001 / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:THAI_MEAL_CHICKEN_AND_CASHEW_NUTS_AYUTTHAYA_RAILWAY_STATION_THAILAND_JAN_2012_(6963943213).jpg",
-  "verified": false
- },
  "551": {
   "file": "551_massaman-curry_thailand.jpg",
   "status": "OK",
@@ -4668,24 +4074,6 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Andy Li / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Mushrooms_Tom_Yum,_Duck_Pa-naeng,_and_Thai_Jasmine_Rice_-_Sawadee_Thai_Restaurant_2024-10-05.jpg",
-  "verified": false
- },
- "553": {
-  "file": "553_mamuang-kao-nieo_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: P1898 / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Thai_2026-09-09_beverages_03.jpg",
-  "verified": false
- },
- "554": {
-  "file": "554_thai-grilled-chicken_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: tidak diketahui / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Thai_grilled_chicken.jpg",
   "verified": false
  },
  "555": {
@@ -4715,24 +4103,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Dinner_at_Bua_Thai,_Brighton_2024-02-14.jpg",
   "verified": false
  },
- "558": {
-  "file": "558_tom-yum-gai_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Miia Ranta from Finland / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tom_yum_gai_(4149785579).jpg",
-  "verified": false
- },
- "559": {
-  "file": "559_chicken-and-mango-curry_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: PumpkinSky / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Thai_Game_chicken_-_red_3.JPG",
-  "verified": false
- },
  "560": {
   "file": "560_thai-basil-vegetables_thailand.jpg",
   "status": "OK",
@@ -4751,15 +4121,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fried_Rice_Vermicelli_with_Chicken,_Egg_and_Basil_-_Chilli_Cafe_AUD10.90_(4159582214).jpg",
   "verified": false
  },
- "562": {
-  "file": "562_thai-chicken-with-basil_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: PallaviKhale / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Thai_Green_Curry,JasminRice,Chilli_Basil_Chicken_,_HomeMade.jpg",
-  "verified": false
- },
  "563": {
   "file": "563_green-papaya-salad_thailand.jpg",
   "status": "OK",
@@ -4767,15 +4128,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Vyacheslav Argenberg / CC BY 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Som_Tam_green_papaya_salad,_Bangkok,_Thailand.jpg",
-  "verified": false
- },
- "564": {
-  "file": "564_thai-chicken-thighs_thailand.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: PumpkinSky / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Thai_Game_chicken_-_red_3.JPG",
   "verified": false
  },
  "565": {
@@ -5048,15 +4400,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Galbijjim-02.jpg",
   "verified": false
  },
- "597": {
-  "file": "597_gaji-namul_korea-selatan.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: CONANist at Korean Wikipedia / CC BY 2.5 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Gaji_Tunnel.jpg",
-  "verified": false
- },
  "598": {
   "file": "598_spicy-korean-chicken_korea-selatan.jpg",
   "status": "OK",
@@ -5075,24 +4418,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Korean_pancake-Ingredients_for_Haemul_pajeon.jpg",
   "verified": false
  },
- "600": {
-  "file": "600_ki-rum-ddeokbokki_korea-selatan.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Joachim Greiner / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:RumCay.jpg",
-  "verified": false
- },
- "601": {
-  "file": "601_hoogim-ja-ice-cream_korea-selatan.jpg",
-  "status": "OK",
-  "source": "en-wikipedia",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sesamum_indicum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-129.jpg",
-  "verified": false
- },
  "602": {
   "file": "602_pajeon_korea-selatan.jpg",
   "status": "OK",
@@ -5100,15 +4425,6 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Andy Li / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Pajeon_(spring_onion_pancake)_-_Kogi,_Brighton.jpg",
-  "verified": false
- },
- "604": {
-  "file": "604_daikon-radish-carrot-salad_korea-selatan.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Chris 73 / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Daikon.Japan.jpg",
   "verified": false
  },
  "605": {
@@ -5156,15 +4472,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Bulgogi-01.jpg",
   "verified": false
  },
- "610": {
-  "file": "610_moo-saeng-chae_korea-selatan.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: 스토리제이컴퍼니 / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Lee_Moo-saeng.jpg",
-  "verified": false
- },
  "611": {
   "file": "611_sundubu-soup_korea-selatan.jpg",
   "status": "OK",
@@ -5181,15 +4488,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: by avlxyz / CC BY-SA 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Korean.snacks-Cheese_tteokbokki.jpg",
-  "verified": false
- },
- "613": {
-  "file": "613_spicy-korean-beef-noodles_korea-selatan.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: tidak diketahui / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ssamjang_%EC%8C%88%EC%9E%A5_Korean_spicy_dipping_sauceD.jpg",
   "verified": false
  },
  "614": {
@@ -5246,15 +4544,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg",
   "verified": false
  },
- "620": {
-  "file": "620_buckwheat-crepes_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: besopha / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Les_cr%C3%AApes.jpg",
-  "verified": false
- },
  "621": {
   "file": "621_veal-blanquette_prancis.jpg",
   "status": "OK",
@@ -5282,24 +4571,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Foie_gras_de_canard_et_supr%C3%AAme_de_volaille_farci_aux_c%C3%A8pes_avec_son_risotto_cr%C3%A9meux_aux_asperges_vertes_%C3%A0_l%27Auberge_de_la_Brie_de_Couilly-Pont-aux-Dames.jpg",
   "verified": false
  },
- "624": {
-  "file": "624_croque-monsieur_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Philip Mallis / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Croque_Monsieur_from_bakery_in_Paris,_France.jpg",
-  "verified": false
- },
- "625": {
-  "file": "625_north-african-couscous_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Gustave Nicolas Pinel / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Pr%C3%A9paration_du_couscous_(Pinel).png",
-  "verified": false
- },
  "626": {
   "file": "626_dessert-crepes-batter_prancis.jpg",
   "status": "OK",
@@ -5307,33 +4578,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Mandanye / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Cr%C3%AApes_au_chocolat.jpg",
-  "verified": false
- },
- "627": {
-  "file": "627_cassoulet_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Adoscam / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Texture_de_cassoulet_blanc_au_B%C3%A9nin_parsem%C3%A9_des_graine_couleur_noire.jpg",
-  "verified": false
- },
- "628": {
-  "file": "628_gigot-a-la-cuillere_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Викидим / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cutlery_set_with_manche_%C3%A0_gigot.jpg",
-  "verified": false
- },
- "629": {
-  "file": "629_swiss-fondue_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Rama / CC BY-SA 3.0 fr via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Fondue_stand-IMG_5443.jpg",
   "verified": false
  },
  "630": {
@@ -5352,15 +4596,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Asurnipal / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Boedele-Dornbirner_hut-19ASD.jpg",
-  "verified": false
- },
- "632": {
-  "file": "632_vegetable-tian_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Glane23 / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tian_jian_preserved_vegetable_%E5%A4%A9%E6%B4%A5%E5%86%AC%E8%8F%9C.JPG",
   "verified": false
  },
  "633": {
@@ -5462,42 +4697,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Pissaladiera.jpg",
   "verified": false
  },
- "644": {
-  "file": "644_gougeres_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Jean-Baptiste-Siméon Chardin / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Jean-Sim%C3%A9on_Chardin_-_Still_Life_with_Fish,_Vegetables,_Goug%C3%A8res,_Pots,_and_Cruets_on_a_Table_-_2003.13_-_J._Paul_Getty_Museum.jpg",
-  "verified": false
- },
- "645": {
-  "file": "645_tarte-flambee_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Jane Belinda Smith from Peterborough, Cambridgeshire, England / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tarte_flamb%C3%A9e_with_mushrooms.jpg",
-  "verified": false
- },
- "646": {
-  "file": "646_roasted-lemon-chicken_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "UNKNOWN",
-  "credit": "Foto: Internet Archive Book Images / No restrictions via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:The_Boston_Cooking_School_magazine_of_culinary_science_and_domestic_economics_(1908)_(14580055499).jpg",
-  "verified": false
- },
- "647": {
-  "file": "647_mousse-au-chocolat_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Romainbehar / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Recette_mousse_au_chocolat_vegetalienne_-_2.jpg",
-  "verified": false
- },
  "648": {
   "file": "648_chicken-cordon-bleu_prancis.jpg",
   "status": "OK",
@@ -5532,15 +4731,6 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Benoît Prieur / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Des_macarons_de_chez_Bouillet_(mars_2023).jpg",
-  "verified": false
- },
- "652": {
-  "file": "652_lemon-madeleines_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "UNKNOWN",
-  "credit": "Foto: Internet Archive Book Images / No restrictions via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Storied_windows_-_a_traveller%27s_introduction_to_the_study_of_old_church_glass,_from_the_twelfth_century_to_the_Renaissance,_especially_in_France_(1914)_(14595514107).jpg",
   "verified": false
  },
  "653": {
@@ -5597,33 +4787,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Galette_des_rois_dllu.jpg",
   "verified": false
  },
- "659": {
-  "file": "659_raclette_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Arnaud 25 / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Raclette_017.jpg",
-  "verified": false
- },
- "660": {
-  "file": "660_carbonade-flamande_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: The original uploader was Romary at French Wikipedia. / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ingredients_carbonade.png",
-  "verified": false
- },
- "661": {
-  "file": "661_cramique_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Ibu / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cramique.jpg",
-  "verified": false
- },
  "662": {
   "file": "662_potato-gratin_prancis.jpg",
   "status": "OK",
@@ -5633,15 +4796,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Potato_gratin_with_shrimp_and_broccoli_(379175770).jpg",
   "verified": false
  },
- "663": {
-  "file": "663_lentils-du-puy-and-bacon-salad_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Jessica Spengler / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Puy_lentils_wooden_bowl.jpg",
-  "verified": false
- },
  "664": {
   "file": "664_escargot-a-la-bourguignonne_prancis.jpg",
   "status": "OK",
@@ -5649,15 +4803,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: lazy fri13th / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Escargots_%C3%A0_la_bourguignonne_1.jpg",
-  "verified": false
- },
- "665": {
-  "file": "665_cream-puffs_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "UNKNOWN",
-  "credit": "Foto: Internet Archive Book Images / No restrictions via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Mrs._Seely%27s_cook_book;_a_manual_of_French_and_American_cookery,_with_chapters_on_domestic_servants,_their_rights_and_duties_and_many_other_details_of_household_management_(1902)_(14744386196).jpg",
   "verified": false
  },
  "666": {
@@ -5685,15 +4830,6 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Brücke-Osteuropa / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:French_Baba_au_Rhum_3.JPG",
-  "verified": false
- },
- "669": {
-  "file": "669_tournedos-au-poivre-et-champignons_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: VVVCFFrance / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Voie_verte_de_Tournedos_%C3%A0_Poses_au_nord-est_de_Tournedos.jpg",
   "verified": false
  },
  "670": {
@@ -5730,15 +4866,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Kui-Doraku (talk) / CC BY 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Le_petit_sale_aux_lentilles.jpg",
-  "verified": false
- },
- "674": {
-  "file": "674_paupiettes-de-porc_prancis.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Thomon / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Paupiettes_de_lapin.jpg",
   "verified": false
  },
  "675": {
@@ -5840,15 +4967,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Mole_enchilada_Las_Manitas.jpg",
   "verified": false
  },
- "686": {
-  "file": "686_conchas_meksiko.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Unknown authorUnknown author or not provided / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:New_Mexico_-_Conchas_Dam_-_NARA_-_68144805.jpg",
-  "verified": false
- },
  "687": {
   "file": "687_cholado_kolombia.jpg",
   "status": "OK",
@@ -5894,33 +5012,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Arroz_con_gandules_y_pollo.jpg",
   "verified": false
  },
- "692": {
-  "file": "692_arroz-imperial-con-pollo_amerika-latin.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Libertaddelsol / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Nitsy_Grau_Crespo_(cropped).jpg",
-  "verified": false
- },
- "693": {
-  "file": "693_chimichurri-burger_republik-dominika.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Richard / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Chimmichurri_vendor_republica_dominicana.jpg",
-  "verified": false
- },
- "694": {
-  "file": "694_mangu_republik-dominika.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Ll1324 / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Dominican_Mangu.jpg",
-  "verified": false
- },
  "695": {
   "file": "695_hilachas_guatemala.jpg",
   "status": "OK",
@@ -5928,24 +5019,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Joshua Heller / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Hilacha.jpg",
-  "verified": false
- },
- "696": {
-  "file": "696_pan-de-banano_guatemala.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Caro Scheilegers :) / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Piercing_Banano.jpg",
-  "verified": false
- },
- "697": {
-  "file": "697_sopa-catratcha-de-mariscos_honduras.jpg",
-  "status": "OK",
-  "source": "en-wikipedia",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg",
   "verified": false
  },
  "698": {
@@ -5957,33 +5030,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Spaghetti_and_meatballs_1.jpg",
   "verified": false
  },
- "699": {
-  "file": "699_maria-luisa_el-salvador.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: World Intellectual Property Organization / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:El_Salvador%27s_Minister_of_Economy_Maria_Luisa_Hayem_(cropped).jpg",
-  "verified": false
- },
- "700": {
-  "file": "700_nacatamales_amerika-latin.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Dr d12 / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Nacatamales_in_steamer.jpg",
-  "verified": false
- },
- "701": {
-  "file": "701_sancocho_panama.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Jdvillalobos / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sancocho-hueso.JPG",
-  "verified": false
- },
  "702": {
   "file": "702_pan-de-jamon_venezuela.jpg",
   "status": "OK",
@@ -5991,15 +5037,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Wilfredo Rodríguez (Wilfredor) / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Pan_de_jamon,_Venezuelan_food.jpg",
-  "verified": false
- },
- "703": {
-  "file": "703_tequenos_venezuela.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Muago / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Teque%C3%B1os_empaquetados_2.jpg",
   "verified": false
  },
  "704": {
@@ -6119,15 +5156,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Sticky_Duck_%26_Hoisin_Pizza_-_Devil%27s_Dyke_Hotel_2025-08-16.jpg",
   "verified": false
  },
- "718": {
-  "file": "718_chive-scallion-pancakes_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Photo by David J. Stang / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum_2zz.jpg",
-  "verified": false
- },
  "719": {
   "file": "719_chinese-eggplant-in-garlic-sauce_cina.jpg",
   "status": "OK",
@@ -6153,15 +5181,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: pelican from Tokyo, Japan / CC BY-SA 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Hamburg_stake_(1558050327).jpg",
-  "verified": false
- },
- "722": {
-  "file": "722_firecracker-orange-chicken-buns_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Padma Chinapaiyan / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Firecracker_Flower_%E2%80%93_A_Burst_of_Orange.jpg",
   "verified": false
  },
  "723": {
@@ -6254,15 +5273,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Flickr_spine_472065553--General_Tso%27s_Chicken.jpg",
   "verified": false
  },
- "733": {
-  "file": "733_chinese-fried-rice_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Archon6812 / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Chinese_fried_rice.jpg",
-  "verified": false
- },
  "734": {
   "file": "734_dan-dan-noodles_cina.jpg",
   "status": "OK",
@@ -6299,15 +5309,6 @@
   "source_url": "https://www.themealdb.com/meal/52948",
   "verified": false
  },
- "738": {
-  "file": "738_hoisin-sauce_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: https://www.flickr.com/photos/joyosity/ / CC BY 2.5 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Hoisin_sauce.jpg",
-  "verified": false
- },
  "739": {
   "file": "739_mapo-tofu_cina.jpg",
   "status": "OK",
@@ -6342,15 +5343,6 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52955",
-  "verified": false
- },
- "743": {
-  "file": "743_xiao-sun-zi-chao-rou-mo_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Yelü Chucai / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Poem_of_Farewell_to_Liu_Man_(IA_mma_poem_of_farewell_to_liu_man_40105).jpg",
   "verified": false
  },
  "744": {
@@ -6398,15 +5390,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Wonton_Noodle_Soup_in_Fresno,_California_(%E9%9B%B2%E5%90%9E%E6%B9%AF%E9%BA%B5%E5%9C%A8%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9E%E5%B7%9E%E7%9A%84%E5%BC%97%E9%9B%B7%E6%96%AF%E8%AB%BE).jpg",
   "verified": false
  },
- "750": {
-  "file": "750_pot-stickers_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Daderot / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Pot_stickers_with_ginger_and_sauce_-_Massachusetts.jpg",
-  "verified": false
- },
  "751": {
   "file": "751_sweet-and-sour-chicken_cina.jpg",
   "status": "OK",
@@ -6416,15 +5399,6 @@
   "source_url": "https://www.themealdb.com/meal/53376",
   "verified": false
  },
- "752": {
-  "file": "752_shrimp-fried-rice_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: misocrazy from Din Tai Fung Dumpling House in South Baldwin Avenue Arcadia, California / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Shrimp_fried_rice_by_misocrazy_in_Arcadia,_LA.jpg",
-  "verified": false
- },
  "753": {
   "file": "753_beef-and-broccoli-stir-fry_cina.jpg",
   "status": "OK",
@@ -6432,24 +5406,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Joy / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg",
-  "verified": false
- },
- "754": {
-  "file": "754_hong-you_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Wilfredo Rodríguez (Wilfredor) / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_skyscrapers_in_a_night_of_typhoon.jpg",
-  "verified": false
- },
- "756": {
-  "file": "756_vegan-mapo-tofu_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Andy Li / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Dinner_at_Terre_%C3%A0_Terre_(top_view)_2023-07-30.jpg",
   "verified": false
  },
  "757": {
@@ -6479,15 +5435,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Chinese_rice_congee.jpg",
   "verified": false
  },
- "760": {
-  "file": "760_braised-sea-cucumbers_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Fumikas Sagisavas / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Spicy_braised_sea_cucumbers.jpg",
-  "verified": false
- },
  "761": {
   "file": "761_hainanese-chicken-rice_cina.jpg",
   "status": "OK",
@@ -6495,24 +5442,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Peachyeung316 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Speical_hainanese_chicken_rice_in_hk.jpg",
-  "verified": false
- },
- "762": {
-  "file": "762_fortune-cookies_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Fumikas Sagisavas / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Fortune_cookies_(20250301).jpg",
-  "verified": false
- },
- "763": {
-  "file": "763_melon-bubble-tea_cina.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: West Yorkshire Archaeology Advisory Service, Amy Downes, 2010-11-15 11:08:39 / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Melon_bead_(FindID_415703).jpg",
   "verified": false
  },
  "764": {
@@ -6531,24 +5460,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: François Nguyen / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Suzhou-style_sweet_pie.jpg",
-  "verified": false
- },
- "766": {
-  "file": "766_chow-dau-miu_cina.jpg",
-  "status": "OK",
-  "source": "en-wikipedia",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Susan Slater / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Dao_miao,_snow_pea_shoots-sprouts.jpg",
-  "verified": false
- },
- "767": {
-  "file": "767_sushi-rice_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: U.S. Army photo by Kayla Pecastaing / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Camp_Zama_Girls_Scout_member_eats_sushi_and_rice.jpg",
   "verified": false
  },
  "768": {
@@ -6650,42 +5561,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Japanese_rice_balls_(onigiri).jpg",
   "verified": false
  },
- "779": {
-  "file": "779_yakitori_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: 竹麦魚(Searobin) / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg",
-  "verified": false
- },
- "780": {
-  "file": "780_pork-belly-ramen_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Arnold Gatilao from Oakland, CA, USA / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ritsu_Ramen_with_braised_pork_belly._(15880332040).jpg",
-  "verified": false
- },
- "781": {
-  "file": "781_edamame_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Daderot / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Edamame_-_Massachusetts.jpg",
-  "verified": false
- },
- "782": {
-  "file": "782_tori-no-karaage_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: tab2_dawa / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tori_no_Karaage_-_Japanese_style_Fried_chicken.jpg",
-  "verified": false
- },
  "783": {
   "file": "783_oyakodon_jepang.jpg",
   "status": "OK",
@@ -6765,15 +5640,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: 脇山航 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E6%96%99%E7%90%86%E3%83%90%E3%83%AB%E3%81%95%E3%81%8F%E3%82%89_%E7%89%B9%E8%A3%BD%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A.jpg",
-  "verified": false
- },
- "792": {
-  "file": "792_nikujaga_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: ノボホショコロトソ / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Nikujaga_%E8%82%89%E3%81%98%E3%82%83%E3%81%8C.jpg",
   "verified": false
  },
  "793": {
@@ -6857,15 +5723,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Chinjao_Rosu_(%E9%9D%92%E6%A4%92%E8%82%89%E7%B5%B2)_(6805698268).jpg",
   "verified": false
  },
- "803": {
-  "file": "803_sata-andagi_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: KKPCW / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sata_andagi_(mango_and_purple_yam_taste).jpg",
-  "verified": false
- },
  "804": {
   "file": "804_goya-chanpuru_jepang.jpg",
   "status": "OK",
@@ -6882,24 +5739,6 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Ocdp / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Ramen_and_Chahan_002.jpg",
-  "verified": false
- },
- "806": {
-  "file": "806_sekihan_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: takato marui from Osaka, Japan / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sekihan_billboard.jpg",
-  "verified": false
- },
- "807": {
-  "file": "807_korokke_jepang.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: 警察庁 / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Korokke_SOS47_20201222.jpg",
   "verified": false
  },
  "808": {
@@ -7118,15 +5957,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Arroz_con_leche,_postre.jpg",
   "verified": false
  },
- "832": {
-  "file": "832_sangria_spanyol.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Cristiano Medeiros Dalbem / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ave_Sangria_live_in_2011.jpg",
-  "verified": false
- },
  "833": {
   "file": "833_spanish-thick-hot-chocolate_spanyol.jpg",
   "status": "OK",
@@ -7190,15 +6020,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Pisto,_sofrito_de_verduras.jpg",
   "verified": false
  },
- "840": {
-  "file": "840_cauliflower-with-garlic-and-paprika_spanyol.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Rjcastillo / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_(Coliflor).jpg",
-  "verified": false
- },
  "841": {
   "file": "841_mayonnaise_spanyol.jpg",
   "status": "OK",
@@ -7244,33 +6065,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Escudella_Catalana_-_Barcelona_(2011).JPG",
   "verified": false
  },
- "846": {
-  "file": "846_pa-amb-tomaquet_spanyol.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Gunjanpatel10 / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Pa_amb_tom%C3%A0quet_-_spanish_tomatos_on_bread.jpg",
-  "verified": false
- },
- "847": {
-  "file": "847_escalivada_spanyol.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Emi Yañez / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Escalivada.jpg",
-  "verified": false
- },
- "848": {
-  "file": "848_rioja-marinated-chorizo_spanyol.jpg",
-  "status": "OK",
-  "source": "en-wikipedia",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Amasuela-Luis Lafuente Agudín / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Chorizos_P6021974.jpg",
-  "verified": false
- },
  "849": {
   "file": "849_caldeirada_portugal.jpg",
   "status": "OK",
@@ -7289,15 +6083,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:La_Boucherie_-_February_2024_-_Sarah_Stierch_05.jpg",
   "verified": false
  },
- "851": {
-  "file": "851_rosquillas_spanyol.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Bene Riobó / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Rosquillas_na_romar%C3%ADa_de_San_Sim%C3%B3n,_Bai%C3%B3n.jpg",
-  "verified": false
- },
  "852": {
   "file": "852_roscon-de-reyes_spanyol.jpg",
   "status": "OK",
@@ -7305,15 +6090,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Juan Emilio Prades Bel / CC BY 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Rosc%C3%B3n_de_Reyes_Magos.jpg",
-  "verified": false
- },
- "853": {
-  "file": "853_zarangollo_spanyol.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Begoña Martínez from Cartagena, Spain / CC BY-SA 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Y_esta_ex%C3%B3tica_merienda_de_los_palillos_qu%C3%A9_es%3F_Ummm_-zarangollo._(26499601416).jpg",
   "verified": false
  },
  "854": {
@@ -7397,15 +6173,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Ensalada_valenciana_(Espa%C3%B1a).jpg",
   "verified": false
  },
- "864": {
-  "file": "864_mejillones-antonio_spanyol.jpg",
-  "status": "OK",
-  "source": "en-wikipedia",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Montaje realizado por Victorddt. / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Montaje_de_imagenes_con_postales_de_Mejillones.jpg",
-  "verified": false
- },
  "865": {
   "file": "865_lumpia-semarang_indonesia.jpg",
   "status": "OK",
@@ -7442,15 +6209,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Kue_cubit.jpg",
   "verified": false
  },
- "869": {
-  "file": "869_ape_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Berthold Werner / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Piaggio_Ape_Calessino_BW_2025-04-29_09-47-08.jpg",
-  "verified": false
- },
  "870": {
   "file": "870_kue-lupis_indonesia.jpg",
   "status": "OK",
@@ -7467,15 +6225,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Cun Cun / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Kue_pamcong.jpg",
-  "verified": false
- },
- "872": {
-  "file": "872_mendut_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: CEphoto, Uwe Aranas / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Mendut_Java_Indonesia_Candi-Mendut-02.jpg",
   "verified": false
  },
  "873": {
@@ -7503,24 +6252,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Supardisahabu / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Kue_Cucur_Gula_Merah_(Tutulu).jpg",
-  "verified": false
- },
- "877": {
-  "file": "877_risol-mayo_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Cendy00 / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Bakso_aci,_Risol_mayo_%26_Pisang_coklat.jpg",
-  "verified": false
- },
- "878": {
-  "file": "878_lak-lak_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Vyacheslav Argenberg / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tropical_evergreen_jungle,_Khao_Lak,_Thailand.jpg",
   "verified": false
  },
  "879": {
@@ -7649,15 +6380,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:SAMBAL_BAWANG.jpg",
   "verified": false
  },
- "894": {
-  "file": "894_sambal-colo-colo_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Carlos Figueroa / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Colo_Colo_-_Huachipato,_2018-03-03_-_Formaci%C3%B3n_Colo_Colo_-_01.jpg",
-  "verified": false
- },
  "895": {
   "file": "895_sambal-dabu-dabu_indonesia.jpg",
   "status": "OK",
@@ -7676,24 +6398,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Keripik_singkong_balado_cassava_chips.JPG",
   "verified": false
  },
- "898": {
-  "file": "898_bebek-betutu_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Gunawan Kartapranata / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ayam_Betutu_Bali.jpg",
-  "verified": false
- },
- "899": {
-  "file": "899_babi-guling_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: I Kadek Jaya Wiguna / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Babi_Guling.jpg",
-  "verified": false
- },
  "900": {
   "file": "900_sate-lilit_indonesia.jpg",
   "status": "OK",
@@ -7701,15 +6405,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Kresnanta / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Sate_Lilit.jpg",
-  "verified": false
- },
- "901": {
-  "file": "901_serombotan_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Fitri Penyalai / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Serombotan.jpg",
   "verified": false
  },
  "903": {
@@ -7730,15 +6425,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Lawar_getih(balinese_culture_food)_.jpg",
   "verified": false
  },
- "905": {
-  "file": "905_tum-ayam_indonesia.jpg",
-  "status": "OK",
-  "source": "id-wikipedia",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Brillifflepuff / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Tum_daun_pisang_bocor.jpg",
-  "verified": false
- },
  "906": {
   "file": "906_gudeg-jogja_indonesia.jpg",
   "status": "OK",
@@ -7755,15 +6441,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Happywu / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Sate_Ayam_Madura.jpg",
-  "verified": false
- },
- "908": {
-  "file": "908_mie-ayam_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Wiwik P / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Mie_ayam_seller.jpg",
   "verified": false
  },
  "909": {
@@ -7820,15 +6497,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Nasi_Liwet_Solo.jpg",
   "verified": false
  },
- "916": {
-  "file": "916_bakso_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: CEphoto, Uwe Aranas / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia-Bakso-street-vendor-02.jpg",
-  "verified": false
- },
  "917": {
   "file": "917_nasi-goreng_indonesia.jpg",
   "status": "OK",
@@ -7845,15 +6513,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Gunawan Kartapranata / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Ayam_bakar_bumbu_rujak.jpg",
-  "verified": false
- },
- "919": {
-  "file": "919_rawon_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Herusutimbul / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Bumbu_Rawon.jpg",
   "verified": false
  },
  "920": {
@@ -7937,24 +6596,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Gence_Ruan.JPG",
   "verified": false
  },
- "930": {
-  "file": "930_ayam-cincane_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Post of Indonesia / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Stamp_of_Indonesia_-_2008_-_Colnect_385169_-_Ayam_Cincane.jpeg",
-  "verified": false
- },
- "931": {
-  "file": "931_mandai_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Anhar Karim / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Kantor_Kecamatan_Mandai_77.jpg",
-  "verified": false
- },
  "932": {
   "file": "932_iwak-pakasam_indonesia.jpg",
   "status": "OK",
@@ -7973,15 +6614,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Ayam_Rica-rica.JPG",
   "verified": false
  },
- "935": {
-  "file": "935_sop-ikan-maluku_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Midori / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ikan_bolu_bakar_sop_saudara.JPG",
-  "verified": false
- },
  "936": {
   "file": "936_papeda-kuah-kuning_indonesia.jpg",
   "status": "OK",
@@ -7991,24 +6623,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Papeda_Kuah_Kuning_Ternate-3.jpg",
   "verified": false
  },
- "937": {
-  "file": "937_kohu-kohu_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Bernard Spragg. NZ from Christchurch, New Zealand / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Hokianga_Harbour_Ferry_(20063387289).jpg",
-  "verified": false
- },
- "938": {
-  "file": "938_ikan-kuah-pala_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Unknown authorUnknown author (anonymous Chinese artist). / Public domain via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Booa_Palla;_Nutmeg;_Myristica_moschata_(William_Farquhar_Collection,_1819%E2%80%931823).jpg",
-  "verified": false
- },
  "939": {
   "file": "939_ikan-bakar-bumbu-kuning_indonesia.jpg",
   "status": "OK",
@@ -8016,33 +6630,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Amaliyahtzkyh / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Lalapan_Ikan_Bakar.jpg",
-  "verified": false
- },
- "940": {
-  "file": "940_se-i-sapi-kupang_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Kembangraps / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sei_sapi_Pj_DSC_2925.jpg",
-  "verified": false
- },
- "941": {
-  "file": "941_sate-rembiga_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Salisyahsall / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sate_Rembiga_being_grilled_over_charcoal.jpg",
-  "verified": false
- },
- "943": {
-  "file": "943_ayam-taliwang_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Donnie Pratama Putra / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ayam_Bakar_Taliwang_Bang_Tangu.jpg",
   "verified": false
  },
  "944": {
@@ -8090,15 +6677,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Pallubasa.jpg",
   "verified": false
  },
- "950": {
-  "file": "950_cakalang-fufu_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Tumanisme / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Ikan_Cakalang_Fufu_Asap_Khas_Manado.jpg",
-  "verified": false
- },
  "951": {
   "file": "951_ayam-rica-rica-manado_indonesia.jpg",
   "status": "OK",
@@ -8133,15 +6711,6 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Sofi Solihah / CC BY 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Sambal_Roa_1.jpg",
-  "verified": false
- },
- "955": {
-  "file": "955_rica-rica-tuna_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Candramawa99 / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Rica-rica_Tuna_Semarang.jpg",
   "verified": false
  },
  "956": {
@@ -8187,15 +6756,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Midori / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Tekwan.JPG",
-  "verified": false
- },
- "961": {
-  "file": "961_sate-padang_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Masdianto17 / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sate_Padang_Mak_Syukur.jpg",
   "verified": false
  },
  "962": {
@@ -8333,15 +6893,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Gulai_Ikan_Patin_101601.jpg",
   "verified": false
  },
- "977": {
-  "file": "977_rendang-ayam_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Wee Hong / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Lemang_dengan_rendang_ayam.jpg",
-  "verified": false
- },
  "978": {
   "file": "978_nasi-minyak-palembang_indonesia.jpg",
   "status": "OK",
@@ -8349,33 +6900,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Gunawan Kartapranata / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Nasi_Minyak_Palembang_1.jpg",
-  "verified": false
- },
- "979": {
-  "file": "979_es-cendol_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Supardisahabu / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Es_Cendol_Susu.jpg",
-  "verified": false
- },
- "981": {
-  "file": "981_es-campur_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Prakopou / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Es_Campur,_2019.jpg",
-  "verified": false
- },
- "982": {
-  "file": "982_wedang-ronde_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: DARMAS BS / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Pedagang_Wedang_Ronde_DiAlun_Alun_Kebumen.jpg",
   "verified": false
  },
  "983": {
@@ -8405,15 +6929,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Es_Teller_77.jpg",
   "verified": false
  },
- "986": {
-  "file": "986_es-bir-pletok_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Swarabakti / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Bir_Pletok_(closeup,_bg_removed).png",
-  "verified": false
- },
  "987": {
   "file": "987_wedang-uwuh_indonesia.jpg",
   "status": "OK",
@@ -8421,15 +6936,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Khumairoh27 / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Komposisi_wedang_uwuh.jpg",
-  "verified": false
- },
- "988": {
-  "file": "988_stmj_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Abdul Hanif Arromy / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Batu_Night_Spectacular_-_STMJ_(Susu_Telur_Madu_Jahe)_201243.jpg",
   "verified": false
  },
  "989": {
@@ -8441,15 +6947,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Es_Kelapa_Muda.JPG",
   "verified": false
  },
- "990": {
-  "file": "990_es-kopyor_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Midori / CC BY 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Es_kelapa_kopyor.JPG",
-  "verified": false
- },
  "991": {
   "file": "991_wedang-jahe_indonesia.jpg",
   "status": "OK",
@@ -8457,15 +6954,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Gunawan Kartapranata / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Wedang_Jahe.jpg",
-  "verified": false
- },
- "992": {
-  "file": "992_es-sari-kacang-hijau_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Lauri Heikkinen, valtioneuvoston kanslia / CC BY 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Sari-Essayah-01_(cropped).jpg",
   "verified": false
  },
  "993": {
@@ -8477,15 +6965,6 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Sekoteng_ginger_drink.JPG",
   "verified": false
  },
- "994": {
-  "file": "994_bajigur_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "FREE_NO_ATTR",
-  "credit": "Foto: Kembangraps / CC0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Bajigur_DSC_1981.jpg",
-  "verified": false
- },
  "996": {
   "file": "996_avocado-coffee_indonesia.jpg",
   "status": "OK",
@@ -8493,15 +6972,6 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: CoffeePassion / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Avocado_cube_copas_coffee_passion.jpg",
-  "verified": false
- },
- "997": {
-  "file": "997_kopi-luwak_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Etsuma.W / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Kopi_Luwak,_Yogyakarta,_Indonesia.jpg",
   "verified": false
  },
  "999": {
