@@ -1,0 +1,20 @@
+{
+  "alpha": 0.7,
+  "beta": 0.25,
+  "role_weight": {
+    "utama": 1.0,
+    "tambahan": 0.3
+  },
+  "role_term_count": {
+    "utama": 4,
+    "tambahan": 2,
+    "optional": 1
+  },
+  "variant_credit": 0.8,
+  "sibling_credit": 0.5,
+  "pantry": [
+    "air",
+    "es batu"
+  ],
+  "random_seed": 42
+}

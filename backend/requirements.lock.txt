@@ -1,0 +1,13 @@
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+google-genai==3.7.0
+python-dotenv==1.2.4
+# This version matches the serialized TF-IDF and intent model artifacts.
+scikit-learn==1.6.1
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.2.3
+joblib==1.4.2
+httpx==0.29.0
+pytest==9.2.0

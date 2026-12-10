@@ -1,0 +1,1368 @@
+﻿ingredient,n_recipes,idf,category_code,parent,relation,default_role
+garam,574,1.5543847385178702,HER,,,tambahan
+bawang putih,478,1.7370541819043055,VEG,,,tambahan
+gula,301,2.1983277619403507,SWE,,,tambahan
+minyak goreng,288,2.2423280912027885,OIL,,,tambahan
+air,287,2.2457942991792748,BEV,,,tambahan
+bawang bombay,281,2.266847708377107,VEG,,,tambahan
+minyak zaitun,234,2.4491692651710615,OIL,,,tambahan
+telur,233,2.453433663957519,DAI,,,utama
+tepung terigu,207,2.5712166996139025,FLO,,,utama
+mentega,206,2.5760359860498516,DAI,,,tambahan
+bawang merah,161,2.821158444082837,VEG,,,tambahan
+daun bawang,160,2.8273504143307573,VEG,,,tambahan
+lada,157,2.8461597462882535,HER,,,tambahan
+jahe,150,2.891474942500296,HER,,,tambahan
+kecap asin,144,2.932021036894646,CON,kecap,variant,tambahan
+tomat,141,2.9529277217139596,VEG,,,utama
+lada hitam,138,2.974280846184529,HER,lada,variant,tambahan
+gula merah,116,3.1465808445174646,SWE,,,tambahan
+daun ketumbar,108,3.217406897086077,VEG,,,tambahan
+wortel,108,3.217406897086077,VEG,,,utama
+susu,106,3.235925944853314,DAI,,,utama
+daun salam,95,3.3444065878473843,VEG,,,tambahan
+kentang,95,3.3444065878473843,VEG,,,utama
+kaldu ayam,92,3.3761552861619646,POU,,,tambahan
+peterseli,90,3.3978952727983707,HER,,,tambahan
+serai,78,3.539306926848199,HER,,,tambahan
+kunyit,72,3.6182953381668295,HER,,,tambahan
+daun jeruk,69,3.6602595372658615,FRU,,,tambahan
+air lemon,61,3.781620394270129,FRU,lemon,derived,tambahan
+jintan,61,3.781620394270129,HER,,,tambahan
+minyak wijen,61,3.781620394270129,OIL,,,tambahan
+tepung maizena,60,3.7978809151419095,GRA,,,tambahan
+air jeruk nipis,59,3.81441021709312,FRU,jeruk nipis,derived,tambahan
+cabai rawit,58,3.831217335409501,VEG,cabai,variant,tambahan
+kayu manis,58,3.831217335409501,HER,,,tambahan
+krim kental,56,3.8657035114806706,DAI,,,utama
+dada ayam,53,3.9197707327509463,POU,ayam,variant,utama
+jeruk nipis,53,3.9197707327509463,FRU,,,tambahan
+vanili,53,3.9197707327509463,OTH,,,tambahan
+ayam,50,3.9769291465908947,POU,,,utama
+seledri,48,4.0169344812045935,VEG,,,tambahan
+thyme,48,4.0169344812045935,HER,,,tambahan
+gula halus,47,4.03755376840733,SWE,,,tambahan
+lemon,47,4.03755376840733,FRU,,,tambahan
+daging sapi,46,4.058607177605162,MEA,,,utama
+baking powder,44,4.102092289544901,FLO,,,tambahan
+keju parmesan,44,4.102092289544901,DAI,keju,variant,utama
+kemiri,44,4.102092289544901,HER,,,tambahan
+serpihan cabai,44,4.102092289544901,VEG,,,tambahan
+santan kental,42,4.1475546636216585,BEV,santan,variant,tambahan
+jintan bubuk,41,4.1710851610318525,HER,jintan,derived,tambahan
+ketumbar,40,4.195182712610913,HER,,,tambahan
+lengkuas,39,4.219875325201285,HER,,,tambahan
+paprika bubuk,39,4.219875325201285,HER,,,tambahan
+biji wijen,38,4.245193133185574,NUT,,,tambahan
+cabai bubuk,38,4.245193133185574,VEG,,,tambahan
+kuning telur,37,4.271168619588835,DAI,telur,derived,utama
+madu,36,4.2978368666709965,SWE,,,tambahan
+santan,36,4.2978368666709965,BEV,,,tambahan
+beras,35,4.3252358408591105,GRA,,,utama
+cabai merah keriting,34,4.353406717825807,VEG,cabai merah,variant,tambahan
+cuka beras,34,4.353406717825807,CON,cuka,variant,tambahan
+daging babi,34,4.353406717825807,MEA,,,utama
+jamur,34,4.353406717825807,VEG,,,utama
+tepung roti,32,4.412247217848741,BAK,,,tambahan
+kaldu sayuran,31,4.443018876515493,BEV,,,tambahan
+pure tomat,31,4.443018876515493,VEG,,,tambahan
+kaldu sapi,30,4.474767574830074,MEA,,,tambahan
+paprika merah,30,4.474767574830074,VEG,paprika,variant,utama
+cabai hijau,29,4.507557397653065,VEG,cabai,variant,tambahan
+cengkeh,29,4.507557397653065,HER,,,tambahan
+kacang tanah,29,4.507557397653065,LEG,,,utama
+kemangi,29,4.507557397653065,HER,,,tambahan
+ketumbar bubuk,29,4.507557397653065,HER,ketumbar,derived,tambahan
+nasi,29,4.507557397653065,GRA,beras,derived,utama
+paha ayam,29,4.507557397653065,POU,ayam,variant,utama
+saus ikan,29,4.507557397653065,CON,,,tambahan
+udang,29,4.507557397653065,SEA,,,utama
+saus tomat,28,4.541458949328746,CON,,,tambahan
+bawang putih bubuk,27,4.576550269140016,HER,,,tambahan
+kubis,27,4.576550269140016,VEG,,,utama
+oregano kering,27,4.576550269140016,HER,oregano,variant,tambahan
+pala,27,4.576550269140016,HER,,,tambahan
+tauge,27,4.576550269140016,VEG,,,utama
+almond,26,4.612917913310891,NUT,,,utama
+cabai merah,26,4.612917913310891,VEG,cabai,variant,tambahan
+cabai rawit merah,26,4.612917913310891,VEG,cabai rawit,variant,tambahan
+daging sapi giling,26,4.612917913310891,MEA,daging sapi,variant,utama
+ragi,26,4.612917913310891,FLO,,,tambahan
+anggur putih,25,4.650658241293739,FRU,,,tambahan
+daun pandan,25,4.650658241293739,VEG,,,tambahan
+mentimun,25,4.650658241293739,VEG,,,utama
+anggur putih kering,24,4.689878954447019,FRU,anggur putih,variant,tambahan
+jahe bubuk,24,4.689878954447019,HER,,,tambahan
+kulit lemon,24,4.689878954447019,FRU,lemon,derived,tambahan
+paprika hijau,24,4.689878954447019,VEG,paprika,variant,utama
+bacon,23,4.730700948967275,MEA,,,utama
+daun mint,23,4.730700948967275,VEG,,,tambahan
+jalapeno,22,4.773260563386071,VEG,cabai hijau,variant,tambahan
+minyak kacang,22,4.773260563386071,OIL,,,tambahan
+basil,21,4.817712325956904,VEG,,,tambahan
+bayam,21,4.817712325956904,VEG,,,utama
+cuka anggur merah,21,4.817712325956904,CON,cuka,variant,tambahan
+daging babi giling,21,4.817712325956904,MEA,daging babi,variant,utama
+garam masala,21,4.817712325956904,HER,,,tambahan
+kayu manis bubuk,20,4.864232341591798,HER,kayu manis,derived,tambahan
+kelapa parut,20,4.864232341591798,FRU,,,utama
+oregano,20,4.864232341591798,HER,,,tambahan
+saus tiram,20,4.864232341591798,CON,,,tambahan
+zucchini,20,4.864232341591798,VEG,,,utama
+es batu,19,4.91302250576123,BEV,,,tambahan
+ghee,19,4.91302250576123,DAI,,,tambahan
+kacang polong,19,4.91302250576123,LEG,,,utama
+kapulaga,19,4.91302250576123,HER,,,tambahan
+krim asam,19,4.91302250576123,DAI,,,utama
+mirin,19,4.91302250576123,BEV,,,tambahan
+saffron,19,4.91302250576123,HER,,,tambahan
+yogurt,19,4.91302250576123,DAI,,,utama
+alpukat,18,4.96431580014878,FRU,,,utama
+putih telur,18,4.96431580014878,DAI,telur,derived,utama
+terasi,18,4.96431580014878,CON,,,tambahan
+allspice,17,5.018383021419056,HER,,,tambahan
+buncis,17,5.018383021419056,VEG,,,utama
+cabai serrano,17,5.018383021419056,VEG,cabai hijau,variant,tambahan
+kismis,17,5.018383021419056,FRU,,,utama
+mayones,17,5.018383021419056,CON,,,tambahan
+roti,17,5.018383021419056,BAK,,,utama
+tepung beras,17,5.018383021419056,GRA,,,utama
+bubuk kari,16,5.075541435259004,HER,,,tambahan
+kunyit bubuk,16,5.075541435259004,HER,,,tambahan
+pasta tomat,16,5.075541435259004,CON,,,tambahan
+saus worcestershire,16,5.075541435259004,CON,,,tambahan
+margarin,15,5.13616605707544,OIL,,,tambahan
+terong,15,5.13616605707544,VEG,,,utama
+tortilla jagung,15,5.13616605707544,VEG,tortilla,variant,utama
+anggur merah,14,5.200704578213011,FRU,,,tambahan
+cuka putih,14,5.200704578213011,CON,cuka,variant,tambahan
+daging asap,14,5.200704578213011,MEA,,,utama
+kecap manis,14,5.200704578213011,CON,kecap,variant,tambahan
+keju mozzarella,14,5.200704578213011,DAI,keju,variant,utama
+cuka,13,5.269697449699962,CON,,,tambahan
+cuka anggur putih,13,5.269697449699962,CON,cuka,variant,tambahan
+kulit jeruk,13,5.269697449699962,FRU,jeruk,derived,tambahan
+lemak babi,13,5.269697449699962,MEA,,,tambahan
+rosemary,13,5.269697449699962,HER,,,tambahan
+sake,13,5.269697449699962,BEV,,,tambahan
+tomat plum,13,5.269697449699962,VEG,tomat,variant,utama
+bawang goreng,12,5.343805421853684,VEG,,,tambahan
+keju gruyère,12,5.343805421853684,DAI,keju,variant,utama
+kencur,12,5.343805421853684,HER,,,tambahan
+mustard dijon,12,5.343805421853684,CON,mustard,variant,tambahan
+saus pedas,12,5.343805421853684,CON,,,tambahan
+soda kue,12,5.343805421853684,FLO,,,tambahan
+susu kental manis,12,5.343805421853684,DAI,,,utama
+tomat merah,12,5.343805421853684,VEG,tomat,variant,utama
+adonan puff pastry,11,5.4238481295272205,BAK,,,utama
+brokoli,11,5.4238481295272205,VEG,,,utama
+gula merah muda,11,5.4238481295272205,SWE,gula merah,variant,tambahan
+jeruk limau,11,5.4238481295272205,FRU,,,tambahan
+kaper,11,5.4238481295272205,CON,,,tambahan
+keju krim,11,5.4238481295272205,DAI,keju,variant,utama
+krim kocok,11,5.4238481295272205,DAI,,,utama
+selada,11,5.4238481295272205,VEG,,,utama
+selai kacang,11,5.4238481295272205,LEG,,,utama
+tahu,11,5.4238481295272205,LEG,,,utama
+tomat ceri,11,5.4238481295272205,VEG,tomat,variant,utama
+air asam jawa,10,5.51085950651685,CON,asam jawa,derived,tambahan
+beras basmati,10,5.51085950651685,GRA,beras,variant,utama
+cuka apel,10,5.51085950651685,CON,cuka,variant,tambahan
+cuka balsamic,10,5.51085950651685,CON,cuka,variant,tambahan
+gochujang,10,5.51085950651685,CON,,,tambahan
+kapulaga bubuk,10,5.51085950651685,HER,kapulaga,derived,tambahan
+kerang,10,5.51085950651685,SEA,,,utama
+spaghetti,10,5.51085950651685,GRA,pasta,variant,utama
+stroberi,10,5.51085950651685,FRU,,,utama
+zaitun hitam,10,5.51085950651685,FRU,zaitun,variant,utama
+bawang bombay kuning,9,5.6061696863211745,VEG,bawang bombay,variant,tambahan
+brandy,9,5.6061696863211745,BEV,,,tambahan
+daging domba,9,5.6061696863211745,MEA,,,utama
+jamur shiitake,9,5.6061696863211745,VEG,jamur,variant,utama
+keju monterey jack,9,5.6061696863211745,DAI,keju,variant,utama
+kulit jeruk nipis,9,5.6061696863211745,FRU,jeruk nipis,derived,tambahan
+lada putih,9,5.6061696863211745,HER,lada,variant,tambahan
+mustard,9,5.6061696863211745,CON,,,tambahan
+paprika asap bubuk,9,5.6061696863211745,VEG,paprika bubuk,variant,tambahan
+saus hoisin,9,5.6061696863211745,CON,,,tambahan
+sosis,9,5.6061696863211745,MEA,,,utama
+sosis chorizo,9,5.6061696863211745,MEA,sosis,variant,utama
+tortilla,9,5.6061696863211745,BAK,,,utama
+umbi adas,9,5.6061696863211745,VEG,,,utama
+yogurt yunani,9,5.6061696863211745,DAI,yogurt,variant,utama
+anggur sherry,8,5.711530201979001,FRU,,,tambahan
+ayam kampung,8,5.711530201979001,POU,ayam,variant,utama
+baguette,8,5.711530201979001,BAK,,,utama
+daging sapi sandung lamur,8,5.711530201979001,MEA,daging sapi,variant,utama
+dill,8,5.711530201979001,HER,,,tambahan
+gula muscovado,8,5.711530201979001,SWE,,,tambahan
+ikan teri,8,5.711530201979001,SEA,ikan,variant,utama
+jeruk,8,5.711530201979001,FRU,,,tambahan
+kacang,8,5.711530201979001,LEG,,,utama
+kacang panjang,8,5.711530201979001,VEG,,,utama
+kenari,8,5.711530201979001,NUT,,,utama
+kulit pangsit,8,5.711530201979001,BAK,,,utama
+mentega putih,8,5.711530201979001,DAI,,,tambahan
+paprika,8,5.711530201979001,VEG,,,utama
+paprika kuning,8,5.711530201979001,VEG,paprika,variant,utama
+pasta jahe,8,5.711530201979001,CON,,,tambahan
+air jeruk,7,5.829313237635384,FRU,jeruk,derived,tambahan
+air mawar,7,5.829313237635384,BEV,,,tambahan
+arak beras,7,5.829313237635384,GRA,,,tambahan
+biji adas,7,5.829313237635384,NUT,,,tambahan
+biji mustard,7,5.829313237635384,CON,,,tambahan
+bumbu harissa,7,5.829313237635384,HER,,,tambahan
+cabai merah kering,7,5.829313237635384,VEG,cabai merah,variant,tambahan
+cengkeh bubuk,7,5.829313237635384,HER,cengkeh,derived,tambahan
+creme fraiche,7,5.829313237635384,DAI,,,utama
+cumi-cumi,7,5.829313237635384,SEA,,,utama
+daun pisang,7,5.829313237635384,FRU,,,tambahan
+ekstrak almond,7,5.829313237635384,OTH,,,tambahan
+ham,7,5.829313237635384,MEA,,,utama
+ikan salmon,7,5.829313237635384,SEA,ikan,variant,utama
+ikan tuna,7,5.829313237635384,SEA,ikan,variant,utama
+jagung,7,5.829313237635384,VEG,,,utama
+kacang cannellini,7,5.829313237635384,LEG,,,utama
+kacang merah,7,5.829313237635384,LEG,,,utama
+kacang mete,7,5.829313237635384,NUT,,,utama
+kale,7,5.829313237635384,VEG,,,utama
+kapulaga hijau,7,5.829313237635384,HER,,,tambahan
+keju,7,5.829313237635384,DAI,,,utama
+keju ricotta,7,5.829313237635384,DAI,keju,variant,utama
+mi beras,7,5.829313237635384,GRA,mi,variant,utama
+minyak cabai,7,5.829313237635384,OIL,,,tambahan
+nanas,7,5.829313237635384,FRU,,,utama
+nori,7,5.829313237635384,VEG,,,utama
+pasta asam jawa,7,5.829313237635384,GRA,,,tambahan
+salsa,7,5.829313237635384,CON,,,tambahan
+santan encer,7,5.829313237635384,BEV,santan,variant,tambahan
+sawi putih,7,5.829313237635384,VEG,,,utama
+tepung jagung,7,5.829313237635384,VEG,,,utama
+ayam giling,6,5.962844630259907,POU,ayam,variant,utama
+cabai,6,5.962844630259907,VEG,,,tambahan
+cokelat hitam,6,5.962844630259907,SWE,,,utama
+cuka anggur beras,6,5.962844630259907,CON,cuka,variant,tambahan
+daging kambing,6,5.962844630259907,MEA,,,utama
+daging sapi bagian paha,6,5.962844630259907,MEA,daging sapi,variant,utama
+daun kari,6,5.962844630259907,VEG,,,tambahan
+daun kunyit,6,5.962844630259907,VEG,,,tambahan
+ikan patin,6,5.962844630259907,SEA,ikan,variant,utama
+kacang garbanzo,6,5.962844630259907,LEG,,,utama
+kacang hijau,6,5.962844630259907,LEG,,,utama
+kacang pinus,6,5.962844630259907,NUT,,,utama
+kacang pistachio,6,5.962844630259907,NUT,,,utama
+kaldu ikan,6,5.962844630259907,SEA,,,tambahan
+keju feta,6,5.962844630259907,DAI,keju,variant,utama
+keju manchego,6,5.962844630259907,DAI,keju,variant,utama
+marjoram,6,5.962844630259907,HER,,,tambahan
+mi,6,5.962844630259907,GRA,,,utama
+minyak wijen hitam,6,5.962844630259907,OIL,minyak wijen,variant,tambahan
+mustard kering,6,5.962844630259907,CON,mustard,variant,tambahan
+pasta bawang putih,6,5.962844630259907,CON,,,tambahan
+pisang,6,5.962844630259907,FRU,,,utama
+roti filipina,6,5.962844630259907,BAK,roti,variant,utama
+saus sriracha,6,5.962844630259907,CON,,,tambahan
+sherry kering,6,5.962844630259907,BEV,,,tambahan
+sirup maple,6,5.962844630259907,SWE,,,tambahan
+tepung sagu,6,5.962844630259907,GRA,,,tambahan
+tomatillo,6,5.962844630259907,VEG,,,utama
+almond bubuk,5,6.116995310087166,NUT,,,tambahan
+asam kandis,5,6.116995310087166,HER,,,tambahan
+bihun,5,6.116995310087166,GRA,mi beras,variant,utama
+blackberry,5,6.116995310087166,FRU,,,utama
+bunga lawang,5,6.116995310087166,HER,,,tambahan
+cabai ancho,5,6.116995310087166,VEG,cabai,variant,tambahan
+daging domba giling,5,6.116995310087166,MEA,daging domba,variant,utama
+dashi,5,6.116995310087166,BEV,,,tambahan
+ikan kakap,5,6.116995310087166,SEA,ikan,variant,utama
+kacang pecan,5,6.116995310087166,NUT,,,utama
+kangkung,5,6.116995310087166,VEG,,,utama
+keju cheddar,5,6.116995310087166,DAI,keju,variant,utama
+krim kelapa,5,6.116995310087166,DAI,,,utama
+lobak,5,6.116995310087166,VEG,,,utama
+mangga,5,6.116995310087166,FRU,,,utama
+mustard inggris,5,6.116995310087166,CON,mustard,variant,tambahan
+raspberry,5,6.116995310087166,FRU,,,utama
+rebung,5,6.116995310087166,VEG,,,utama
+roti tawar,5,6.116995310087166,BAK,roti,variant,utama
+sambal oelek,5,6.116995310087166,CON,,,tambahan
+selai aprikot,5,6.116995310087166,FRU,,,utama
+susu evaporasi,5,6.116995310087166,DAI,,,utama
+tepung kacang chickpea,5,6.116995310087166,LEG,,,utama
+thyme kering,5,6.116995310087166,HER,thyme,variant,tambahan
+udang raja,5,6.116995310087166,SEA,udang,variant,utama
+air kelapa,4,6.29931686688112,FRU,,,tambahan
+akar singkong,4,6.29931686688112,VEG,,,utama
+anggur beras,4,6.29931686688112,FRU,,,utama
+anggur merah kering,4,6.29931686688112,FRU,anggur merah,variant,tambahan
+apel,4,6.29931686688112,FRU,,,utama
+beras merah,4,6.29931686688112,GRA,beras,variant,utama
+beras sushi,4,6.29931686688112,GRA,beras,variant,utama
+biskuit digestive,4,6.29931686688112,BAK,,,utama
+bouquet garni,4,6.29931686688112,HER,,,tambahan
+bubuk asafoetida,4,6.29931686688112,HER,,,tambahan
+cabai ancho kering,4,6.29931686688112,VEG,cabai,variant,tambahan
+cabai chipotle,4,6.29931686688112,VEG,cabai,variant,tambahan
+cabai guajillo,4,6.29931686688112,VEG,cabai,variant,tambahan
+cabai habanero,4,6.29931686688112,VEG,cabai,variant,tambahan
+cabai kering,4,6.29931686688112,HER,cabai,variant,tambahan
+custard,4,6.29931686688112,DAI,,,utama
+daging tenderloin babi,4,6.29931686688112,MEA,daging babi,variant,utama
+epazote,4,6.29931686688112,HER,,,tambahan
+gelatin,4,6.29931686688112,FLO,,,tambahan
+ikan,4,6.29931686688112,SEA,,,utama
+ikan kakap merah,4,6.29931686688112,SEA,ikan,variant,utama
+ikan kerapu,4,6.29931686688112,SEA,ikan,variant,utama
+jamur kancing,4,6.29931686688112,VEG,jamur,variant,utama
+kacang hitam,4,6.29931686688112,LEG,,,utama
+kacang tanah kering,4,6.29931686688112,LEG,,,utama
+kakao,4,6.29931686688112,SWE,,,utama
+kaldu,4,6.29931686688112,BEV,,,tambahan
+kaldu bubuk,4,6.29931686688112,BEV,,,tambahan
+kaldu udang,4,6.29931686688112,SEA,,,tambahan
+kastanye air,4,6.29931686688112,BEV,,,tambahan
+keju mascarpone,4,6.29931686688112,DAI,keju,variant,utama
+keju queso fresco,4,6.29931686688112,DAI,keju,variant,utama
+kelapa muda,4,6.29931686688112,FRU,,,utama
+kemangi kering,4,6.29931686688112,HER,kemangi,variant,tambahan
+kentang bertepung,4,6.29931686688112,VEG,kentang,variant,utama
+labu,4,6.29931686688112,VEG,,,utama
+lemak sapi,4,6.29931686688112,OIL,,,tambahan
+lentil cokelat,4,6.29931686688112,LEG,,,utama
+linguine,4,6.29931686688112,GRA,pasta,variant,utama
+lobak swedia,4,6.29931686688112,VEG,,,utama
+lontong,4,6.29931686688112,GRA,,,utama
+makaroni,4,6.29931686688112,GRA,pasta,variant,utama
+mi lasagna,4,6.29931686688112,GRA,mi,variant,utama
+nasi basmati,4,6.29931686688112,GRA,nasi,variant,utama
+pancetta,4,6.29931686688112,MEA,,,utama
+pasta,4,6.29931686688112,GRA,,,utama
+pasta cabai,4,6.29931686688112,CON,,,tambahan
+pasta kari merah,4,6.29931686688112,CON,,,tambahan
+pisang raja,4,6.29931686688112,FRU,pisang,variant,utama
+sage,4,6.29931686688112,HER,,,tambahan
+sagu mutiara,4,6.29931686688112,GRA,,,tambahan
+saus tabasco,4,6.29931686688112,CON,,,tambahan
+selada romaine,4,6.29931686688112,VEG,selada,variant,utama
+serpihan cabai merah bubuk,4,6.29931686688112,VEG,serpihan cabai,variant,tambahan
+sirup emas,4,6.29931686688112,SWE,,,tambahan
+susu bubuk,4,6.29931686688112,DAI,,,tambahan
+tamari,4,6.29931686688112,CON,,,tambahan
+tarragon,4,6.29931686688112,HER,,,tambahan
+tepung ketan,4,6.29931686688112,FLO,,,utama
+tepung tapioka,4,6.29931686688112,GRA,,,tambahan
+tomat roma,4,6.29931686688112,VEG,tomat,variant,utama
+zaitun hijau,4,6.29931686688112,FRU,zaitun,variant,utama
+adas,3,6.52246041819533,HER,,,tambahan
+adonan kue kering,3,6.52246041819533,BAK,,,utama
+air kelapa muda,3,6.52246041819533,FRU,,,tambahan
+andaliman,3,6.52246041819533,HER,,,tambahan
+anggur,3,6.52246041819533,FRU,,,utama
+anggur shaoxing,3,6.52246041819533,FRU,,,tambahan
+apel braeburn,3,6.52246041819533,FRU,,,utama
+apel granny smith,3,6.52246041819533,FRU,,,utama
+arugula,3,6.52246041819533,VEG,,,utama
+asam jawa,3,6.52246041819533,CON,,,tambahan
+awamori,3,6.52246041819533,BEV,,,tambahan
+bahu babi,3,6.52246041819533,MEA,daging babi,variant,utama
+basil kering,3,6.52246041819533,HER,basil,variant,tambahan
+bawang bombay manis,3,6.52246041819533,VEG,bawang bombay,variant,tambahan
+bawang bombay putih,3,6.52246041819533,VEG,bawang bombay,variant,tambahan
+bebek,3,6.52246041819533,POU,,,utama
+beras arborio,3,6.52246041819533,GRA,beras,variant,utama
+biji wijen hitam,3,6.52246041819533,NUT,,,tambahan
+bir,3,6.52246041819533,BEV,,,tambahan
+brokoli cina,3,6.52246041819533,VEG,,,utama
+buah kering,3,6.52246041819533,FRU,,,utama
+bubuk cabai rawit,3,6.52246041819533,VEG,,,tambahan
+cabai guajillo kering,3,6.52246041819533,VEG,cabai,variant,tambahan
+cabai poblano,3,6.52246041819533,VEG,cabai,variant,tambahan
+cabai rawit bubuk,3,6.52246041819533,VEG,cabai rawit,variant,tambahan
+cabai thailand,3,6.52246041819533,VEG,cabai,variant,tambahan
+cincau hitam,3,6.52246041819533,FLO,,,tambahan
+cognac,3,6.52246041819533,BEV,,,tambahan
+cokelat semi-manis,3,6.52246041819533,SWE,,,utama
+couscous,3,6.52246041819533,GRA,,,utama
+cuka anggur sherry,3,6.52246041819533,CON,cuka,variant,tambahan
+cuka beras berbumbu,3,6.52246041819533,CON,cuka,variant,tambahan
+daging kepiting,3,6.52246041819533,SEA,,,utama
+daging sapi muda,3,6.52246041819533,MEA,daging sapi,variant,utama
+daun ketumbar kering,3,6.52246041819533,VEG,,,tambahan
+dulce de leche,3,6.52246041819533,SWE,,,tambahan
+ebi,3,6.52246041819533,SEA,,,utama
+es krim vanila,3,6.52246041819533,DAI,,,utama
+fettuccine,3,6.52246041819533,GRA,pasta,variant,utama
+fillet daging sapi,3,6.52246041819533,MEA,daging sapi,variant,utama
+garam bumbu,3,6.52246041819533,HER,,,tambahan
+garam laut bubuk,3,6.52246041819533,HER,,,tambahan
+garam seledri,3,6.52246041819533,HER,,,tambahan
+grand marnier,3,6.52246041819533,BEV,,,tambahan
+gula demerara,3,6.52246041819533,SWE,,,tambahan
+hazelnut,3,6.52246041819533,NUT,,,utama
+iga sapi,3,6.52246041819533,MEA,daging sapi,variant,utama
+ikan haddock asap,3,6.52246041819533,SEA,ikan,variant,utama
+ikan kod,3,6.52246041819533,SEA,ikan,variant,utama
+ikan sarden,3,6.52246041819533,SEA,ikan,variant,utama
+ikan tenggiri,3,6.52246041819533,SEA,ikan,variant,utama
+jamur jerami,3,6.52246041819533,VEG,jamur,variant,utama
+kacang fava,3,6.52246041819533,LEG,,,utama
+kacang hitam fermentasi,3,6.52246041819533,LEG,,,utama
+kapulaga hitam,3,6.52246041819533,HER,,,tambahan
+kecap asin pekat,3,6.52246041819533,CON,kecap asin,variant,tambahan
+keju paneer,3,6.52246041819533,DAI,keju,variant,utama
+keju pecorino,3,6.52246041819533,DAI,keju,variant,utama
+keju pecorino romano,3,6.52246041819533,DAI,keju,variant,utama
+keju romano,3,6.52246041819533,DAI,keju,variant,utama
+keju swiss,3,6.52246041819533,DAI,keju,variant,utama
+kemangi thailand,3,6.52246041819533,VEG,kemangi,variant,tambahan
+kembang kol,3,6.52246041819533,VEG,,,utama
+kentang yukon gold,3,6.52246041819533,VEG,kentang,variant,utama
+keping cokelat,3,6.52246041819533,SWE,,,utama
+kopi bubuk,3,6.52246041819533,BEV,,,tambahan
+kopi kental,3,6.52246041819533,BEV,,,tambahan
+kubis merah,3,6.52246041819533,VEG,kubis,variant,utama
+kulit lumpia,3,6.52246041819533,BAK,,,utama
+labu butternut,3,6.52246041819533,VEG,,,utama
+lada sichuan,3,6.52246041819533,HER,,,tambahan
+lemak angsa,3,6.52246041819533,OIL,,,tambahan
+lentil,3,6.52246041819533,LEG,,,utama
+lentil kuning,3,6.52246041819533,LEG,,,utama
+masa harina,3,6.52246041819533,FLO,,,utama
+mi kuning basah,3,6.52246041819533,GRA,mi,variant,utama
+minyak kelapa,3,6.52246041819533,OIL,,,tambahan
+nangka muda,3,6.52246041819533,VEG,,,utama
+nasi melati,3,6.52246041819533,GRA,nasi,variant,utama
+paha bebek,3,6.52246041819533,POU,,,utama
+pakcoy,3,6.52246041819533,VEG,,,utama
+pasta cabai merah,3,6.52246041819533,CON,pasta cabai,variant,tambahan
+pasta cabai thailand,3,6.52246041819533,CON,pasta cabai,variant,tambahan
+pasta jahe bawang putih,3,6.52246041819533,CON,,,tambahan
+pasta kerang,3,6.52246041819533,GRA,pasta,variant,utama
+penne,3,6.52246041819533,GRA,pasta,variant,utama
+perut babi,3,6.52246041819533,MEA,daging babi,variant,utama
+peterseli italia,3,6.52246041819533,HER,peterseli,variant,tambahan
+peterseli kering,3,6.52246041819533,HER,peterseli,variant,tambahan
+petis udang,3,6.52246041819533,SEA,,,utama
+prosciutto,3,6.52246041819533,MEA,,,utama
+puding hitam,3,6.52246041819533,MEA,,,utama
+rosemary kering,3,6.52246041819533,HER,rosemary,variant,tambahan
+roti ciabatta,3,6.52246041819533,BAK,roti,variant,utama
+roti pita,3,6.52246041819533,BAK,roti,variant,utama
+sayuran salad,3,6.52246041819533,VEG,,,utama
+selai kacang krim,3,6.52246041819533,LEG,,,utama
+seledri akar,3,6.52246041819533,VEG,,,tambahan
+serpihan bonito,3,6.52246041819533,SEA,,,utama
+serpihan cabai merah pedas,3,6.52246041819533,VEG,serpihan cabai,variant,tambahan
+sev,3,6.52246041819533,GRA,,,utama
+singkong,3,6.52246041819533,VEG,,,utama
+sirup gula hitam,3,6.52246041819533,SWE,,,tambahan
+susu krim,3,6.52246041819533,DAI,,,utama
+tahu ekstra keras,3,6.52246041819533,LEG,tahu,variant,utama
+tahu putih,3,6.52246041819533,LEG,tahu,variant,utama
+tomat hijau,3,6.52246041819533,VEG,tomat,variant,utama
+ubi jalar,3,6.52246041819533,VEG,,,utama
+adonan filo,2,6.810142490647111,BAK,,,utama
+adonan pastry,2,6.810142490647111,BAK,,,utama
+air acar,2,6.810142490647111,FER,,,tambahan
+air bunga jeruk,2,6.810142490647111,FRU,,,tambahan
+air kapur sirih,2,6.810142490647111,BEV,,,tambahan
+allspice bubuk,2,6.810142490647111,HER,allspice,derived,tambahan
+almond serpihan,2,6.810142490647111,NUT,,,utama
+anggur madeira,2,6.810142490647111,FRU,,,utama
+apel bramley,2,6.810142490647111,FRU,,,utama
+aprikot,2,6.810142490647111,FRU,,,utama
+armagnac,2,6.810142490647111,BEV,,,tambahan
+artichoke yerusalem,2,6.810142490647111,VEG,,,utama
+asinan kubis,2,6.810142490647111,FER,,,utama
+babat sapi,2,6.810142490647111,MEA,,,utama
+bayam muda,2,6.810142490647111,VEG,,,utama
+beras ketan,2,6.810142490647111,GRA,beras,variant,utama
+betis sapi muda,2,6.810142490647111,MEA,,,utama
+biji adas manis,2,6.810142490647111,NUT,,,tambahan
+biji fenugreek,2,6.810142490647111,NUT,,,tambahan
+biji labu,2,6.810142490647111,NUT,,,tambahan
+biji seledri,2,6.810142490647111,NUT,,,tambahan
+bit,2,6.810142490647111,VEG,,,utama
+blueberry,2,6.810142490647111,FRU,,,utama
+bola mozzarella,2,6.810142490647111,DAI,,,utama
+buah manisan,2,6.810142490647111,OTH,,,tambahan
+bubuk bawang bombay,2,6.810142490647111,VEG,,,tambahan
+bubuk cabai ancho kering,2,6.810142490647111,VEG,,,tambahan
+bubuk kakao,2,6.810142490647111,SWE,,,tambahan
+bubuk kari kuning,2,6.810142490647111,HER,bubuk kari,variant,tambahan
+bubuk lima rempah,2,6.810142490647111,HER,,,tambahan
+bubuk lima rempah cina,2,6.810142490647111,HER,,,tambahan
+bubuk mangga,2,6.810142490647111,FRU,,,tambahan
+bumbu adobo,2,6.810142490647111,VEG,,,tambahan
+bumbu italia,2,6.810142490647111,HER,,,tambahan
+buttermilk,2,6.810142490647111,DAI,,,utama
+cabai arbol,2,6.810142490647111,VEG,cabai,variant,tambahan
+cabai arbol kering,2,6.810142490647111,VEG,cabai,variant,tambahan
+cabai merah thailand,2,6.810142490647111,VEG,cabai merah,variant,tambahan
+cabai rawit kering,2,6.810142490647111,VEG,cabai rawit,variant,tambahan
+campuran herba,2,6.810142490647111,CON,,,tambahan
+campuran kol,2,6.810142490647111,VEG,,,utama
+ceri,2,6.810142490647111,FRU,,,utama
+ceri manis,2,6.810142490647111,FRU,,,utama
+cincin cumi,2,6.810142490647111,SEA,,,utama
+cokelat meksiko,2,6.810142490647111,SWE,,,utama
+cokelat susu,2,6.810142490647111,SWE,,,utama
+cuka hitam,2,6.810142490647111,CON,cuka,variant,tambahan
+cuka putih suling,2,6.810142490647111,CON,cuka,variant,tambahan
+daging babi bagian pantat,2,6.810142490647111,MEA,daging babi,variant,utama
+daging babi bagian pinggang,2,6.810142490647111,MEA,daging babi,variant,utama
+daging bahu domba,2,6.810142490647111,MEA,,,utama
+daging sapi bagian bahu,2,6.810142490647111,MEA,daging sapi,variant,utama
+daging sapi has,2,6.810142490647111,MEA,daging sapi,variant,utama
+daun mint kering,2,6.810142490647111,VEG,,,tambahan
+ekstrak lemon,2,6.810142490647111,OTH,,,tambahan
+es krim,2,6.810142490647111,DAI,,,utama
+espresso,2,6.810142490647111,BEV,,,tambahan
+fillet ikan putih,2,6.810142490647111,SEA,,,utama
+garam putih,2,6.810142490647111,HER,,,tambahan
+ginjal domba,2,6.810142490647111,MEA,,,utama
+ham serrano,2,6.810142490647111,MEA,,,utama
+hati sapi,2,6.810142490647111,MEA,,,utama
+herbes de provence,2,6.810142490647111,HER,,,tambahan
+ikan berdaging putih,2,6.810142490647111,SEA,ikan,variant,utama
+ikan cakalang,2,6.810142490647111,SEA,ikan,variant,utama
+ikan haddock,2,6.810142490647111,SEA,ikan,variant,utama
+ikan kod asin,2,6.810142490647111,SEA,ikan,variant,utama
+ikan kod asin kering,2,6.810142490647111,SEA,ikan,variant,utama
+ikan putih,2,6.810142490647111,SEA,ikan,variant,utama
+ikan tongkol,2,6.810142490647111,SEA,ikan,variant,utama
+ikan trout,2,6.810142490647111,SEA,ikan,variant,utama
+jagung manis,2,6.810142490647111,VEG,jagung,variant,utama
+jagung manis pipil,2,6.810142490647111,VEG,jagung,variant,utama
+jahe acar merah,2,6.810142490647111,FER,,,utama
+jamur chestnut,2,6.810142490647111,VEG,jamur,variant,utama
+jamur kuping kering,2,6.810142490647111,VEG,jamur,variant,utama
+jamur putih,2,6.810142490647111,VEG,jamur,variant,utama
+jamur shiitake kering,2,6.810142490647111,VEG,jamur,variant,utama
+jus tomat,2,6.810142490647111,VEG,,,utama
+kacang adzuki,2,6.810142490647111,LEG,,,utama
+kacang hitam kering,2,6.810142490647111,LEG,,,utama
+kacang mentega,2,6.810142490647111,LEG,,,utama
+kacang pigeon pea,2,6.810142490647111,LEG,,,utama
+kacang polong hijau,2,6.810142490647111,LEG,,,utama
+kahlua,2,6.810142490647111,BEV,,,tambahan
+kaki babi asap,2,6.810142490647111,MEA,,,utama
+kaldu dashi,2,6.810142490647111,BEV,,,tambahan
+kedondong,2,6.810142490647111,FRU,,,utama
+keju brie,2,6.810142490647111,DAI,keju,variant,utama
+keju emmenthaler,2,6.810142490647111,DAI,keju,variant,utama
+keju meksiko,2,6.810142490647111,DAI,keju,variant,utama
+keju muenster,2,6.810142490647111,DAI,keju,variant,utama
+keju putih,2,6.810142490647111,DAI,keju,variant,utama
+kelapa,2,6.810142490647111,FRU,,,utama
+kentang idaho,2,6.810142490647111,VEG,kentang,variant,utama
+kentang merah,2,6.810142490647111,VEG,kentang,variant,utama
+kentang putih,2,6.810142490647111,VEG,kentang,variant,utama
+keping cokelat mini semi-manis,2,6.810142490647111,SWE,,,utama
+keping cokelat putih,2,6.810142490647111,SWE,,,utama
+kerang scallop,2,6.810142490647111,SEA,kerang,variant,utama
+kismis emas,2,6.810142490647111,FRU,,,utama
+kismis hitam,2,6.810142490647111,FRU,,,utama
+krim meksiko,2,6.810142490647111,DAI,,,utama
+krim tartar,2,6.810142490647111,DAI,,,utama
+kue beras korea,2,6.810142490647111,GRA,,,utama
+kulit jeruk manis,2,6.810142490647111,FRU,,,tambahan
+kulit jeruk purut,2,6.810142490647111,FRU,,,tambahan
+labu kuning,2,6.810142490647111,VEG,,,utama
+lemak bebek,2,6.810142490647111,OIL,,,tambahan
+lengkuas bubuk,2,6.810142490647111,HER,,,tambahan
+lobak daikon,2,6.810142490647111,VEG,,,utama
+marshmallow mini,2,6.810142490647111,BAK,,,utama
+mi ramen,2,6.810142490647111,GRA,mi,variant,utama
+mi soba okinawa,2,6.810142490647111,GRA,mi,variant,utama
+mi telur cina,2,6.810142490647111,GRA,mi,variant,utama
+minyak bawang putih,2,6.810142490647111,OIL,,,tambahan
+miso,2,6.810142490647111,FER,,,tambahan
+molase hitam,2,6.810142490647111,SWE,,,tambahan
+nangka,2,6.810142490647111,FRU,,,utama
+nasi merah,2,6.810142490647111,GRA,nasi,variant,utama
+nasi sushi,2,6.810142490647111,GRA,nasi,variant,utama
+oregano meksiko kering,2,6.810142490647111,HER,oregano,variant,tambahan
+paha domba,2,6.810142490647111,MEA,,,utama
+paprika manis,2,6.810142490647111,VEG,paprika,variant,utama
+paprika manis spanyol,2,6.810142490647111,VEG,paprika,variant,utama
+paprika oranye,2,6.810142490647111,VEG,paprika,variant,utama
+paprika pedas,2,6.810142490647111,VEG,paprika,variant,utama
+passata,2,6.810142490647111,CON,,,tambahan
+pasta angel hair,2,6.810142490647111,GRA,pasta,variant,utama
+pasta kari massaman,2,6.810142490647111,CON,,,tambahan
+pasta kari merah thailand,2,6.810142490647111,CON,pasta kari merah,variant,tambahan
+pasta kari panang,2,6.810142490647111,CON,,,tambahan
+pasta pandan,2,6.810142490647111,GRA,,,tambahan
+pepaya,2,6.810142490647111,FRU,,,utama
+persik,2,6.810142490647111,FRU,,,utama
+pico de gallo,2,6.810142490647111,CON,,,tambahan
+plum,2,6.810142490647111,FRU,,,utama
+puding natal,2,6.810142490647111,OTH,,,tambahan
+quinoa,2,6.810142490647111,GRA,,,utama
+ras el hanout,2,6.810142490647111,CON,,,tambahan
+remis,2,6.810142490647111,SEA,,,utama
+roti bun,2,6.810142490647111,BAK,roti,variant,utama
+roti burger biji wijen,2,6.810142490647111,NUT,roti,variant,tambahan
+roti naan,2,6.810142490647111,BAK,roti,variant,utama
+rum,2,6.810142490647111,BEV,,,tambahan
+rum hitam,2,6.810142490647111,BEV,,,tambahan
+rumput laut,2,6.810142490647111,VEG,,,utama
+saus barbekyu,2,6.810142490647111,CON,,,tambahan
+saus bawang putih,2,6.810142490647111,CON,,,tambahan
+saus cabai-bawang putih,2,6.810142490647111,CON,,,tambahan
+saus cokelat,2,6.810142490647111,CON,,,tambahan
+saus ikan thailand,2,6.810142490647111,CON,saus ikan,variant,tambahan
+saus pedas cina,2,6.810142490647111,CON,saus pedas,variant,tambahan
+sawi hijau,2,6.810142490647111,VEG,,,utama
+sayuran,2,6.810142490647111,VEG,,,utama
+sayuran tumis,2,6.810142490647111,VEG,,,utama
+selada iceberg,2,6.810142490647111,VEG,selada,variant,utama
+selai kacang renyah,2,6.810142490647111,LEG,,,utama
+selai raspberry,2,6.810142490647111,FRU,,,utama
+selai stroberi,2,6.810142490647111,FRU,,,utama
+semangka,2,6.810142490647111,FRU,,,utama
+semolina,2,6.810142490647111,GRA,,,utama
+sereal rice krispies,2,6.810142490647111,GRA,,,utama
+serpihan bonito kering,2,6.810142490647111,SEA,,,utama
+sirup cocopandan,2,6.810142490647111,SWE,,,tambahan
+sirup jahe,2,6.810142490647111,HER,,,tambahan
+sosis adas italia,2,6.810142490647111,MEA,sosis,variant,utama
+sosis babi,2,6.810142490647111,MEA,sosis,variant,utama
+sosis chorizo spanyol,2,6.810142490647111,MEA,sosis,variant,utama
+sosis italia manis,2,6.810142490647111,MEA,sosis,variant,utama
+sosis italia pedas,2,6.810142490647111,MEA,sosis,variant,utama
+soun,2,6.810142490647111,GRA,,,utama
+steak ham,2,6.810142490647111,MEA,,,utama
+steak rib eye,2,6.810142490647111,MEA,daging sapi,variant,utama
+susu almond,2,6.810142490647111,BEV,,,tambahan
+susu kedelai,2,6.810142490647111,BEV,,,tambahan
+tahu sutra,2,6.810142490647111,LEG,tahu,variant,utama
+teh hijau,2,6.810142490647111,BEV,,,tambahan
+tempe,2,6.810142490647111,LEG,,,utama
+tepung almond,2,6.810142490647111,NUT,,,utama
+tepung beras ketan mochiko,2,6.810142490647111,GRA,,,utama
+tepung jagung kering,2,6.810142490647111,VEG,,,utama
+tepung terigu putih,2,6.810142490647111,FLO,tepung terigu,variant,utama
+tomat italia,2,6.810142490647111,VEG,tomat,variant,utama
+tomat kering,2,6.810142490647111,VEG,,,utama
+tortilla tepung,2,6.810142490647111,BAK,tortilla,variant,utama
+udang kering,2,6.810142490647111,SEA,udang,variant,utama
+udang macan,2,6.810142490647111,SEA,udang,variant,utama
+vodka,2,6.810142490647111,BEV,,,tambahan
+wasabi,2,6.810142490647111,CON,,,tambahan
+yogurt rendah lemak,2,6.810142490647111,DAI,yogurt,variant,utama
+zaitun,2,6.810142490647111,FRU,,,utama
+acar bawang merah,1,7.215607598755275,FER,,,utama
+acar dill,1,7.215607598755275,FER,,,utama
+acar jalapeno,1,7.215607598755275,OTH,,,tambahan
+acar kimchi kol,1,7.215607598755275,FER,,,utama
+acar mentimun,1,7.215607598755275,FER,,,utama
+acar udang,1,7.215607598755275,FER,,,utama
+ackee,1,7.215607598755275,FRU,,,utama
+adas manis bubuk,1,7.215607598755275,HER,,,tambahan
+adonan kue,1,7.215607598755275,BAK,,,utama
+adonan pai,1,7.215607598755275,BAK,,,utama
+adonan pizza,1,7.215607598755275,BAK,,,utama
+adonan roti bulan sabit,1,7.215607598755275,BAK,,,utama
+agar-agar bubuk plain,1,7.215607598755275,FLO,,,tambahan
+air asam sunti,1,7.215607598755275,CON,,,tambahan
+air garam,1,7.215607598755275,BEV,,,tambahan
+air jeruk limau,1,7.215607598755275,FRU,jeruk limau,derived,tambahan
+air kaldu rebusan daging,1,7.215607598755275,BEV,,,tambahan
+air kaldu udang,1,7.215607598755275,SEA,,,tambahan
+air kimchi,1,7.215607598755275,FER,,,tambahan
+air vodka,1,7.215607598755275,BEV,,,tambahan
+akar burdock,1,7.215607598755275,VEG,,,utama
+akar ketumbar,1,7.215607598755275,HER,,,tambahan
+alpukat kering,1,7.215607598755275,FRU,,,utama
+alpukat mentega,1,7.215607598755275,DAI,,,tambahan
+amaretto,1,7.215607598755275,BEV,,,tambahan
+anggur beras cina,1,7.215607598755275,FRU,,,utama
+anggur burgundy,1,7.215607598755275,FRU,,,utama
+anggur hijau,1,7.215607598755275,FRU,,,utama
+anggur port,1,7.215607598755275,FRU,,,utama
+anggur putih manis,1,7.215607598755275,FRU,anggur putih,variant,tambahan
+anggur rioja,1,7.215607598755275,FRU,,,utama
+apel bertekstur keras,1,7.215607598755275,FRU,,,utama
+apel fuji,1,7.215607598755275,FRU,,,utama
+aprikot kering,1,7.215607598755275,FRU,,,utama
+asam jawa kering,1,7.215607598755275,HER,,,tambahan
+asam sunti,1,7.215607598755275,HER,,,tambahan
+ayam fillet,1,7.215607598755275,POU,ayam,variant,utama
+ayam negeri,1,7.215607598755275,POU,ayam,variant,utama
+ayam rotisserie,1,7.215607598755275,POU,ayam,variant,utama
+babi,1,7.215607598755275,MEA,,,utama
+bacon kering,1,7.215607598755275,MEA,,,utama
+bacon vegetarian,1,7.215607598755275,MEA,,,utama
+bahu babi piknik,1,7.215607598755275,MEA,,,utama
+bakso,1,7.215607598755275,MEA,,,utama
+bakso ikan,1,7.215607598755275,SEA,,,utama
+baung,1,7.215607598755275,SEA,,,utama
+bawang bombay merah spanyol,1,7.215607598755275,VEG,bawang bombay,variant,tambahan
+bawang putih goreng,1,7.215607598755275,VEG,,,tambahan
+belalang kering,1,7.215607598755275,MEA,,,utama
+belimbing wuluh,1,7.215607598755275,FRU,,,utama
+belut jicama,1,7.215607598755275,SEA,,,utama
+bengkuang,1,7.215607598755275,VEG,,,utama
+beras bomba,1,7.215607598755275,GRA,beras,variant,utama
+beras hitam,1,7.215607598755275,GRA,beras,variant,utama
+beras ketan manis,1,7.215607598755275,GRA,beras,variant,utama
+beras melati,1,7.215607598755275,GRA,beras,variant,utama
+beras paella,1,7.215607598755275,GRA,beras,variant,utama
+beras putih jepang,1,7.215607598755275,GRA,beras,variant,utama
+beras risotto,1,7.215607598755275,GRA,beras,variant,utama
+bihun kering,1,7.215607598755275,GRA,,,utama
+bihun kering bening,1,7.215607598755275,GRA,,,utama
+biji annatto bubuk,1,7.215607598755275,NUT,,,tambahan
+biji bawang bombay,1,7.215607598755275,NUT,,,tambahan
+biji bunga matahari,1,7.215607598755275,NUT,,,tambahan
+biji chia,1,7.215607598755275,NUT,,,tambahan
+biji delima kering,1,7.215607598755275,NUT,,,tambahan
+biji falooda,1,7.215607598755275,NUT,,,tambahan
+biji jagung,1,7.215607598755275,NUT,,,tambahan
+biji jagung putih,1,7.215607598755275,NUT,,,tambahan
+biji jintan hitam,1,7.215607598755275,NUT,,,tambahan
+biji kapulaga,1,7.215607598755275,NUT,,,tambahan
+biji khus,1,7.215607598755275,NUT,,,tambahan
+biji kopi luwak hijau,1,7.215607598755275,NUT,,,tambahan
+biji mustard kuning,1,7.215607598755275,CON,,,tambahan
+biji poppy,1,7.215607598755275,NUT,,,tambahan
+biji sawi cokelat,1,7.215607598755275,HER,,,tambahan
+biji selasih,1,7.215607598755275,NUT,,,tambahan
+biji takmaria,1,7.215607598755275,NUT,,,tambahan
+biji wijen hitam kering,1,7.215607598755275,NUT,,,tambahan
+biji-bijian campuran,1,7.215607598755275,NUT,,,tambahan
+bir belgia strong brown ale,1,7.215607598755275,BEV,,,tambahan
+bir hitam,1,7.215607598755275,BEV,,,tambahan
+bir meksiko,1,7.215607598755275,BEV,,,tambahan
+biskuit alessi savoiardi,1,7.215607598755275,BAK,,,utama
+biskuit kacang,1,7.215607598755275,LEG,,,utama
+biskuit pencernaan,1,7.215607598755275,BAK,,,utama
+bola asam jawa,1,7.215607598755275,HER,,,tambahan
+bolillos,1,7.215607598755275,BAK,,,utama
+bourbon,1,7.215607598755275,BEV,,,tambahan
+buah lulo,1,7.215607598755275,FRU,,,utama
+buah prune,1,7.215607598755275,FRU,,,utama
+bubuk achiote,1,7.215607598755275,HER,,,tambahan
+bubuk amchoor paprika,1,7.215607598755275,VEG,,,tambahan
+bubuk cabai india,1,7.215607598755275,VEG,,,tambahan
+bubuk cabai merah gochugaru,1,7.215607598755275,VEG,,,tambahan
+bubuk cabai merah korea,1,7.215607598755275,VEG,,,tambahan
+bubuk custard,1,7.215607598755275,HER,,,tambahan
+bubuk hon dashi,1,7.215607598755275,HER,,,tambahan
+bubuk kakao serutan cokelat,1,7.215607598755275,SWE,,,tambahan
+bubuk kakao taburan cokelat,1,7.215607598755275,SWE,,,tambahan
+bubuk kapulaga kertas perak,1,7.215607598755275,HER,,,tambahan
+bubuk kapulung,1,7.215607598755275,HER,,,tambahan
+bubuk kari india,1,7.215607598755275,HER,bubuk kari,variant,tambahan
+bubuk kari madras,1,7.215607598755275,HER,bubuk kari,variant,tambahan
+bubuk kelapa kering,1,7.215607598755275,FRU,,,tambahan
+bubuk maple,1,7.215607598755275,MEA,,,tambahan
+bubuk mint,1,7.215607598755275,HER,,,tambahan
+bubuk teh hijau maccha,1,7.215607598755275,BEV,,,tambahan
+bubur asam jawa,1,7.215607598755275,HER,,,tambahan
+bubur mangga,1,7.215607598755275,FRU,,,utama
+buckwheat,1,7.215607598755275,GRA,,,utama
+buku jari babi,1,7.215607598755275,MEA,,,utama
+bulatan kol,1,7.215607598755275,VEG,,,utama
+bumbu,1,7.215607598755275,HER,,,tambahan
+bumbu acar,1,7.215607598755275,FER,,,tambahan
+bumbu bijol,1,7.215607598755275,HER,,,tambahan
+bumbu biryani,1,7.215607598755275,HER,,,tambahan
+bumbu cajun,1,7.215607598755275,HER,,,tambahan
+bumbu campuran,1,7.215607598755275,CON,,,tambahan
+bumbu fajita,1,7.215607598755275,HER,,,tambahan
+bumbu goya sazon,1,7.215607598755275,HER,,,tambahan
+bumbu old bay,1,7.215607598755275,HER,,,tambahan
+bumbu quatre-epices,1,7.215607598755275,HER,,,tambahan
+bumbu rabelais,1,7.215607598755275,HER,,,tambahan
+bumbu spekuk,1,7.215607598755275,HER,,,tambahan
+bumbu tuscany,1,7.215607598755275,HER,,,tambahan
+bunga,1,7.215607598755275,HER,,,tambahan
+buntut sapi,1,7.215607598755275,MEA,,,utama
+butiran kaldu ayam maggi,1,7.215607598755275,POU,,,utama
+butiran tomat maggi,1,7.215607598755275,VEG,,,utama
+cabai acar,1,7.215607598755275,FER,cabai,variant,tambahan
+cabai aji limo kuning,1,7.215607598755275,VEG,cabai,variant,tambahan
+cabai aji limo merah,1,7.215607598755275,VEG,cabai,variant,tambahan
+cabai aji panca bubuk,1,7.215607598755275,NUT,cabai,variant,tambahan
+cabai guero,1,7.215607598755275,VEG,cabai,variant,tambahan
+cabai hijau anaheim,1,7.215607598755275,VEG,cabai hijau,variant,tambahan
+cabai hijau korea,1,7.215607598755275,VEG,cabai hijau,variant,tambahan
+cabai japones,1,7.215607598755275,VEG,cabai,variant,tambahan
+cabai keriting,1,7.215607598755275,VEG,cabai,variant,tambahan
+cabai merah kering jepang,1,7.215607598755275,VEG,cabai merah,variant,tambahan
+cabai rawit hijau,1,7.215607598755275,VEG,cabai rawit,variant,tambahan
+cabai rawit scotch bonnet,1,7.215607598755275,VEG,cabai rawit,variant,tambahan
+cabai serrano merah,1,7.215607598755275,VEG,cabai,variant,tambahan
+cakalang asap,1,7.215607598755275,SEA,,,utama
+cakalang fufu,1,7.215607598755275,SEA,,,utama
+calasparra,1,7.215607598755275,GRA,,,utama
+campuran buah,1,7.215607598755275,FRU,,,utama
+campuran coleslaw,1,7.215607598755275,CON,,,tambahan
+campuran rempah,1,7.215607598755275,HER,,,tambahan
+cangkang siput,1,7.215607598755275,SEA,,,utama
+ceri bing,1,7.215607598755275,NUT,,,tambahan
+ceri maraschino,1,7.215607598755275,FRU,,,utama
+chat masala,1,7.215607598755275,OTH,,,tambahan
+chayote,1,7.215607598755275,VEG,,,utama
+chervil kering,1,7.215607598755275,HER,,,tambahan
+chutney asam jawa-kurma,1,7.215607598755275,CON,,,tambahan
+chutney daun mint,1,7.215607598755275,CON,,,tambahan
+cingur sapi,1,7.215607598755275,MEA,,,utama
+cokelat,1,7.215607598755275,OTH,,,tambahan
+cokelat hitam chip,1,7.215607598755275,SWE,,,utama
+cokelat pahit,1,7.215607598755275,SWE,,,utama
+cokelat polos,1,7.215607598755275,SWE,,,utama
+crouton berbumbu,1,7.215607598755275,BAK,,,utama
+cuka anggur beras cina,1,7.215607598755275,CON,cuka,variant,tambahan
+cuka beras manis,1,7.215607598755275,CON,cuka,variant,tambahan
+cuka malt,1,7.215607598755275,CON,cuka,variant,tambahan
+dada bebek,1,7.215607598755275,POU,,,utama
+daging,1,7.215607598755275,MEA,,,utama
+daging babi asap,1,7.215607598755275,MEA,daging babi,variant,utama
+daging babi olahan,1,7.215607598755275,MEA,daging babi,variant,utama
+daging betis sapi muda,1,7.215607598755275,MEA,,,utama
+daging buah asam jawa,1,7.215607598755275,FRU,,,utama
+daging buah mangga,1,7.215607598755275,FRU,,,utama
+daging burrito machaca,1,7.215607598755275,MEA,,,utama
+daging domba bagian pinggang,1,7.215607598755275,MEA,daging domba,variant,utama
+daging doner,1,7.215607598755275,MEA,,,utama
+daging giling,1,7.215607598755275,POU,daging sapi,variant,utama
+daging ikan tenggiri,1,7.215607598755275,SEA,,,utama
+daging kalkun,1,7.215607598755275,POU,,,utama
+daging kambing has,1,7.215607598755275,MEA,daging kambing,variant,utama
+daging kelinci,1,7.215607598755275,MEA,,,utama
+daging labu,1,7.215607598755275,VEG,,,utama
+daging pinggang babi,1,7.215607598755275,MEA,,,utama
+daging sapi bagian atas,1,7.215607598755275,MEA,daging sapi,variant,utama
+daging sapi bagian betis,1,7.215607598755275,MEA,daging sapi,variant,utama
+daging sapi bagian mata,1,7.215607598755275,MEA,daging sapi,variant,utama
+daging sapi bagian perut,1,7.215607598755275,MEA,daging sapi,variant,utama
+daging sapi bagian skirt steak,1,7.215607598755275,MEA,daging sapi,variant,utama
+daging sapi sirloin,1,7.215607598755275,MEA,daging sapi,variant,utama
+daging sirloin,1,7.215607598755275,MEA,,,utama
+darah babi,1,7.215607598755275,MEA,,,utama
+dashida bubuk,1,7.215607598755275,MEA,,,tambahan
+daun adas,1,7.215607598755275,VEG,,,utama
+daun anggur,1,7.215607598755275,FRU,,,utama
+daun bawang cina,1,7.215607598755275,VEG,,,tambahan
+daun bawang nira,1,7.215607598755275,VEG,,,tambahan
+daun cincau hijau,1,7.215607598755275,VEG,,,utama
+daun fenugreek kering,1,7.215607598755275,VEG,,,utama
+daun hoja santa,1,7.215607598755275,VEG,,,utama
+daun jati,1,7.215607598755275,VEG,,,utama
+daun kale muda,1,7.215607598755275,VEG,,,utama
+daun kari kering,1,7.215607598755275,VEG,,,tambahan
+daun ketupat,1,7.215607598755275,VEG,,,utama
+daun melinjo,1,7.215607598755275,VEG,,,utama
+daun salam kering,1,7.215607598755275,VEG,,,tambahan
+daun shiso,1,7.215607598755275,VEG,,,utama
+daun singkong muda,1,7.215607598755275,VEG,,,utama
+daun teh thailand,1,7.215607598755275,VEG,,,utama
+demi-glace,1,7.215607598755275,CON,,,tambahan
+doubanjiang,1,7.215607598755275,CON,,,tambahan
+ebi bubuk,1,7.215607598755275,SEA,,,tambahan
+edamame,1,7.215607598755275,LEG,,,utama
+ekstrak adas manis,1,7.215607598755275,OTH,,,tambahan
+ekstrak mawar,1,7.215607598755275,OTH,,,tambahan
+emping melinjo,1,7.215607598755275,BAK,,,utama
+falooda sev,1,7.215607598755275,GRA,,,utama
+farfalle,1,7.215607598755275,GRA,pasta,variant,utama
+fenugreek kering,1,7.215607598755275,HER,,,tambahan
+filet mignon,1,7.215607598755275,MEA,daging sapi,variant,utama
+fillet ayam,1,7.215607598755275,POU,ayam,variant,utama
+fillet ikan nila,1,7.215607598755275,SEA,,,utama
+fillet ikan teri,1,7.215607598755275,SEA,,,utama
+fillet salmon,1,7.215607598755275,SEA,,,utama
+gai lan,1,7.215607598755275,VEG,,,utama
+gandum,1,7.215607598755275,BEV,,,tambahan
+gandum bulgur,1,7.215607598755275,GRA,,,utama
+gandum hitam,1,7.215607598755275,GRA,,,utama
+garam bawang,1,7.215607598755275,VEG,,,tambahan
+garam bawang putih,1,7.215607598755275,VEG,,,tambahan
+garam hitam,1,7.215607598755275,HER,,,tambahan
+gelato jahe,1,7.215607598755275,HER,,,tambahan
+gelato vanili,1,7.215607598755275,OTH,,,tambahan
+guacamole,1,7.215607598755275,FRU,,,tambahan
+gula batu,1,7.215607598755275,SWE,,,tambahan
+gula es,1,7.215607598755275,SWE,,,tambahan
+gula katakuriko,1,7.215607598755275,SWE,,,tambahan
+gula merah pekat,1,7.215607598755275,SWE,gula merah,variant,tambahan
+gula pasir ganache cokelat,1,7.215607598755275,SWE,,,tambahan
+gurita,1,7.215607598755275,SEA,,,utama
+ham asap cina,1,7.215607598755275,MEA,,,utama
+ham bayonne,1,7.215607598755275,MEA,,,utama
+ham deli,1,7.215607598755275,MEA,,,utama
+ham parma,1,7.215607598755275,MEA,,,utama
+ham prosciutto,1,7.215607598755275,MEA,,,utama
+ham virginia,1,7.215607598755275,MEA,,,utama
+hati ayam,1,7.215607598755275,POU,ayam,variant,utama
+herba kering,1,7.215607598755275,HER,,,tambahan
+iga babi berdaging,1,7.215607598755275,MEA,,,utama
+ikan baronang,1,7.215607598755275,SEA,ikan,variant,utama
+ikan bass,1,7.215607598755275,SEA,ikan,variant,utama
+ikan bass belang,1,7.215607598755275,SEA,ikan,variant,utama
+ikan berdaging,1,7.215607598755275,SEA,ikan,variant,utama
+ikan flounder,1,7.215607598755275,SEA,ikan,variant,utama
+ikan gabus,1,7.215607598755275,SEA,ikan,variant,utama
+ikan hake,1,7.215607598755275,SEA,ikan,variant,utama
+ikan halibut,1,7.215607598755275,SEA,ikan,variant,utama
+ikan herring,1,7.215607598755275,SEA,ikan,variant,utama
+ikan jack,1,7.215607598755275,SEA,ikan,variant,utama
+ikan kembung,1,7.215607598755275,SEA,ikan,variant,utama
+ikan laut,1,7.215607598755275,SEA,ikan,variant,utama
+ikan lele,1,7.215607598755275,SEA,ikan,variant,utama
+ikan mas,1,7.215607598755275,SEA,ikan,variant,utama
+ikan monkfish,1,7.215607598755275,SEA,ikan,variant,utama
+ikan roa asap,1,7.215607598755275,SEA,ikan,variant,utama
+jagung hominy,1,7.215607598755275,GRA,jagung,variant,utama
+jagung krim,1,7.215607598755275,VEG,jagung,variant,utama
+jagung pipil,1,7.215607598755275,VEG,jagung,variant,utama
+jahe acar,1,7.215607598755275,FER,,,utama
+jahe kristal,1,7.215607598755275,HER,,,tambahan
+jahe merah,1,7.215607598755275,HER,,,tambahan
+jambu air,1,7.215607598755275,NUT,,,tambahan
+jamur hitam,1,7.215607598755275,VEG,jamur,variant,utama
+jamur hitam cina,1,7.215607598755275,VEG,jamur,variant,utama
+jamur huitlacoche,1,7.215607598755275,VEG,jamur,variant,utama
+jamur kancing king brown,1,7.215607598755275,VEG,jamur,variant,utama
+jamur kancing putih,1,7.215607598755275,VEG,jamur,variant,utama
+jamur kuping,1,7.215607598755275,VEG,jamur,variant,utama
+jamur liar,1,7.215607598755275,VEG,jamur,variant,utama
+jamur merang,1,7.215607598755275,VEG,jamur,variant,utama
+jamur porcini,1,7.215607598755275,VEG,jamur,variant,utama
+jamur tiram,1,7.215607598755275,VEG,jamur,variant,utama
+jamur tiram raja,1,7.215607598755275,VEG,jamur,variant,utama
+jeli anggur merah,1,7.215607598755275,FRU,,,utama
+jengkol,1,7.215607598755275,LEG,,,utama
+jeruk mandarin,1,7.215607598755275,FRU,,,tambahan
+jeruk pahit,1,7.215607598755275,FRU,,,tambahan
+jeruk seville,1,7.215607598755275,FRU,,,tambahan
+jimmies,1,7.215607598755275,SWE,,,tambahan
+juniper berry,1,7.215607598755275,HER,,,tambahan
+jus apel,1,7.215607598755275,FRU,,,utama
+jus clamato motts,1,7.215607598755275,BEV,,,tambahan
+jus jahe,1,7.215607598755275,HER,,,tambahan
+jus jeruk asam,1,7.215607598755275,FRU,,,tambahan
+jus nanas,1,7.215607598755275,FRU,,,utama
+kacang borlotti,1,7.215607598755275,LEG,,,utama
+kacang brittle hancur,1,7.215607598755275,LEG,,,utama
+kacang cannellini progresso,1,7.215607598755275,LEG,,,utama
+kacang chickpea kuning,1,7.215607598755275,LEG,,,utama
+kacang fabada,1,7.215607598755275,LEG,,,utama
+kacang garbanzo kering,1,7.215607598755275,LEG,,,utama
+kacang haricot,1,7.215607598755275,LEG,,,utama
+kacang kastanye,1,7.215607598755275,NUT,,,utama
+kacang macadamia,1,7.215607598755275,NUT,,,utama
+kacang merah kering,1,7.215607598755275,LEG,,,utama
+kacang mete bubuk,1,7.215607598755275,NUT,,,tambahan
+kacang pinto,1,7.215607598755275,LEG,,,utama
+kacang pinto kering,1,7.215607598755275,LEG,,,utama
+kacang pistachio bubuk,1,7.215607598755275,NUT,,,tambahan
+kacang polong manis,1,7.215607598755275,LEG,,,utama
+kacang putih kering,1,7.215607598755275,LEG,,,utama
+kacang tanah asin,1,7.215607598755275,LEG,,,utama
+kacang tanah kering asin,1,7.215607598755275,LEG,,,utama
+kacang tolo,1,7.215607598755275,LEG,,,utama
+kacang toor dal,1,7.215607598755275,LEG,,,utama
+kacang urad dal,1,7.215607598755275,LEG,,,utama
+kaki ayam,1,7.215607598755275,POU,,,utama
+kaki babi,1,7.215607598755275,MEA,,,utama
+kaki domba,1,7.215607598755275,MEA,,,utama
+kaktus,1,7.215607598755275,VEG,,,utama
+kaldu ayam berbumbu,1,7.215607598755275,POU,kaldu ayam,variant,tambahan
+kaldu babi,1,7.215607598755275,MEA,,,tambahan
+kaldu cokelat,1,7.215607598755275,SWE,,,tambahan
+kaldu jamur,1,7.215607598755275,VEG,,,tambahan
+kaldu putih,1,7.215607598755275,BEV,,,tambahan
+kaldu sapi konsentrat,1,7.215607598755275,MEA,kaldu sapi,variant,tambahan
+kaldu sapi muda,1,7.215607598755275,MEA,kaldu sapi,variant,tambahan
+kalkun,1,7.215607598755275,POU,,,utama
+karamel,1,7.215607598755275,SWE,,,tambahan
+kayu secang,1,7.215607598755275,HER,,,tambahan
+kecap asin kental,1,7.215607598755275,CON,kecap asin,variant,tambahan
+kecombrang,1,7.215607598755275,HER,,,tambahan
+keju appenzeller,1,7.215607598755275,DAI,keju,variant,utama
+keju asiago,1,7.215607598755275,DAI,keju,variant,utama
+keju camembert,1,7.215607598755275,DAI,keju,variant,utama
+keju chiapas,1,7.215607598755275,DAI,keju,variant,utama
+keju colby jack,1,7.215607598755275,DAI,keju,variant,utama
+keju cotija,1,7.215607598755275,DAI,keju,variant,utama
+keju dadih,1,7.215607598755275,DAI,keju,variant,utama
+keju gouda,1,7.215607598755275,DAI,keju,variant,utama
+keju jarlsberg,1,7.215607598755275,DAI,keju,variant,utama
+keju kambing,1,7.215607598755275,DAI,keju,variant,utama
+keju mennonit,1,7.215607598755275,DAI,keju,variant,utama
+keju oaxaca,1,7.215607598755275,DAI,keju,variant,utama
+keju olahan,1,7.215607598755275,DAI,keju,variant,utama
+keju panuelo meksiko,1,7.215607598755275,DAI,keju,variant,utama
+keju provolone,1,7.215607598755275,DAI,keju,variant,utama
+keju queso chihuahua,1,7.215607598755275,DAI,keju,variant,utama
+keju quick melt,1,7.215607598755275,DAI,keju,variant,utama
+keju raclette impor,1,7.215607598755275,DAI,keju,variant,utama
+keju ricotta rendah lemak,1,7.215607598755275,DAI,keju,variant,utama
+keju stilton,1,7.215607598755275,DAI,keju,variant,utama
+kelapa kering,1,7.215607598755275,FRU,,,utama
+kelapa parut kering,1,7.215607598755275,FRU,,,utama
+kelinci,1,7.215607598755275,MEA,,,utama
+kelopak mawar organik,1,7.215607598755275,HER,,,tambahan
+keluwek,1,7.215607598755275,BEV,,,tambahan
+kentang charlotte,1,7.215607598755275,VEG,kentang,variant,utama
+kentang muda,1,7.215607598755275,VEG,kentang,variant,utama
+kentang russet,1,7.215607598755275,VEG,kentang,variant,utama
+kepala kakap,1,7.215607598755275,SEA,,,utama
+keping cokelat semi-manis,1,7.215607598755275,SWE,,,utama
+kepiting,1,7.215607598755275,SEA,,,utama
+kerang cokelat meksiko,1,7.215607598755275,SEA,kerang,variant,utama
+kerang hidup,1,7.215607598755275,SEA,kerang,variant,utama
+kerang laut,1,7.215607598755275,SEA,kerang,variant,utama
+keripik tortilla,1,7.215607598755275,BAK,,,utama
+kertas wafer,1,7.215607598755275,BAK,,,utama
+kerupuk udang,1,7.215607598755275,SEA,,,utama
+khorchef,1,7.215607598755275,VEG,,,utama
+khoya,1,7.215607598755275,DAI,,,utama
+kikil sapi,1,7.215607598755275,MEA,,,utama
+kimchi,1,7.215607598755275,FER,,,utama
+kimchi asam,1,7.215607598755275,FER,,,utama
+kimchi kubis,1,7.215607598755275,FER,,,utama
+kirsch,1,7.215607598755275,OTH,,,tambahan
+kolang-kaling,1,7.215607598755275,FRU,,,utama
+konbu,1,7.215607598755275,VEG,,,utama
+konnyaku,1,7.215607598755275,GRA,,,utama
+kopi,1,7.215607598755275,BEV,,,tambahan
+kopi espresso kental,1,7.215607598755275,BEV,,,tambahan
+kopi instan,1,7.215607598755275,BEV,,,tambahan
+krecek,1,7.215607598755275,CON,,,tambahan
+krim kelapa kental,1,7.215607598755275,DAI,,,utama
+krim kocok kental,1,7.215607598755275,DAI,,,utama
+krim setengah-setengah,1,7.215607598755275,DAI,,,utama
+kubis brussel,1,7.215607598755275,VEG,,,utama
+kubis savoy,1,7.215607598755275,VEG,,,utama
+kucai,1,7.215607598755275,VEG,,,tambahan
+kue kelapa,1,7.215607598755275,FRU,,,utama
+kue meringue buatan,1,7.215607598755275,BAK,,,utama
+kue meringue vanili,1,7.215607598755275,OTH,,,tambahan
+kulit buah campuran,1,7.215607598755275,FRU,,,utama
+kulit cannoli,1,7.215607598755275,OTH,,,tambahan
+kulit gyoza,1,7.215607598755275,BAK,,,utama
+kulit jagung kering,1,7.215607598755275,VEG,,,utama
+kulit jeruk kering,1,7.215607598755275,FRU,,,tambahan
+kulit jeruk sitrun,1,7.215607598755275,FRU,,,tambahan
+kulit taco keras,1,7.215607598755275,BAK,,,utama
+kurma medjool,1,7.215607598755275,FRU,,,utama
+lada ichimi togarashi,1,7.215607598755275,HER,,,tambahan
+lardons,1,7.215607598755275,MEA,,,utama
+leher babi,1,7.215607598755275,MEA,daging babi,variant,utama
+lemak ayam,1,7.215607598755275,POU,,,tambahan
+lemak daging asap,1,7.215607598755275,MEA,,,tambahan
+lemak punggung babi,1,7.215607598755275,MEA,,,tambahan
+lentil du puy,1,7.215607598755275,LEG,,,utama
+lentil filipina,1,7.215607598755275,LEG,,,utama
+lentil hijau filipina,1,7.215607598755275,LEG,,,utama
+lentil hijau kering,1,7.215607598755275,LEG,,,utama
+lentil hijau merah,1,7.215607598755275,LEG,,,utama
+lentil merah,1,7.215607598755275,LEG,,,utama
+lentil putih,1,7.215607598755275,LEG,,,utama
+lobak korea,1,7.215607598755275,VEG,,,utama
+lobak kuning acar,1,7.215607598755275,FER,,,utama
+lobak putih,1,7.215607598755275,VEG,,,utama
+lumpia,1,7.215607598755275,BAK,,,utama
+makanan laut campuran,1,7.215607598755275,SEA,,,utama
+makaroni kelapa,1,7.215607598755275,GRA,,,utama
+mandai,1,7.215607598755275,VEG,,,utama
+mangga manis,1,7.215607598755275,FRU,,,utama
+mangga muda,1,7.215607598755275,FRU,,,utama
+manisan buah,1,7.215607598755275,FRU,,,utama
+manisan jeruk,1,7.215607598755275,FRU,,,tambahan
+marjoram kering,1,7.215607598755275,HER,,,tambahan
+markisa,1,7.215607598755275,FRU,,,utama
+mars bar,1,7.215607598755275,SWE,,,utama
+marsala,1,7.215607598755275,BEV,,,tambahan
+marzipan,1,7.215607598755275,BAK,,,utama
+mayones kewpie,1,7.215607598755275,CON,mayones,variant,tambahan
+mayones pedas,1,7.215607598755275,CON,mayones,variant,tambahan
+mayones vegan,1,7.215607598755275,CON,mayones,variant,tambahan
+meises cokelat,1,7.215607598755275,SWE,,,utama
+melon,1,7.215607598755275,FRU,,,utama
+mentega vegan,1,7.215607598755275,DAI,,,tambahan
+mi asia,1,7.215607598755275,GRA,mi,variant,utama
+mi beras kering,1,7.215607598755275,GRA,mi,variant,utama
+mi beras pad thailand,1,7.215607598755275,GRA,mi,variant,utama
+mi beras thailand,1,7.215607598755275,GRA,mi,variant,utama
+mi cina,1,7.215607598755275,GRA,mi,variant,utama
+mi gandum,1,7.215607598755275,GRA,mi,variant,utama
+mi gandum cina,1,7.215607598755275,GRA,mi,variant,utama
+mi ramen rasa daging sapi,1,7.215607598755275,GRA,mi,variant,utama
+mi selofan,1,7.215607598755275,GRA,mi,variant,utama
+mi telur basah,1,7.215607598755275,GRA,mi,variant,utama
+mi telur cina kering,1,7.215607598755275,GRA,mi,variant,utama
+mi ubi jalar,1,7.215607598755275,GRA,mi,variant,utama
+mi udon,1,7.215607598755275,GRA,mi,variant,utama
+minuman beralkohol rasa adas manis,1,7.215607598755275,HER,,,tambahan
+minuman keras rasa jeruk,1,7.215607598755275,FRU,,,tambahan
+minyak achiote,1,7.215607598755275,OIL,,,tambahan
+minyak annatto,1,7.215607598755275,OIL,,,tambahan
+minyak bekatul beras,1,7.215607598755275,OIL,,,tambahan
+minyak cabai pedas,1,7.215607598755275,OIL,,,tambahan
+minyak mustard,1,7.215607598755275,OIL,,,tambahan
+minyak rosemary,1,7.215607598755275,OIL,,,tambahan
+minyak semprot,1,7.215607598755275,OIL,,,tambahan
+minyak truffle,1,7.215607598755275,OIL,,,tambahan
+minyak wijen encer,1,7.215607598755275,OIL,minyak wijen,variant,tambahan
+minyak wijen korea,1,7.215607598755275,OIL,minyak wijen,variant,tambahan
+miso putih,1,7.215607598755275,FER,,,tambahan
+molase,1,7.215607598755275,SWE,,,tambahan
+moong dal,1,7.215607598755275,LEG,,,utama
+mozzarella kerbau basil,1,7.215607598755275,DAI,,,utama
+msg,1,7.215607598755275,FLO,,,tambahan
+muffin inggris,1,7.215607598755275,BAK,,,utama
+mulukhiyah,1,7.215607598755275,VEG,,,utama
+mustard gandum,1,7.215607598755275,CON,mustard,variant,tambahan
+nasi jepang,1,7.215607598755275,GRA,nasi,variant,utama
+nasi ketan,1,7.215607598755275,GRA,nasi,variant,utama
+nektar agave,1,7.215607598755275,SWE,,,tambahan
+nopalitos,1,7.215607598755275,VEG,,,utama
+oat gulung,1,7.215607598755275,GRA,,,utama
+oatmeal,1,7.215607598755275,GRA,,,utama
+oncom remas,1,7.215607598755275,LEG,,,utama
+oregano bubuk,1,7.215607598755275,HER,oregano,derived,tambahan
+paha ayam bagian atas,1,7.215607598755275,POU,paha ayam,variant,utama
+paha ayam bagian bawah,1,7.215607598755275,POU,paha ayam,variant,utama
+paket sazon goya con culantro y achiote,1,7.215607598755275,CON,,,tambahan
+panekuk,1,7.215607598755275,OTH,,,tambahan
+paprika asap manis spanyol,1,7.215607598755275,VEG,paprika,variant,utama
+paprika guajillo,1,7.215607598755275,VEG,paprika,variant,utama
+paprika hijau italia,1,7.215607598755275,VEG,paprika,variant,utama
+paprika hijau jepang,1,7.215607598755275,VEG,paprika,variant,utama
+paprika hungaria manis,1,7.215607598755275,VEG,paprika bubuk,variant,utama
+paprika piquillo,1,7.215607598755275,VEG,paprika,variant,utama
+paprika warna cerah,1,7.215607598755275,VEG,paprika,variant,utama
+pare,1,7.215607598755275,VEG,,,utama
+parsnip,1,7.215607598755275,VEG,,,utama
+pasta bowtie,1,7.215607598755275,GRA,,,utama
+pasta cabai hijau,1,7.215607598755275,CON,pasta cabai,variant,tambahan
+pasta cabai pedas,1,7.215607598755275,CON,pasta cabai,variant,tambahan
+pasta cabai szechuan,1,7.215607598755275,CON,pasta cabai,variant,tambahan
+pasta ditalini,1,7.215607598755275,GRA,,,utama
+pasta jambu biji,1,7.215607598755275,CON,,,tambahan
+pasta kacang cabai,1,7.215607598755275,CON,,,tambahan
+pasta kacang pedas,1,7.215607598755275,CON,,,tambahan
+pasta kari hijau,1,7.215607598755275,CON,,,tambahan
+pasta kari hijau thailand,1,7.215607598755275,CON,,,tambahan
+pasta kari kuning,1,7.215607598755275,CON,,,tambahan
+pasta kedelai korea,1,7.215607598755275,FER,,,tambahan
+pasta madras,1,7.215607598755275,GRA,,,utama
+pasta orzo,1,7.215607598755275,GRA,pasta,variant,utama
+pasta paccheri,1,7.215607598755275,GRA,,,utama
+pasta tomat kering,1,7.215607598755275,CON,,,tambahan
+pasta udang,1,7.215607598755275,CON,,,tambahan
+pasta vermicelli,1,7.215607598755275,GRA,,,utama
+pati,1,7.215607598755275,GRA,,,tambahan
+pengganti anggur putih non-alkohol,1,7.215607598755275,FRU,,,utama
+pengganti telur,1,7.215607598755275,DAI,,,utama
+pengganti telur egg beaters,1,7.215607598755275,DAI,,,utama
+pepperoni,1,7.215607598755275,MEA,,,utama
+perciatelli,1,7.215607598755275,GRA,,,utama
+perkedel kentang,1,7.215607598755275,VEG,,,utama
+pesto,1,7.215607598755275,CON,,,tambahan
+pewarna makanan gel merah,1,7.215607598755275,OTH,,,tambahan
+pewarna makanan merah muda,1,7.215607598755275,OTH,,,tambahan
+pewarna makanan oranye,1,7.215607598755275,OTH,,,tambahan
+pewarna makanan pink,1,7.215607598755275,OTH,,,tambahan
+piloncillo,1,7.215607598755275,SWE,,,tambahan
+pimiento,1,7.215607598755275,VEG,,,utama
+pir,1,7.215607598755275,FRU,,,utama
+pir asia,1,7.215607598755275,FRU,,,utama
+pisang kepok,1,7.215607598755275,FRU,pisang,variant,utama
+pisang plantain,1,7.215607598755275,FRU,pisang,variant,utama
+pisang raja hijau,1,7.215607598755275,FRU,pisang,variant,utama
+pliek u,1,7.215607598755275,BEV,,,tambahan
+plum kering,1,7.215607598755275,FRU,,,utama
+poha,1,7.215607598755275,GRA,,,utama
+polenta,1,7.215607598755275,GRA,,,utama
+polong kapulaga,1,7.215607598755275,HER,,,tambahan
+popcorn toffee,1,7.215607598755275,OTH,,,tambahan
+pretzel,1,7.215607598755275,BAK,,,utama
+pucuk asparagus,1,7.215607598755275,BEV,,,tambahan
+ragi pasir,1,7.215607598755275,FLO,,,tambahan
+rak iga babi,1,7.215607598755275,MEA,,,utama
+redcurrant,1,7.215607598755275,FRU,,,utama
+remah roti berbumbu,1,7.215607598755275,BAK,,,utama
+remah roti berbumbu italia,1,7.215607598755275,BAK,,,utama
+rhubarb,1,7.215607598755275,FRU,,,utama
+ricotta salata,1,7.215607598755275,DAI,,,utama
+rigatoni,1,7.215607598755275,GRA,pasta,variant,utama
+roaafzah,1,7.215607598755275,SWE,,,tambahan
+roti bao,1,7.215607598755275,BAK,roti,variant,utama
+roti croissant,1,7.215607598755275,BAK,roti,variant,utama
+roti filipina baguette,1,7.215607598755275,BAK,roti,variant,utama
+roti gandum,1,7.215607598755275,BAK,roti,variant,utama
+roti gulung,1,7.215607598755275,BAK,roti,variant,utama
+roti gulung renyah,1,7.215607598755275,BAK,roti,variant,utama
+roti hamburger,1,7.215607598755275,BAK,roti,variant,utama
+roti italia,1,7.215607598755275,BAK,roti,variant,utama
+roti pav,1,7.215607598755275,BAK,roti,variant,utama
+roti portugis,1,7.215607598755275,BAK,roti,variant,utama
+roti tawar berkerak,1,7.215607598755275,BAK,roti,variant,utama
+roti tawar putih,1,7.215607598755275,BAK,roti,variant,utama
+rumput laut kering,1,7.215607598755275,VEG,,,utama
+rumput laut kim fresh,1,7.215607598755275,VEG,,,utama
+rumput laut kombu,1,7.215607598755275,VEG,,,utama
+salami,1,7.215607598755275,MEA,,,utama
+salami keras,1,7.215607598755275,MEA,,,utama
+salami mennonit,1,7.215607598755275,MEA,,,utama
+salmon asap,1,7.215607598755275,SEA,,,utama
+salsa chipotle,1,7.215607598755275,CON,salsa,variant,tambahan
+salsa fresco,1,7.215607598755275,CON,salsa,variant,tambahan
+salsa hijau,1,7.215607598755275,CON,salsa,variant,tambahan
+salsa ketumbar,1,7.215607598755275,CON,salsa,variant,tambahan
+sambal,1,7.215607598755275,CON,,,tambahan
+santan rendah lemak,1,7.215607598755275,BEV,santan,variant,tambahan
+sarang meringue,1,7.215607598755275,BAK,,,utama
+sari apel,1,7.215607598755275,FRU,,,utama
+sauerkraut,1,7.215607598755275,FER,,,utama
+saus,1,7.215607598755275,CON,,,tambahan
+saus adobo,1,7.215607598755275,CON,,,tambahan
+saus asam manis,1,7.215607598755275,CON,,,tambahan
+saus balsamic,1,7.215607598755275,CON,,,tambahan
+saus bebek,1,7.215607598755275,CON,,,tambahan
+saus belut manis,1,7.215607598755275,CON,,,tambahan
+saus bumbu maggi,1,7.215607598755275,CON,,,tambahan
+saus cabai,1,7.215607598755275,CON,,,tambahan
+saus cabai heinz,1,7.215607598755275,CON,,,tambahan
+saus cabai hijau,1,7.215607598755275,CON,,,tambahan
+saus cabai manis,1,7.215607598755275,CON,,,tambahan
+saus cabai sriracha thailand,1,7.215607598755275,CON,,,tambahan
+saus enchilada,1,7.215607598755275,CON,,,tambahan
+saus kacang,1,7.215607598755275,CON,,,tambahan
+saus kacang cabai cina,1,7.215607598755275,CON,,,tambahan
+saus kacang cokelat cina,1,7.215607598755275,CON,,,tambahan
+saus marinara,1,7.215607598755275,CON,,,tambahan
+saus paad thailand,1,7.215607598755275,CON,,,tambahan
+saus pasta,1,7.215607598755275,CON,,,tambahan
+saus sambal,1,7.215607598755275,CON,,,tambahan
+saus sofrito,1,7.215607598755275,CON,,,tambahan
+saus spaghetti,1,7.215607598755275,CON,,,tambahan
+saus tomat pedas kuning,1,7.215607598755275,CON,,,tambahan
+saus tomatillo hijau,1,7.215607598755275,CON,,,tambahan
+saus tonkatsu,1,7.215607598755275,CON,,,tambahan
+saus udang asin,1,7.215607598755275,CON,,,tambahan
+saus vinaigrette,1,7.215607598755275,CON,,,tambahan
+saus worcestershire premium,1,7.215607598755275,CON,,,tambahan
+saus worcestershire vegetarian,1,7.215607598755275,CON,,,tambahan
+sayap ayam,1,7.215607598755275,POU,ayam,variant,utama
+sayuran saji,1,7.215607598755275,VEG,,,utama
+selada air,1,7.215607598755275,VEG,selada,variant,utama
+selada bibb,1,7.215607598755275,VEG,selada,variant,utama
+selada cos,1,7.215607598755275,VEG,selada,variant,utama
+selada little gem,1,7.215607598755275,VEG,selada,variant,utama
+selada merah,1,7.215607598755275,VEG,selada,variant,utama
+selai,1,7.215607598755275,CON,,,tambahan
+selai buah ara,1,7.215607598755275,FRU,,,utama
+selai ceri,1,7.215607598755275,FRU,,,utama
+selai jambu biji,1,7.215607598755275,NUT,,,tambahan
+selai jeruk,1,7.215607598755275,FRU,,,tambahan
+selai kacang alami,1,7.215607598755275,LEG,,,utama
+selongsong,1,7.215607598755275,MEA,,,utama
+serpihan cabai korea,1,7.215607598755275,VEG,serpihan cabai,variant,tambahan
+serpihan cabai merah korea,1,7.215607598755275,VEG,serpihan cabai,variant,tambahan
+serpihan cabai rawit,1,7.215607598755275,VEG,serpihan cabai,variant,tambahan
+sherry,1,7.215607598755275,BEV,,,tambahan
+siput filipina,1,7.215607598755275,SEA,,,utama
+siraman saus karamel,1,7.215607598755275,CON,,,tambahan
+sirup agave,1,7.215607598755275,SWE,,,tambahan
+sirup cokelat,1,7.215607598755275,SWE,,,tambahan
+sirup gula,1,7.215607598755275,SWE,,,tambahan
+sirup gula merah,1,7.215607598755275,SWE,,,tambahan
+sirup jagung,1,7.215607598755275,VEG,,,tambahan
+sirup merah,1,7.215607598755275,SWE,,,tambahan
+sirup persik,1,7.215607598755275,FRU,,,tambahan
+smithfield ham,1,7.215607598755275,MEA,,,utama
+sosis asap,1,7.215607598755275,MEA,sosis,variant,utama
+sosis bratwurst,1,7.215607598755275,MEA,sosis,variant,utama
+sosis cina,1,7.215607598755275,MEA,sosis,variant,utama
+sosis daging,1,7.215607598755275,MEA,sosis,variant,utama
+sosis darah,1,7.215607598755275,MEA,sosis,variant,utama
+sosis hati,1,7.215607598755275,MEA,sosis,variant,utama
+sosis italia,1,7.215607598755275,MEA,sosis,variant,utama
+sosis kielbasa,1,7.215607598755275,MEA,sosis,variant,utama
+sosis sapi,1,7.215607598755275,MEA,sosis,variant,utama
+steak bagian atas,1,7.215607598755275,MEA,,,utama
+steak belut,1,7.215607598755275,MEA,,,utama
+steak daging babi,1,7.215607598755275,MEA,,,utama
+steak daging sapi muda,1,7.215607598755275,MEA,,,utama
+steak entrecote,1,7.215607598755275,MEA,,,utama
+steak flank,1,7.215607598755275,MEA,daging sapi,variant,utama
+steak ikan monkfish,1,7.215607598755275,SEA,,,utama
+steak new york strip,1,7.215607598755275,MEA,daging sapi,variant,utama
+steak porterhouse,1,7.215607598755275,MEA,,,utama
+steak sirloin,1,7.215607598755275,MEA,daging sapi,variant,utama
+steak sirloin atas,1,7.215607598755275,MEA,daging sapi,variant,utama
+steak sirloin sapi,1,7.215607598755275,MEA,,,utama
+sultana,1,7.215607598755275,FRU,,,utama
+sumsum tulang,1,7.215607598755275,MEA,,,utama
+susu kental manis rendah lemak perisa,1,7.215607598755275,DAI,,,utama
+susu kental manis rendah lemak rasa cokelat,1,7.215607598755275,DAI,,,utama
+susu semi-skim,1,7.215607598755275,DAI,,,utama
+taburan warna-warni,1,7.215607598755275,SWE,,,tambahan
+tahini,1,7.215607598755275,CON,,,tambahan
+tape ketan hitam,1,7.215607598755275,FER,,,utama
+tape singkong,1,7.215607598755275,FER,,,utama
+tapenade zaitun,1,7.215607598755275,CON,,,tambahan
+tapioka kering,1,7.215607598755275,GRA,,,tambahan
+tapioka mutiara,1,7.215607598755275,GRA,,,tambahan
+tasso,1,7.215607598755275,MEA,,,utama
+tauco,1,7.215607598755275,FER,,,tambahan
+teh hitam,1,7.215607598755275,BEV,,,tambahan
+telur ikan smelt,1,7.215607598755275,SEA,,,utama
+telur rami,1,7.215607598755275,DAI,,,utama
+tenderloin sapi,1,7.215607598755275,MEA,daging sapi,variant,utama
+tepung bebas gluten,1,7.215607598755275,FLO,,,utama
+tepung beras ketan,1,7.215607598755275,GRA,,,utama
+tepung gandum hitam,1,7.215607598755275,FLO,,,utama
+tepung hunkwe,1,7.215607598755275,FLO,,,utama
+tepung jagung biru harina de maiz azul,1,7.215607598755275,VEG,,,utama
+tepung jagung kuning,1,7.215607598755275,VEG,,,utama
+tepung jagung masa,1,7.215607598755275,VEG,,,utama
+tepung jagung masa harina,1,7.215607598755275,VEG,,,utama
+tepung kacang hijau,1,7.215607598755275,LEG,,,utama
+tepung kentang,1,7.215607598755275,VEG,,,utama
+tepung masa harina,1,7.215607598755275,VEG,,,utama
+tepung spelt putih,1,7.215607598755275,FLO,,,utama
+tepung terigu durum,1,7.215607598755275,BAK,tepung terigu,variant,utama
+tepung terigu putih kuat,1,7.215607598755275,FLO,tepung terigu,variant,utama
+tepung terigu rendah gluten,1,7.215607598755275,FLO,tepung terigu,variant,utama
+tepung urad dal,1,7.215607598755275,LEG,,,utama
+tequila,1,7.215607598755275,BEV,,,tambahan
+teripang,1,7.215607598755275,SEA,,,utama
+terong bayi,1,7.215607598755275,VEG,terong,variant,utama
+terong cina,1,7.215607598755275,VEG,terong,variant,utama
+terong jepang,1,7.215607598755275,VEG,terong,variant,utama
+thyme bubuk,1,7.215607598755275,HER,thyme,variant,tambahan
+tiram,1,7.215607598755275,SEA,,,utama
+tomat anggur,1,7.215607598755275,VEG,tomat,variant,utama
+tomat beef,1,7.215607598755275,VEG,tomat,variant,utama
+tomat bubuk,1,7.215607598755275,VEG,tomat,variant,tambahan
+tomat heirloom,1,7.215607598755275,VEG,tomat,variant,utama
+tortilla jagung putih,1,7.215607598755275,VEG,tortilla,variant,utama
+tortilla tepung terigu,1,7.215607598755275,BAK,tortilla,variant,utama
+tostada,1,7.215607598755275,BAK,,,utama
+tostada jagung,1,7.215607598755275,VEG,,,utama
+tournedos,1,7.215607598755275,MEA,,,utama
+triple sec,1,7.215607598755275,BEV,,,tambahan
+tulang ham,1,7.215607598755275,MEA,,,utama
+tuna bonito,1,7.215607598755275,SEA,,,utama
+umeboshi,1,7.215607598755275,FER,,,utama
+urad dal,1,7.215607598755275,LEG,,,utama
+usus babi,1,7.215607598755275,MEA,,,utama
+vermouth putih kering,1,7.215607598755275,BEV,,,tambahan
+wiski,1,7.215607598755275,BEV,,,tambahan
+wortel bayi,1,7.215607598755275,VEG,,,utama
+yogurt full fat,1,7.215607598755275,DAI,yogurt,variant,utama
+yogurt kental,1,7.215607598755275,DAI,yogurt,variant,utama
+yogurt susu,1,7.215607598755275,DAI,yogurt,variant,utama
+zaitun isi pimiento,1,7.215607598755275,FRU,zaitun,variant,utama
+zaitun kalamata,1,7.215607598755275,FER,zaitun,variant,utama
+zaitun nicoise,1,7.215607598755275,NUT,zaitun,variant,tambahan

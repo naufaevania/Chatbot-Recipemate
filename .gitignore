@@ -1,0 +1,36 @@
+# Python
+.venv/
+.venv_local/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / frontend build
+node_modules/
+dist/
+.vite/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local state, logs, and temporary files
+*.log
+*.tmp
+*.temp
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+Thumbs.db
+.DS_Store
+
+# IDE / coverage / generated archives
+.vscode/
+.idea/
+coverage/
+htmlcov/
+*.zip
+*.db

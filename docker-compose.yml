@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      RECIPEMATE_ONLINE_MODE_REQUIRED: ${RECIPEMATE_ONLINE_MODE_REQUIRED:-false}
+      RECIPEMATE_GENERATE_PANTRY_RECIPES: ${RECIPEMATE_GENERATE_PANTRY_RECIPES:-false}
+      RECIPEMATE_ALLOW_REMOTE_SESSIONS: "true"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      RECIPEMATE_DB: /data/db/recipemate.db
+      RECIPEMATE_DATA_DIR: /app/data
+    volumes:
+      - recipemate-db:/data/db
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  recipemate-db:

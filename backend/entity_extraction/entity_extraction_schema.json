@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "Bahan": {
+      "properties": {
+        "nama": {
+          "description": "Nama bahan dalam bahasa Indonesia, huruf kecil, tanpa jumlah/satuan. Contoh: 'bawang putih'",
+          "title": "Nama",
+          "type": "string"
+        },
+        "jumlah": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Angka jumlah jika disebut (pecahan jadi desimal: setengah=0.5). Null jika tidak disebut",
+          "title": "Jumlah"
+        },
+        "satuan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Satuan baku: gram, kilogram, mililiter, liter, sendok_makan, sendok_teh, cup, buah, butir, siung, lembar, batang, kaleng, potong, ekor, ikat, bungkus. Null jika tidak disebut",
+          "title": "Satuan"
+        }
+      },
+      "required": [
+        "nama"
+      ],
+      "title": "Bahan",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "bahan": {
+      "description": "Bahan yang dimiliki / diinginkan pengguna",
+      "items": {
+        "$ref": "#/$defs/Bahan"
+      },
+      "title": "Bahan",
+      "type": "array"
+    },
+    "bahan_dikecualikan": {
+      "description": "Bahan yang dihindari: alergi, pantangan, 'tanpa X'",
+      "items": {
+        "type": "string"
+      },
+      "title": "Bahan Dikecualikan",
+      "type": "array"
+    },
+    "nama_resep": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Nama masakan yang disebut, mis. 'rendang'. Null jika tidak ada",
+      "title": "Nama Resep"
+    },
+    "negara": {
+      "description": "Negara/masakan khas yang diminta, memakai nama negara bahasa Indonesia (Indonesia, Italia, Jepang, ...)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Negara",
+      "type": "array"
+    },
+    "diet": {
+      "description": "Preferensi diet yang disebut",
+      "items": {
+        "enum": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "pescatarian"
+        ],
+        "type": "string"
+      },
+      "title": "Diet",
+      "type": "array"
+    },
+    "preferensi": {
+      "description": "Preferensi masakan: pedas, tidak_pedas, mudah (gampang/simpel/pemula), cepat, berkuah, goreng, manis",
+      "items": {
+        "enum": [
+          "pedas",
+          "tidak_pedas",
+          "mudah",
+          "cepat",
+          "berkuah",
+          "goreng",
+          "manis"
+        ],
+        "type": "string"
+      },
+      "title": "Preferensi",
+      "type": "array"
+    },
+    "referensi": {
+      "default": "tidak_ada",
+      "description": "'resep_terakhir' jika merujuk resep yang baru dibahas ('resep itu', 'tadi'), 'resep_ke_n' jika menyebut urutan ('yang kedua'), selain itu 'tidak_ada'",
+      "enum": [
+        "tidak_ada",
+        "resep_terakhir",
+        "resep_ke_n"
+      ],
+      "title": "Referensi",
+      "type": "string"
+    },
+    "nomor_resep": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Urutan resep (1-based) jika referensi='resep_ke_n'",
+      "title": "Nomor Resep"
+    },
+    "intent_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Perkiraan intent pengguna, hanya diisi bila diminta",
+      "title": "Intent Hint"
+    }
+  },
+  "title": "EntityExtraction",
+  "type": "object"
+}
