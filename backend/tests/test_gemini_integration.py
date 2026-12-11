@@ -28,6 +28,50 @@ class _FakeClient:
         self.models = _FakeModels(handler)
 
 
+def test_gemini_35_flash_config_omits_deprecated_temperature_and_disables_afc():
+    """Gemini 3.5 Flash memakai thinking_level (bukan thinking_budget=0), tanpa temperature, dan AFC nonaktif."""
+    seen = {}
+
+    def handler(model, contents, config):
+        seen["model"] = model
+        seen["config"] = config
+        return types.SimpleNamespace(text="siap", candidates=[])
+
+    gem = GeminiService(client=_FakeClient(handler))
+    out = gem.answer("halo", [], "KONTEKS: tes")
+    assert out == "siap"
+    assert seen["model"] == "gemini-3.5-flash"
+    cfg = seen["config"]
+    assert getattr(cfg, "temperature", None) is None
+    afc = getattr(cfg, "automatic_function_calling", None)
+    assert afc is not None and getattr(afc, "disable", False) is True
+    th = getattr(cfg, "thinking_config", None)
+    assert th is not None and getattr(th, "thinking_budget", None) is None
+    assert getattr(th, "thinking_level", None) is not None
+
+
+def test_gemini_error_logging_redacts_secrets_and_includes_http_status(caplog):
+    class _FakeHttpError(RuntimeError):
+        code = 400
+        status = "INVALID_ARGUMENT"
+        message = "Invalid argument for key AQ.Ab8RN6FakeSecretToken1234567890abcdef"
+
+    def handler(model, contents, config):
+        raise _FakeHttpError("400 INVALID_ARGUMENT")
+
+    gem = GeminiService(client=_FakeClient(handler))
+    with caplog.at_level("WARNING", logger="recipemate.gemini"):
+        assert gem.answer("halo", [], "KONTEKS: tes") is None
+
+    assert gem.last_error == "answer (invalid_request): _FakeHttpError [HTTP 400]"
+    assert "HTTP 400" in (gem.last_error_reason or "")
+    joined = "\n".join(r.message for r in caplog.records)
+    assert "http=400" in joined
+    assert "INVALID_ARGUMENT" in joined
+    assert "AQ.Ab8RN6FakeSecretToken" not in joined
+    assert "[REDACTED]" in joined
+
+
 def test_gemini_retry_recovers_from_transient_error():
     calls = {"n": 0}
 

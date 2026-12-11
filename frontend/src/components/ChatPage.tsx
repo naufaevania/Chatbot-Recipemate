@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChefHat, Copy, RefreshCw, RotateCcw, SendHorizontal, Sparkles, User, X } from 'lucide-react'
-import type { HealthInfo, Msg } from '../api'
+import { BookOpen, Check, ChefHat, Copy, RefreshCw, RotateCcw, SendHorizontal, Sparkles, User, X } from 'lucide-react'
+import { imgSrc, type ContextRecipeInfo, type HealthInfo, type Msg } from '../api'
 import MarkdownText from './MarkdownText'
 import GeneratedRecipeCard from './GeneratedRecipeCard'
 import RecipeCard from './RecipeCard'
@@ -54,6 +54,40 @@ function Typewriter({ text, animate, onTick, onDone }: { text: string; animate: 
   )
 }
 
+function ContextRecipeBubble({ recipe, onOpen }: { recipe: ContextRecipeInfo; onOpen: (id: number) => void }) {
+  const [imgFailed, setImgFailed] = useState(false)
+  return (
+    <div className="flex justify-end pr-9 md:pr-12">
+      <button
+        type="button"
+        onClick={() => onOpen(recipe.id)}
+        title={`Buka detail ${recipe.name}`}
+        className="inline-flex max-w-[82%] items-center gap-2.5 rounded-2xl border border-[#cfd9bd] bg-[#eef2e2] px-3 py-2 text-left text-xs font-medium text-[#2f4a38] shadow-[0_2px_8px_rgba(47,74,56,0.06)] transition hover:bg-[#e5edd7] md:max-w-[70%] md:px-3.5 md:text-[13px]"
+      >
+        {recipe.image_url && !imgFailed ? (
+          <img
+            src={imgSrc(recipe.image_url)}
+            alt={recipe.name}
+            onError={() => setImgFailed(true)}
+            className="size-8 shrink-0 rounded-lg object-cover"
+          />
+        ) : (
+          <span
+            className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#dfe7cf] text-base"
+            aria-hidden="true"
+          >
+            {recipe.emoji || '🍽️'}
+          </span>
+        )}
+        <BookOpen size={14} className="shrink-0 text-[#355240]" />
+        <span className="truncate">
+          Resep <strong className="font-semibold text-[#25402f]">{recipe.name}</strong>
+        </span>
+      </button>
+    </div>
+  )
+}
+
 function Thinking() {
   const [i, setI] = useState(0)
   useEffect(() => {
@@ -86,6 +120,13 @@ const suggestions = [
   'Pengganti heavy cream apa ya?',
 ]
 
+const focusedSuggestions = [
+  'Bahan-bahannya apa saja?',
+  'Cara masaknya gimana?',
+  'Ada bahan yang bisa diganti?',
+  'Untuk 2 porsi gimana?',
+]
+
 export default function ChatPage({
   messages,
   thinking,
@@ -105,7 +146,7 @@ export default function ChatPage({
   canRegenerate: boolean
   open: (id: number) => void
   onAnimated: (i: number) => void
-  focus: { id: number; name: string } | null
+  focus: ContextRecipeInfo | null
   clearFocus: () => void
   health: HealthInfo | null
 }) {
@@ -120,7 +161,8 @@ export default function ChatPage({
   const geminiReady = !!health?.gemini_enabled && !!health.gemini_verified && !health.gemini_last_error
   const geminiRateLimited = !!health?.gemini_last_error?.includes('(rate_limit)')
   const last = messages[messages.length - 1]
-  const chips = !thinking && last?.role === 'ai' && last.quick?.length ? last.quick : suggestions
+  const defaultChips = focus ? focusedSuggestions : suggestions
+  const chips = !thinking && last?.role === 'ai' && last.quick?.length ? last.quick : defaultChips
   const scrollNow = () => end.current?.scrollIntoView({ behavior: 'auto', block: 'end' })
   const submit = (t: string) => {
     if (t.trim() && !thinking) {
@@ -154,7 +196,7 @@ export default function ChatPage({
           <div
             title={
               geminiReady
-                ? `Gemini sudah merespons (${health.gemini_model})`
+                ? `Gemini aktif dan terverifikasi (${health.gemini_model})`
                 : health.gemini_enabled
                   ? health.gemini_last_error || 'Client Gemini dikonfigurasi, tetapi belum ada request sukses pada sesi server ini.'
                   : health.gemini_reason || 'Berjalan dalam mode offline (templat + retrieval lokal)'
@@ -168,13 +210,13 @@ export default function ChatPage({
             <Sparkles size={13} />
             <span>
               {geminiReady
-                ? `Gemini Siap (${health.gemini_model})`
+                ? `Gemini Aktif (${health.gemini_model})`
                 : health.gemini_enabled
                   ? health.gemini_last_error
                     ? geminiRateLimited
                       ? 'Batas penggunaan Gemini'
                       : 'Gemini Bermasalah'
-                    : 'Gemini Belum Diuji'
+                    : `Gemini Siap Uji (${health.gemini_model})`
                   : health.online_mode_required
                     ? 'Gemini Perlu API Key'
                     : 'Mode Offline'}
@@ -188,28 +230,32 @@ export default function ChatPage({
           {messages.map((m, i) => {
             const isLastAi = m.role === 'ai' && i === messages.length - 1 && !m.error && i > 0
             return (
-              <div key={i} className={`flex gap-2 md:gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                <div
-                  className={`flex size-7 shrink-0 items-center justify-center rounded-full md:size-9 ${
-                    m.role === 'user' ? 'bg-[#dfe7cf] text-[#2f4a38]' : 'bg-[#2f4a38] text-white'
-                  }`}
-                >
-                  {m.role === 'user' ? <User size={17} /> : <ChefHat size={17} />}
-                </div>
-                <div className={`${m.role === 'user' ? 'max-w-[82%] md:max-w-[70%]' : 'min-w-0 flex-1 md:max-w-[90%] md:flex-none md:w-full'}`}>
+              <div key={i} className="space-y-2">
+                {m.role === 'user' && m.contextRecipe && (
+                  <ContextRecipeBubble recipe={m.contextRecipe} onOpen={open} />
+                )}
+                <div className={`flex gap-2 md:gap-3 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
                   <div
-                    className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed md:px-4 md:py-3 md:text-[15px] ${
-                      m.role === 'user'
-                        ? 'rounded-tr-sm bg-[#2f4a38] text-white whitespace-pre-line'
-                        : 'rounded-tl-sm bg-[#f5f1e2] text-[#25402f]'
-                    } ${m.error ? 'border border-[#e6b8a8] bg-[#fbeee9] text-[#7a3b28]' : ''}`}
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-full md:size-9 ${
+                      m.role === 'user' ? 'bg-[#dfe7cf] text-[#2f4a38]' : 'bg-[#2f4a38] text-white'
+                    }`}
                   >
-                    {m.role === 'ai' ? (
-                      <Typewriter text={m.text} animate={!!m.animate} onTick={scrollNow} onDone={() => onAnimated(i)} />
-                    ) : (
-                      m.text
-                    )}
+                    {m.role === 'user' ? <User size={17} /> : <ChefHat size={17} />}
                   </div>
+                  <div className={`${m.role === 'user' ? 'max-w-[82%] md:max-w-[70%]' : 'min-w-0 flex-1 md:max-w-[90%] md:flex-none md:w-full'}`}>
+                    <div
+                      className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed md:px-4 md:py-3 md:text-[15px] ${
+                        m.role === 'user'
+                          ? 'rounded-tr-sm bg-[#2f4a38] text-white whitespace-pre-line'
+                          : 'rounded-tl-sm bg-[#f5f1e2] text-[#25402f]'
+                      } ${m.error ? 'border border-[#e6b8a8] bg-[#fbeee9] text-[#7a3b28]' : ''}`}
+                    >
+                      {m.role === 'ai' ? (
+                        <Typewriter text={m.text} animate={!!m.animate} onTick={scrollNow} onDone={() => onAnimated(i)} />
+                      ) : (
+                        m.text
+                      )}
+                    </div>
 
                   {m.role === 'ai' && !m.animate && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-2 px-1">
@@ -236,12 +282,21 @@ export default function ChatPage({
                               <span>Buat ulang</span>
                             </button>
                           )}
+                          {(m.usedGemini || m.answerBy === 'gemini') && (
+                            <span
+                              className="ml-auto inline-flex items-center gap-1 rounded-full bg-[#eef2e2] px-2 py-0.5 text-[11px] font-medium text-[#355240]"
+                              title={`Dijawab langsung oleh ${health?.gemini_model || 'gemini-3.5-flash'}`}
+                            >
+                              <Sparkles size={10} />
+                              {health?.gemini_model || 'gemini-3.5-flash'}
+                            </span>
+                          )}
                           {m.answerBy && m.answerBy !== 'gemini' && (
                             <span
-                              className="ml-auto text-[11px] text-[#8d8a7a]"
+                              className="ml-auto rounded-full border border-[#e4d5b7] bg-[#fbf4e4] px-2 py-0.5 text-[11px] font-medium text-[#7a5d2e]"
                               title={m.fallbackReason || 'Dijawab menggunakan mesin retrieval & aturan lokal'}
                             >
-                              {m.answerBy === 'kuliner_lokal' ? 'Panduan lokal' : 'Mode templat lokal'}
+                              {m.answerBy === 'kuliner_lokal' ? 'Fallback: panduan lokal' : 'Fallback: templat lokal'}
                             </span>
                           )}
                         </>
@@ -275,6 +330,7 @@ export default function ChatPage({
                     </div>
                   )}
                 </div>
+                </div>
               </div>
             )
           })}
@@ -284,12 +340,18 @@ export default function ChatPage({
 
         <div className="border-t border-[#eee8d6] bg-[#fdfbf4] p-4">
           {focus && (
-            <div className="mb-3 flex items-center gap-2 rounded-xl bg-[#eef2e2] px-3 py-2 text-sm text-[#355240]">
-              <ChefHat size={15} className="shrink-0" />
+            <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#cfd9bd] bg-[#eef2e2] px-3.5 py-2 text-sm text-[#355240]">
+              <ChefHat size={15} className="shrink-0 text-[#2f4a38]" />
               <span className="min-w-0 flex-1 truncate">
-                Membahas: <strong>{focus.name}</strong>
+                Membahas: <strong className="font-semibold text-[#25402f]">{focus.name}</strong>
               </span>
-              <button type="button" onClick={clearFocus} aria-label="Hapus fokus resep" className="rounded-md p-1 hover:bg-[#dfe7cf]">
+              <button
+                type="button"
+                onClick={clearFocus}
+                aria-label="Hapus fokus resep"
+                title="Hapus fokus resep"
+                className="rounded-md p-1 text-[#355240] transition hover:bg-[#dfe7cf]"
+              >
                 <X size={14} />
               </button>
             </div>
@@ -317,7 +379,7 @@ export default function ChatPage({
             <input
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={focus ? `Tanya soal ${focus.name}...` : 'Ketik bahan, nama masakan, negara, atau tips masak...'}
+              placeholder={focus ? `Tanya lanjutan soal ${focus.name}...` : 'Ketik bahan, nama masakan, negara, atau tips masak...'}
               className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-[#9aa090] md:py-2.5"
             />
             <button

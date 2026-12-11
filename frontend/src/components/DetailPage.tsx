@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Check, Copy, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
-import { api, type RecipeDetail } from '../api'
+import { api, type ContextRecipeInfo, type RecipeDetail } from '../api'
 import RecipeImage from './RecipeImage'
 
 export default function DetailPage({
@@ -12,7 +12,7 @@ export default function DetailPage({
   id: number
   back: () => void
   backLabel: string
-  askAbout: (r: { id: number; name: string }) => void
+  askAbout: (r: ContextRecipeInfo) => void
 }) {
   const [recipe, setRecipe] = useState<RecipeDetail | null>(null)
   const [error, setError] = useState(false)
@@ -107,7 +107,15 @@ export default function DetailPage({
           </span>
           <button
             type="button"
-            onClick={() => askAbout({ id: recipe.id, name: recipe.name })}
+            onClick={() =>
+              askAbout({
+                id: recipe.id,
+                name: recipe.name,
+                emoji: recipe.emoji,
+                hue: recipe.hue,
+                image_url: recipe.image_url,
+              })
+            }
             className="flex items-center gap-1.5 rounded-full bg-[#2f4a38] px-3.5 py-2 text-white transition hover:bg-[#233a2c]"
           >
             <MessageCircle size={15} />

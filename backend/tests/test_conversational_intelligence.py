@@ -288,7 +288,42 @@ def test_focus_recipe_from_detail_page(client):
     rid = lst["items"][0]["id"]
     r = _chat(client, "kalau tidak pakai susu gantinya apa?", focus=rid)
     assert r["focus_recipe"] and r["focus_recipe"]["id"] == rid
+    assert "reply_to" not in r
+    assert r["picks"] == []
     assert lst["items"][0]["name"].lower() in r["reply"].lower()
+
+    # Pertanyaan lanjutan takaran tetap pada resep yang sama tanpa memunculkan kartu resep duplikat
+    r2 = _chat(client, "Kalau takarannya sama?", r["session_id"], focus=rid)
+    assert r2["intent"] == "tanya_takaran"
+    assert r2["focus_recipe"] and r2["focus_recipe"]["id"] == rid
+    assert r2["picks"] == []
+
+    # Riwayat sesi menyimpan context_recipe HANYA pada pesan pertama, tidak berulang pada pesan lanjutan
+    sess = client.get(f"/api/sessions/{r['session_id']}", headers=_headers(r["session_id"])).json()
+    assert sess["explicit_focus_recipe"] and sess["explicit_focus_recipe"]["id"] == rid
+    user_msgs = [m for m in sess["messages"] if m["role"] == "user"]
+    assert len(user_msgs) == 2
+    assert user_msgs[0]["context_recipe"] and user_msgs[0]["context_recipe"]["id"] == rid
+    assert user_msgs[1]["context_recipe"] is None
+
+    # Chat biasa tanpa focus_recipe_id tidak menyimpan context_recipe
+    normal = _chat(client, "aku punya telur dan tahu")
+    normal_sess = client.get(f"/api/sessions/{normal['session_id']}", headers=_headers(normal["session_id"])).json()
+    assert normal_sess["explicit_focus_recipe"] is None
+    assert normal_sess["messages"][0]["context_recipe"] is None
+    client.delete(f"/api/sessions/{normal['session_id']}", headers=_headers(normal["session_id"]))
+
+    # Menghapus fokus resep secara eksplisit membersihkan konteks di backend
+    res_clear = client.post(
+        "/api/chat",
+        json={"message": "halo", "session_id": r["session_id"], "clear_focus": True},
+        headers=_headers(r["session_id"]),
+    )
+    assert res_clear.status_code == 200
+    assert res_clear.json()["focus_recipe"] is None
+    sess_after = client.get(f"/api/sessions/{r['session_id']}", headers=_headers(r["session_id"])).json()
+    assert sess_after["explicit_focus_recipe"] is None
+
     client.delete(f"/api/sessions/{r['session_id']}", headers=_headers(r["session_id"]))
 
 

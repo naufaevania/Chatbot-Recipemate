@@ -109,6 +109,7 @@ class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
     session_id: Optional[str] = Field(default=None, min_length=1, max_length=128)
     focus_recipe_id: Optional[int] = Field(default=None, ge=1, description="Resep yang sedang dibuka pengguna di halaman detail (untuk pertanyaan lanjutan)")
+    clear_focus: bool = Field(default=False, description="True jika pengguna secara eksplisit menghapus konteks resep aktif")
 
     @field_validator("message")
     @classmethod

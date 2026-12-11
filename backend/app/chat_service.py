@@ -84,6 +84,9 @@ SUB_CUE_PATTERN = re.compile(
     r"\b(ganti|gantinya|pengganti|diganti|digantikan|substitusi|tukar|ditukar|"
     r"(?:nggak|gak|ga|tidak)\s+(?:punya|ada)|habis|tanpa)\b"
 )
+FOLLOWUP_MEASURE_PATTERN = re.compile(
+    r"\b(?:takaran(?:nya)?|perbandingan(?:nya)?|rasio(?:nya)?|jumlah(?:nya)?|ukurannya|porsinya)\b"
+)
 NEW_TOPIC_PATTERN = re.compile(r"\b(ganti topik|topik baru|ganti menu|cari yang lain aja|mulai baru|lupakan yang tadi)\b")
 CLEAR_ALLERGY_PATTERN = re.compile(r"\b(abaikan alergi|tidak alergi lagi|hapus pantangan|boleh pakai semua)\b")
 CULINARY_QUESTION_PATTERN = re.compile(
@@ -285,6 +288,14 @@ class ChatService:
                 ):
                     intent = "modifikasi_resep"
                 elif (
+                    state.get("current_key") is not None
+                    and FOLLOWUP_MEASURE_PATTERN.search(low)
+                    and not ent.negara
+                    and not re.search(r"\b(?:cari|rekomendasi|resep lain)\b", low)
+                    and intent not in {"cari_pengganti_bahan", "modifikasi_resep", "tanya_takaran"}
+                ):
+                    intent = "tanya_takaran"
+                elif (
                     CULINARY_QUESTION_PATTERN.search(low)
                     and not re.search(r"\b(?:cari|rekomendasi)\s+resep\b", low)
                     and (lookup_knowledge(text) or ent.bahan or ent.nama_resep)
@@ -298,11 +309,17 @@ class ChatService:
                 intent = "cari_resep"
             if PANTRY_REQUEST_PATTERN.search(low) and ent.bahan and intent not in {"cek_kandungan_bahan", "atur_pantangan"}:
                 intent = "cari_resep"
+            stay_on_focus = (
+                state.get("current_key") is not None
+                and intent in DETAIL_INTENTS | {"cari_pengganti_bahan", "modifikasi_resep"}
+                and not NEW_TOPIC_PATTERN.search(low)
+                and not ent.negara
+            )
             return {
                 "ent": ent,
                 "intent": intent,
                 "used_extract": used_gemini,
-                "is_new_topic": tu.is_new_topic or bool(NEW_TOPIC_PATTERN.search(low)),
+                "is_new_topic": False if stay_on_focus else (tu.is_new_topic or bool(NEW_TOPIC_PATTERN.search(low))),
                 "mod_desc": tu.modifikasi or (text if intent == "modifikasi_resep" else None),
                 "servings_target": tu.servings_target,
                 "want_similar": tu.want_similar,
@@ -352,6 +369,15 @@ class ChatService:
             and not re.search(r"\b(?:cari|rekomendasi|ada resep|resep lain)\b", low)
         ):
             return "modifikasi_resep"
+
+        # 1a. Pertanyaan lanjutan takaran/perbandingan pada resep aktif ("Kalau takarannya sama?", "Berapa takarannya?")
+        if (
+            state.get("current_key") is not None
+            and FOLLOWUP_MEASURE_PATTERN.search(low)
+            and not ent.negara
+            and not re.search(r"\b(?:cari|rekomendasi|resep lain)\b", low)
+        ):
+            return "tanya_takaran"
 
         # 1b. Permintaan resep lain / resep mirip ("ada resep lain yang mirip?", "resep yang serupa")
         if re.search(r"\b(resep|masakan|makanan|hidangan|menu)\b", low) and re.search(
@@ -493,6 +519,12 @@ class ChatService:
             return self.store.card(int(cur))
         return None
 
+    def _explicit_focus_card(self, state: dict) -> dict | None:
+        ek = state.get("explicit_focus_key")
+        if ek is not None and int(ek) in self.rec.recipes.index:
+            return self.store.card(int(ek))
+        return None
+
     # ------------------------------------------------------------------ alur utama
     def handle(
         self,
@@ -500,6 +532,7 @@ class ChatService:
         session_id: str | None = None,
         focus_recipe_id: int | None = None,
         owner_token: str | None = None,
+        clear_focus: bool = False,
     ) -> dict:
         message = message.strip()
         if self.require_online and not self.gemini.enabled:
@@ -513,20 +546,37 @@ class ChatService:
         if not owner_token:
             owner_token = random.SystemRandom().getrandbits(128).to_bytes(16, "big").hex()
             self.memory.ensure_session(sid, message, owner_token)
-        result = self._handle(message, sid, focus_recipe_id)
+        result = self._handle(message, sid, focus_recipe_id, clear_focus=clear_focus)
         result["owner_token"] = owner_token
         result.setdefault("generated_recipes", [])
         return result
 
-    def _handle(self, message: str, sid: str, focus_recipe_id: int | None = None) -> dict:
+    def _handle(self, message: str, sid: str, focus_recipe_id: int | None = None, clear_focus: bool = False) -> dict:
         state = self.memory.state(sid)
         history = self.memory.history(sid, MEMORY_TURNS)
+        user_meta: dict = {}
 
         if focus_recipe_id is not None and int(focus_recipe_id) in self.rec.recipes.index:
             fid = int(focus_recipe_id)
+            is_new_explicit_focus = state.get("explicit_focus_key") != fid
             state["current_key"] = fid
+            state["explicit_focus_key"] = fid
             state["last_keys"] = [fid] + [k for k in state["last_keys"] if k != fid]
-            state.setdefault("last_names", {})[str(fid)] = self.store.card(fid)["name"]
+            card_info = self.store.card(fid)
+            if card_info:
+                state.setdefault("last_names", {})[str(fid)] = card_info["name"]
+                if is_new_explicit_focus:
+                    user_meta["context_recipe"] = {
+                        "id": card_info["id"],
+                        "name": card_info["name"],
+                        "emoji": card_info.get("emoji"),
+                        "hue": card_info.get("hue"),
+                        "image_url": card_info.get("image_url"),
+                    }
+        elif clear_focus:
+            state["explicit_focus_key"] = None
+            state["current_key"] = None
+            state["pending"] = None
 
         rng = random.Random(f"{sid}-{len(history)}")
         original, pend = message, state.get("pending")
@@ -558,7 +608,7 @@ class ChatService:
                 self._raise_if_online_required()
             q_rep = START_CHIPS if canned_key != "tanya_langkah" else []
             meta = {"used_gemini": used_g, "answer_by": ans_by, "fallback_reason": None if used_g else self.gemini.last_error_reason, "quick_replies": q_rep}
-            self.memory.add(sid, "user", original, canned_key)
+            self.memory.add(sid, "user", original, canned_key, meta=user_meta)
             self.memory.add(sid, "ai", reply, canned_key, [], {}, meta=meta)
             self.memory.save_state(sid, state)
             return {
@@ -594,7 +644,7 @@ class ChatService:
             q_rep = quick_replies("cek_kandungan_bahan", "content_check", [], r.filters)
             ent_dict = EntityExtraction(nama_resep=cq.get("dish_query")).model_dump()
             meta = {"used_gemini": used_gemini, "answer_by": answer_by, "fallback_reason": fallback_reason, "quick_replies": q_rep}
-            self.memory.add(sid, "user", original, "cek_kandungan_bahan")
+            self.memory.add(sid, "user", original, "cek_kandungan_bahan", meta=user_meta)
             self.memory.add(sid, "ai", reply, "cek_kandungan_bahan", [], ent_dict, meta=meta)
             self.memory.save_state(sid, state)
             return {
@@ -636,7 +686,7 @@ class ChatService:
             q_rep = quick_replies("atur_pantangan", "restriction", [], r.filters)
             ent_dict = ent.model_dump()
             meta = {"used_gemini": used_gemini, "answer_by": answer_by, "fallback_reason": fallback_reason, "quick_replies": q_rep}
-            self.memory.add(sid, "user", original, "atur_pantangan")
+            self.memory.add(sid, "user", original, "atur_pantangan", meta=user_meta)
             self.memory.add(sid, "ai", reply, "atur_pantangan", [], ent_dict, meta=meta)
             self.memory.save_state(sid, state)
             return {
@@ -838,6 +888,14 @@ class ChatService:
                             "Jelaskan jujur kepada pengguna bahwa belum ditemukan resep yang dapat dipastikan aman."
                         )
                 picks = r.picks
+                explicit_fk = state.get("explicit_focus_key")
+                # Cegah duplikasi kartu resep saat pengguna sedang fokus membahas satu resep dari halaman detail
+                # atau saat menanyakan modifikasi lanjutan dari resep yang sudah pernah ditampilkan.
+                if r.mode in {"detail", "modify"} and r.focus_key is not None:
+                    if explicit_fk is not None and int(r.focus_key) == int(explicit_fk):
+                        picks = []
+                    elif r.mode == "modify" and int(r.focus_key) in (state.get("shown_keys") or []):
+                        picks = []
                 ctx = r.context
                 no_filter = (
                     r.mode == "search"
@@ -858,6 +916,9 @@ class ChatService:
                     fallback_reason = self.gemini.last_error_reason
             else:
                 offer, offer_kind = self._offer(intent, r, picks)
+                # Saat sedang membahas satu resep fokus, jangan mendorong tawaran pencarian resep baru pada pertanyaan substitusi
+                if state.get("explicit_focus_key") is not None and offer_kind == "sub":
+                    offer, offer_kind = None, None
                 state["pending"] = offer
                 ctx_g = r.context + (f"\nTAWARAN PENUTUP: {OFFER_TEXT[offer_kind]}" if offer_kind else "")
                 gem_reply = self.gemini.answer(original, history, ctx_g, self._state_summary(state)) if self.gemini.enabled else None
@@ -885,7 +946,8 @@ class ChatService:
                     state["last_entities"] = {k: f.get(k, []) for k in ("bahan", "negara", "diet", "excluded", "prefs")}
                 elif r.mode == "detail" and r.focus_key is not None:
                     state["current_key"] = r.focus_key
-                    state["last_names"][str(r.focus_key)] = picks[0]["name"] if picks else ""
+                    card_info = self.store.card(int(r.focus_key))
+                    state["last_names"][str(r.focus_key)] = card_info["name"] if card_info else ""
                     if r.focus_key not in state["last_keys"]:
                         state["last_keys"] = [r.focus_key] + state["last_keys"]
                 elif r.mode == "substitute":
@@ -905,7 +967,7 @@ class ChatService:
                     if state.get("current_key") is None:
                         state["current_key"] = keys[0]
 
-        q_rep = quick_replies(intent, mode, picks, filt)
+        q_rep = quick_replies(intent, mode, picks, filt, focused_recipe=state.get("explicit_focus_key") is not None)
         ent_dict = ent.model_dump()
         meta = {
             "used_gemini": used_gemini,
@@ -914,7 +976,7 @@ class ChatService:
             "quick_replies": q_rep,
             "generated_recipes": generated_recipes,
         }
-        self.memory.add(sid, "user", original, intent)
+        self.memory.add(sid, "user", original, intent, meta=user_meta)
         self.memory.add(sid, "ai", reply, intent, picks, ent_dict, meta=meta)
         self.memory.save_state(sid, state)
         return {

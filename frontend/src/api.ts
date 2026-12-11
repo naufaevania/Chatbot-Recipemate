@@ -38,9 +38,17 @@ export type GeneratedRecipeData = {
 }
 export type IngredientLine = { text: string; ingredient: string; role: 'utama' | 'tambahan'; optional: boolean; garnish: boolean }
 export type RecipeDetail = RecipeCardData & { ingredients: IngredientLine[]; steps: string[] }
+export type ContextRecipeInfo = {
+  id: number
+  name: string
+  emoji?: string
+  hue?: number
+  image_url?: string | null
+}
 export type Msg = {
   role: 'user' | 'ai'
   text: string
+  contextRecipe?: ContextRecipeInfo
   picks?: RecipeCardData[]
   error?: boolean
   retryText?: string
@@ -119,8 +127,16 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   health: () => req<HealthInfo>('/api/health'),
-  chat: (message: string, sessionId: string | null, focusRecipeId: number | null) =>
-    req<ChatReply>('/api/chat', { method: 'POST', body: JSON.stringify({ message, session_id: sessionId, focus_recipe_id: focusRecipeId }) }),
+  chat: (message: string, sessionId: string | null, focusRecipeId: number | null, clearFocus = false) =>
+    req<ChatReply>('/api/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        session_id: sessionId,
+        focus_recipe_id: focusRecipeId,
+        clear_focus: clearFocus,
+      }),
+    }),
   regenerate: (sessionId: string) =>
     req<ChatReply>('/api/chat/regenerate', { method: 'POST', body: JSON.stringify({ session_id: sessionId }) }),
   recipes: (q: string, country: string, page: number, size = 24) =>
@@ -134,9 +150,11 @@ export const api = {
     req<{
       session_id: string
       focus_recipe?: RecipeCardData | null
+      explicit_focus_recipe?: RecipeCardData | null
       messages: {
         role: 'user' | 'ai'
         text: string
+        context_recipe?: ContextRecipeInfo | null
         picks: RecipeCardData[]
         used_gemini?: boolean
         answer_by?: string

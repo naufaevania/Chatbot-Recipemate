@@ -16,11 +16,12 @@ from .config import (
     IMAGES_URL_PREFIX,
     ONLINE_MODE_REQUIRED,
 )
-from .gemini_client import _redact_secrets
+from .gemini_client import _error_detail_for_log, _error_http_status, _redact_secrets, _safe_error, _sanitize_error
 from .schemas import ChatIn, ChatOut, RegenerateIn
 from .chat_service import ChatService, OnlineGeminiUnavailable
 
 logging.basicConfig(level=logging.INFO)
+log = logging.getLogger("recipemate.api")
 svc: ChatService | None = None
 
 
@@ -108,23 +109,31 @@ def gemini_test():
     if not svc.gemini.enabled:
         return {"ok": False, "error": "GEMINI_API_KEY belum terbaca oleh server (isi di backend/.env, lalu jalankan ulang uvicorn)."}
     try:
-        r = svc.gemini._call(svc.gemini._contents([], "Balas hanya dengan satu kata: siap"), temperature=0.0, max_output_tokens=64)
+        r = svc.gemini._call(svc.gemini._contents([], "Balas hanya dengan satu kata: siap"), max_output_tokens=256)
         cands = getattr(r, "candidates", None) or []
         text = _redact_secrets(r.text or "")
         if not text.strip():
             svc.gemini.last_error = "test (empty_response)"
             svc.gemini.last_error_reason = "Gemini mengembalikan respons kosong."
             return {"ok": False, "model": GEMINI_MODEL, "error": "empty_response"}
+        svc.gemini.verified = True
         svc.gemini.last_error = None
         svc.gemini.last_error_reason = None
         return {"ok": True, "model": GEMINI_MODEL, "finish_reason": str(getattr(cands[0], "finish_reason", None)) if cands else None}
     except Exception as e:
-        from .gemini_client import _sanitize_error
-
         code, reason = _sanitize_error(e)
-        svc.gemini.last_error = f"test ({code}): {type(e).__name__}"
+        http_status = _error_http_status(e)
+        svc.gemini.last_error = _safe_error("test", e)
         svc.gemini.last_error_reason = reason
-        return {"ok": False, "model": GEMINI_MODEL, "error": code, "reason": reason}
+        log.warning(
+            "Gemini test gagal [code=%s model=%s http=%s exc=%s]: %s",
+            code,
+            GEMINI_MODEL,
+            http_status,
+            type(e).__name__,
+            _error_detail_for_log(e),
+        )
+        return {"ok": False, "model": GEMINI_MODEL, "error": code, "http_status": http_status, "reason": reason}
 
 
 @app.post("/api/chat", response_model=ChatOut)
@@ -132,7 +141,13 @@ def chat(body: ChatIn, x_recipemate_owner: str | None = Header(default=None, ali
     if body.session_id and not svc.memory.authorize(body.session_id, x_recipemate_owner):
         raise HTTPException(403, "Sesi tidak dimiliki oleh klien ini.")
     try:
-        return svc.handle(body.message, body.session_id, body.focus_recipe_id, x_recipemate_owner)
+        return svc.handle(
+            body.message,
+            body.session_id,
+            body.focus_recipe_id,
+            x_recipemate_owner,
+            clear_focus=body.clear_focus,
+        )
     except PermissionError as e:
         raise HTTPException(403, str(e)) from e
     except OnlineGeminiUnavailable as e:
@@ -185,7 +200,12 @@ def session_messages(sid: str, x_recipemate_owner: str | None = Header(default=N
     if not msgs:
         raise HTTPException(404, "Sesi tidak ditemukan")
     state = svc.memory.state(sid)
-    return {"session_id": sid, "messages": msgs, "focus_recipe": svc._focus_card(state)}
+    return {
+        "session_id": sid,
+        "messages": msgs,
+        "focus_recipe": svc._focus_card(state),
+        "explicit_focus_recipe": svc._explicit_focus_card(state),
+    }
 
 
 @app.delete("/api/sessions/{sid}")

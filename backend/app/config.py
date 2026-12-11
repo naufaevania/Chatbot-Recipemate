@@ -52,7 +52,8 @@ IMAGE_INDEX_PATH = Path(os.getenv("RECIPEMATE_IMAGE_INDEX", DATA_DIR / "image_in
 IMAGES_URL_PREFIX = "/api/images"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
+GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low").strip().lower() or "low"
 GEMINI_TIMEOUT_S = _env_float("GEMINI_TIMEOUT_S", 25)
 GEMINI_MAX_RETRIES = _env_int("GEMINI_MAX_RETRIES", 2, 0)
 GEMINI_TEMPERATURE = _env_float("GEMINI_TEMPERATURE", 0.45)
