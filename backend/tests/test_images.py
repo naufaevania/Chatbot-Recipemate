@@ -51,8 +51,8 @@ def test_image_store_info_for_missing_recipe_is_empty():
 
 
 def test_card_and_detail_expose_image(client):
-    d = client.get("/api/recipes/692").json()
-    assert d["image_url"] == f"/api/images/{INDEX['692']['file']}"
+    d = client.get("/api/recipes/684").json()
+    assert d["image_url"] == f"/api/images/{INDEX['684']['file']}"
     assert d["image_credit"] and d["image_source_url"].startswith("http")
     assert d["image_verified"] is False
     lst = client.get("/api/recipes", params={"q": "tres leches", "size": 5}).json()["items"]
@@ -65,7 +65,7 @@ def test_recipe_without_image_still_works(client):
 
 
 def test_image_is_served_with_cache_header(client):
-    r = client.get(f"/api/images/{INDEX['692']['file']}")
+    r = client.get(f"/api/images/{INDEX['684']['file']}")
     assert r.status_code == 200 and r.headers["content-type"].startswith("image/")
     assert "max-age" in r.headers.get("cache-control", "")
     assert len(r.content) > 1000
