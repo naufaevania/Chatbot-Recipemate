@@ -197,6 +197,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
   "verified": false
  },
+ "23": {
+  "file": "23_peach-blueberry-grunt_amerika-serikat.jpg",
+  "status": "OK",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52862",
+  "verified": false
+ },
  "24": {
   "file": "24_peanut-butter-cheesecake_amerika-serikat.jpg",
   "status": "OK",
@@ -260,6 +269,33 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg",
   "verified": false
  },
+ "31": {
+  "file": "31_skillet-apple-pork-chops_amerika-serikat.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52994",
+  "verified": false
+ },
+ "32": {
+  "file": "32_soy-glazed-meatloaves_amerika-serikat.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52992",
+  "verified": false
+ },
+ "33": {
+  "file": "33_killet-apple-pork-chops_amerika-serikat.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52817",
+  "verified": false
+ },
  "34": {
   "file": "34_vegan-chocolate-cake_amerika-serikat.jpg",
   "status": "OK",
@@ -267,6 +303,15 @@
   "license_class": "ATTR",
   "credit": "Foto: Tracy Hunter from Kabul,, Afghanistan / CC BY 2.0 via Wikipedia (EN)",
   "source_url": "https://commons.wikimedia.org/wiki/File:Chocolate_fudge_cake.jpg",
+  "verified": false
+ },
+ "35": {
+  "file": "35_bubble-squeak_inggris.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52885",
   "verified": false
  },
  "36": {
@@ -287,6 +332,15 @@
   "source_url": "https://www.themealdb.com/meal/52768",
   "verified": false
  },
+ "38": {
+  "file": "38_baked-salmon_inggris.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52959",
+  "verified": false
+ },
  "39": {
   "file": "39_bakewell-tart_inggris.jpg",
   "status": "OK",
@@ -303,6 +357,15 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52894",
+  "verified": false
+ },
+ "41": {
+  "file": "41_bean-sausage-hotpot_inggris.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52848",
   "verified": false
  },
  "42": {
@@ -368,6 +431,15 @@
   "source_url": "https://www.themealdb.com/meal/52792",
   "verified": false
  },
+ "49": {
+  "file": "49_broccoli-stilton-soup_inggris.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52842",
+  "verified": false
+ },
  "50": {
   "file": "50_carrot-cake_inggris.jpg",
   "status": "OK",
@@ -384,6 +456,15 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52898",
+  "verified": false
+ },
+ "52": {
+  "file": "52_chicken-mushroom-hotpot_inggris.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52846",
   "verified": false
  },
  "53": {
@@ -582,6 +663,15 @@
   "license_class": "PLATFORM_TERMS",
   "credit": "Gambar: TheMealDB",
   "source_url": "https://www.themealdb.com/meal/52876",
+  "verified": false
+ },
+ "75": {
+  "file": "75_mushroom-chestnut-rotolo_inggris.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52864",
   "verified": false
  },
  "76": {
@@ -1223,13 +1313,40 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Potatoes_boulangere,_2013-(01).jpg",
   "verified": false
  },
+ "147": {
+  "file": "147_brie-wrapped-in-prosciutto-brioche_prancis.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52913",
+  "verified": false
+ },
+ "148": {
+  "file": "148_chicken-basquaise_prancis.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52934",
+  "verified": false
+ },
  "149": {
   "file": "149_chicken-marengo_prancis.jpg",
   "status": "OK",
   "source": "commons",
   "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Chiken_Marengo.jpg: reed flickr\nderivative work: Jocian / CC BY-SA 2.0 via Wikimedia Commons",
+  "credit": "Foto: Chiken_Marengo.jpg: reed flickr derivative work: Jocian / CC BY-SA 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Chiken_Marengo-cropped.jpg",
+  "verified": false
+ },
+ "150": {
+  "file": "150_chicken-parmentier_prancis.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52879",
   "verified": false
  },
  "151": {
@@ -1275,6 +1392,15 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Missvain / CC BY 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Duck_confit_-_the_girl_and_the_fig_-_2021-11-10_-_Sarah_Stierch.jpg",
+  "verified": false
+ },
+ "156": {
+  "file": "156_fennel-dauphinoise_prancis.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52919",
   "verified": false
  },
  "157": {
@@ -1392,6 +1518,15 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Franck Chicot from Nantes, France / CC BY-SA 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Closeup_of_tarte_tatin_(13513714244).jpg",
+  "verified": false
+ },
+ "170": {
+  "file": "170_three-cheese-souffles_prancis.jpg",
+  "status": "ok",
+  "source": "themealdb",
+  "license_class": "PLATFORM_TERMS",
+  "credit": "Gambar: TheMealDB",
+  "source_url": "https://www.themealdb.com/meal/52912",
   "verified": false
  },
  "171": {
@@ -2609,6 +2744,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:MargaritaReal.jpg",
   "verified": false
  },
+ "306": {
+  "file": "306_menudo-rojo_meksiko.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/menudo-soup/",
+  "verified": false
+ },
  "307": {
   "file": "307_birria_meksiko.jpg",
   "status": "OK",
@@ -2717,6 +2861,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:EnchiladasDivorciadas.JPG",
   "verified": false
  },
+ "320": {
+  "file": "320_cuernitos-menonitas_meksiko.jpg",
+  "status": "ok",
+  "source": "pinterest",
+  "license_class": "",
+  "credit": "Foto : id.Pinterest.com",
+  "source_url": "https://i.pinimg.com/736x/0a/ac/97/0aac974b3a2cb063c9890c0f32ca8126.jpg",
+  "verified": false
+ },
  "321": {
   "file": "321_cabrito_meksiko.jpg",
   "status": "OK",
@@ -2765,19 +2918,19 @@
  "326": {
   "file": "326_churros_meksiko.jpg",
   "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Dulcecamposh / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:%22Churros%22_of_all_flavors.jpg",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/churros-recipe/",
   "verified": false
  },
  "327": {
   "file": "327_elote_meksiko.jpg",
   "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: ProtoplasmaKid / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Elote_as%C3%A1ndose.jpg",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/mexican-corn-on-cob/",
   "verified": false
  },
  "328": {
@@ -2801,19 +2954,19 @@
  "330": {
   "file": "330_horchata_meksiko.jpg",
   "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_REQUIRED",
-  "credit": "Foto: Sharon Hahn Darlin / CC BY 2.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Horchata,_my_drink_of_choice_in_Mexico_-_Merida_Yucatan_21_March_2021.jpg",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/horchata-recipe/",
   "verified": false
  },
  "331": {
   "file": "331_guacamole_meksiko.jpg",
   "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: Nikodem Nijaki / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1265.jpg",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/guacamole-recipe/",
   "verified": false
  },
  "332": {
@@ -2906,6 +3059,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Tlayudas_en_Coatepec.jpg",
   "verified": false
  },
+ "342": {
+  "file": "342_oaxacan-wedding-cake_meksiko.jpg",
+  "status": "ok",
+  "source": "food",
+  "license_class": "",
+  "credit": "Foto : www.food.com",
+  "source_url": "https://www.food.com/recipe/oaxacan-wedding-cake-532005",
+  "verified": false
+ },
  "343": {
   "file": "343_tacos-al-pastor_meksiko.jpg",
   "status": "OK",
@@ -2913,6 +3075,15 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Popo le Chien / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Tacos_2.jpg",
+  "verified": false
+ },
+ "344": {
+  "file": "344_fish-wrapped-in-hoja-santa_meksiko.jpg",
+  "status": "ok",
+  "source": "ranchogordo",
+  "license_class": "",
+  "credit": "Foto: https://www.ranchogordo.com",
+  "source_url": "https://cdn.shopify.com/s/files/1/0685/2511/files/IMG_0042-RanchoGordo-1.jpg",
   "verified": false
  },
  "345": {
@@ -2967,6 +3138,15 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Wotancito / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Relleno_negro.jpg",
+  "verified": false
+ },
+ "351": {
+  "file": "351_tuna-machaca_meksiko.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/machaca-con-huevo-machaca-with-eggs/",
   "verified": false
  },
  "352": {
@@ -3077,6 +3257,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Stacks_of_corn_tortillas_and_flour_tortillas,_with_the_top_one_rolled,_side_view_(2).jpg",
   "verified": false
  },
+ "364": {
+  "file": "364_agasajos_meksiko.jpg",
+  "status": "OK",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/mexican-hot-chocolate-recipe/",
+  "verified": false
+ },
  "365": {
   "file": "365_cochinita-pibil_meksiko.jpg",
   "status": "OK",
@@ -3102,6 +3291,15 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: PleurotusTheBigLocus / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Salsa_borracha_2006.jpg",
+  "verified": false
+ },
+ "368": {
+  "file": "368_red-snapper-veracruz_meksiko.jpg",
+  "status": "OK",
+  "source": "web:mexicoinmykitchen.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: mexicoinmykitchen.com",
+  "source_url": "https://www.mexicoinmykitchen.com/veracruz-style-red-snapper-huachinango/",
   "verified": false
  },
  "369": {
@@ -3230,6 +3428,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Risotto_al_Pomodoro.jpg",
   "verified": false
  },
+ "383": {
+  "file": "383_lasagna_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Lasagna-autunnale.html",
+  "verified": false
+ },
  "384": {
   "file": "384_arancini_italia.jpg",
   "status": "OK",
@@ -3266,6 +3473,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Almond_anise_biscotti_(42274789475).jpg",
   "verified": false
  },
+ "388": {
+  "file": "388_gnocchi_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Gnocchi-di-patate.html",
+  "verified": false
+ },
  "389": {
   "file": "389_pasta-carbonara_italia.jpg",
   "status": "OK",
@@ -3282,6 +3498,24 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Mack Male from Edmonton, AB, Canada / CC BY-SA 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Kobe_Meatball_Sliders_-_$14_(2950834176).jpg",
+  "verified": false
+ },
+ "391": {
+  "file": "391_gelato-con-olio-e-sale_italia.png",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://blog.giallozafferano.it/renatabriano/ricetta-castagne-al-forno-con-olio-rosmarino-e-sale/",
+  "verified": false
+ },
+ "392": {
+  "file": "392_taralli-baresi_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Taralli.html",
   "verified": false
  },
  "393": {
@@ -3410,6 +3644,24 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_piccata_dinner_cooking_food.jpg",
   "verified": false
  },
+ "407": {
+  "file": "407_baccala-soup_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Wonton-soup.html",
+  "verified": false
+ },
+ "408": {
+  "file": "408_ragu-napoletano_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Ziti-al-ragu-napoletano.html",
+  "verified": false
+ },
  "409": {
   "file": "409_ravioli-dough_italia.jpg",
   "status": "OK",
@@ -3437,6 +3689,42 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:2020-03-14_21_39_52_%22Tour_of_Italy%22_(Lasagna_Classico,_Fettuccine_Alfredo,_and_Eggplant_Parmigiana_(substituted_for_the_usual_Chicken_Parmigiana))_at_the_Olive_Garden_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg",
   "verified": false
  },
+ "412": {
+  "file": "412_baccala-fritto_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Baccala-fritto.html",
+  "verified": false
+ },
+ "413": {
+  "file": "413_boscaiola-pasta_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Pasta-alla-boscaiola-al-forno.html",
+  "verified": false
+ },
+ "414": {
+  "file": "414_anise-cookies_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Cookies.html",
+  "verified": false
+ },
+ "415": {
+  "file": "415_chicken-saltimbocca_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Saltimbocca-alla-Romana.html",
+  "verified": false
+ },
  "416": {
   "file": "416_ragu-bolognese_italia.jpg",
   "status": "OK",
@@ -3444,6 +3732,24 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Petar Milošević / CC BY-SA 4.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_ragu_Bolognese.jpg",
+  "verified": false
+ },
+ "417": {
+  "file": "417_rosemary-garlic-focaccia_italia.jpg",
+  "status": "ok",
+  "source": "realsimple",
+  "license_class": "",
+  "credit": "Foto : https://www.realsimple.com",
+  "source_url": "https://www.realsimple.com/thmb/zep6UuML4TChrX1VhO3BvGHjI80=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(1744x1357:1746x1359):format(webp)/garlic-and-rosemary-focaccia-0324FEAT_38677-realsimple-af127dc60d2d4e5082d883b92db6b5f9.jpg",
+  "verified": false
+ },
+ "418": {
+  "file": "418_zuppa-di-pesce_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Zuppa-di-pesce.html",
   "verified": false
  },
  "419": {
@@ -3462,6 +3768,15 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Andy Li / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:CIABATTA_-_Vios_2025-08-08.jpg",
+  "verified": false
+ },
+ "421": {
+  "file": "421_chicken-agrodolce_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Chicken-pie.html",
   "verified": false
  },
  "422": {
@@ -3509,6 +3824,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Cannoli_in_Italy.jpg",
   "verified": false
  },
+ "427": {
+  "file": "427_almond-panna-cotta_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Panna-cotta.html",
+  "verified": false
+ },
  "428": {
   "file": "428_soft-polenta_italia.jpg",
   "status": "OK",
@@ -3525,6 +3849,15 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: thefoodplace.co.uk / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Proper_Panzanella_Salad,_Jamies_Italian,_Leeds.jpg",
+  "verified": false
+ },
+ "430": {
+  "file": "430_goulash-triestino_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-gulash-triestino-la-ricetta-tradizionale-senza-pomodoro/",
   "verified": false
  },
  "431": {
@@ -3615,6 +3948,24 @@
   "license_class": "ATTR_SHAREALIKE",
   "credit": "Foto: Ilaria22 / CC BY-SA 3.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Risi_e_bisi.JPG",
+  "verified": false
+ },
+ "441": {
+  "file": "441_muffuletta-bread_italia.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Soda-bread.html",
+  "verified": false
+ },
+ "442": {
+  "file": "442_semifreddo_italia.jpg",
+  "status": "OK",
+  "source": "web:giallozafferano.it",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: giallozafferano.it",
+  "source_url": "https://ricette.giallozafferano.it/Semifreddo-al-caffe.html",
   "verified": false
  },
  "443": {
@@ -3752,6 +4103,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Indian_naan_in_Singapore.jpg",
   "verified": false
  },
+ "458": {
+  "file": "458_gajar-ka-halwa_india.jpg",
+  "status": "ok",
+  "source": "wikipedia",
+  "license_class": "",
+  "credit": "Foto : id.wikipedia.org",
+  "source_url": "https://id.wikipedia.org/wiki/Gajar_ka_halwa",
+  "verified": false
+ },
  "459": {
   "file": "459_dal-chilla_india.jpg",
   "status": "OK",
@@ -3797,6 +4157,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Mango_Lassi_and_Butter_Milk_-_Vel_South_Indian_Kitchen_%2B_Bar.jpg",
   "verified": false
  },
+ "464": {
+  "file": "464_jalebis_india.jpg",
+  "status": "ok",
+  "source": "wikipedia",
+  "license_class": "",
+  "credit": "Foto : id.wikipedia.org",
+  "source_url": "https://id.wikipedia.org/wiki/Jalebi",
+  "verified": false
+ },
  "465": {
   "file": "465_kulfi_india.jpg",
   "status": "OK",
@@ -3822,6 +4191,24 @@
   "license_class": "ATTR_REQUIRED",
   "credit": "Foto: Melanie M / CC BY 2.0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Burfi_and_Peda,_Indian_Sweets_Mithai_Chennai_India.jpg",
+  "verified": false
+ },
+ "468": {
+  "file": "468_murmurya-ca-chiwda_india.jpg",
+  "status": "ok",
+  "source": "sharmispassions",
+  "license_class": "",
+  "credit": "Foto : www.sharmispassions.com",
+  "source_url": "https://www.sharmispassions.com/wp-content/uploads/2026/03/murmura-chivda4.jpg",
+  "verified": false
+ },
+ "469": {
+  "file": "469_shankarpale_india.jpg",
+  "status": "ok",
+  "source": "wikipedia",
+  "license_class": "",
+  "credit": "Foto : en.wikipedia.org",
+  "source_url": "https://en.wikipedia.org/wiki/Shankarpali",
   "verified": false
  },
  "470": {
@@ -6365,10 +6752,10 @@
  "779": {
   "file": "779_yakitori_jepang.jpg",
   "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: 竹麦魚(Searobin) / CC BY-SA 3.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg",
+  "source": "web:justonecookbook.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: justonecookbook.com",
+  "source_url": "https://www.justonecookbook.com/yakitori-don/",
   "verified": false
  },
  "780": {
@@ -6549,6 +6936,15 @@
   "license_class": "FREE_NO_ATTR",
   "credit": "Foto: Syced / CC0 via Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Okinawa_soba_in_Yamabare_2.jpg",
+  "verified": false
+ },
+ "801": {
+  "file": "801_tai-nitsuke_jepang.jpg",
+  "status": "LOW_CONFIDENCE",
+  "source": "web:justonecookbook.com",
+  "license_class": "HAK_CIPTA_SITUS",
+  "credit": "Foto: justonecookbook.com",
+  "source_url": "https://www.justonecookbook.com/nitsuke-recipe/",
   "verified": false
  },
  "802": {
@@ -7971,15 +8367,6 @@
   "license_class": "ATTR",
   "credit": "Foto: mita1409 / CC BY 2.0 via Wikipedia (ID)",
   "source_url": "https://commons.wikimedia.org/wiki/File:Es_Campur.jpg",
-  "verified": false
- },
- "982": {
-  "file": "982_wedang-ronde_indonesia.jpg",
-  "status": "OK",
-  "source": "commons",
-  "license_class": "ATTR_SHAREALIKE",
-  "credit": "Foto: DARMAS BS / CC BY-SA 4.0 via Wikimedia Commons",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Pedagang_Wedang_Ronde_DiAlun_Alun_Kebumen.jpg",
   "verified": false
  },
  "983": {
