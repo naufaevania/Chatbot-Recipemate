@@ -34,3 +34,22 @@ coverage/
 htmlcov/
 *.zip
 *.db
+# Local image automation environment
+.venv-image/
+recipemate_auto_image/__pycache__/
+**/__pycache__/
+
+# Temporary image search files
+recipemate_image_tools/
+recipemate_auto_image/
+backend/data/commons_image_candidates.csv
+backend/data/commons_candidate_gallery.html
+backend/data/missing_images_recomputed.csv
+backend/data/missing_images_*.csv
+backend/data/images.zip
+backend/data/*.backup_*
+backend/data/*_backup.csv
+
+# Temporary candidate backups
+backend/data/commons_image_candidates_*.csv
+backend/data/*_backup.csv

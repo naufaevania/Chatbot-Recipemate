@@ -43,29 +43,30 @@ def test_all_images_currently_unverified_and_have_credit():
         assert v["credit"].strip(), f"kredit kosong untuk resep {k}"
 
 
-def test_image_store_info_for_missing_recipe_is_empty():
+def test_image_store_info_for_unknown_recipe_is_empty():
     st = ImageStore()
-    info = st.info(32)  # resep 32 tidak punya gambar (NOT_FOUND)
+    info = st.info(999999)  # ID tidak dikenal tidak boleh memiliki gambar
     assert info["image_url"] is None and info["image_verified"] is False
-    assert not st.has(32)
+    assert not st.has(999999)
 
 
 def test_card_and_detail_expose_image(client):
-    d = client.get("/api/recipes/684").json()
-    assert d["image_url"] == f"/api/images/{INDEX['684']['file']}"
+    d = client.get("/api/recipes/692").json()
+    assert d["image_url"] == f"/api/images/{INDEX['692']['file']}"
     assert d["image_credit"] and d["image_source_url"].startswith("http")
     assert d["image_verified"] is False
     lst = client.get("/api/recipes", params={"q": "tres leches", "size": 5}).json()["items"]
     assert any(i["id"] == 684 and i["image_url"] for i in lst)
 
 
-def test_recipe_without_image_still_works(client):
+def test_existing_recipe_with_image_still_works(client):
     d = client.get("/api/recipes/32").json()
-    assert d["image_url"] is None and d["name"] and d["steps"]
+    assert d["image_url"] == f"/api/images/{INDEX['32']['file']}"
+    assert d["name"] and d["steps"]
 
 
 def test_image_is_served_with_cache_header(client):
-    r = client.get(f"/api/images/{INDEX['684']['file']}")
+    r = client.get(f"/api/images/{INDEX['692']['file']}")
     assert r.status_code == 200 and r.headers["content-type"].startswith("image/")
     assert "max-age" in r.headers.get("cache-control", "")
     assert len(r.content) > 1000
