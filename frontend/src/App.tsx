@@ -3,6 +3,7 @@ import { api, setOwnerToken, type ContextRecipeInfo, type HealthInfo, type Msg }
 import Sidebar, { type Page } from './components/Sidebar'
 import ChatPage from './components/ChatPage'
 import ExplorePage from './components/ExplorePage'
+import FavoritesPage from './components/FavoritesPage'
 import DetailPage from './components/DetailPage'
 import HistoryPage from './components/HistoryPage'
 
@@ -214,12 +215,21 @@ export default function App() {
           />
         )}
         {page === 'explore' && <ExplorePage open={open} />}
+        {page === 'favorites' && <FavoritesPage open={open} goExplore={() => setPage('explore')} />}
         {page === 'history' && <HistoryPage currentId={sessionId} onResume={resume} onClearCurrent={clearSessionState} />}
         {page === 'detail' && recipeId !== null && (
           <DetailPage
             id={recipeId}
             back={() => setPage(from)}
-            backLabel={from === 'home' ? 'Kembali ke rekomendasi' : from === 'explore' ? 'Kembali ke daftar resep' : 'Kembali'}
+            backLabel={
+              from === 'home'
+                ? 'Kembali ke rekomendasi'
+                : from === 'explore'
+                  ? 'Kembali ke daftar resep'
+                  : from === 'favorites'
+                    ? 'Kembali ke favorit'
+                    : 'Kembali'
+            }
             askAbout={askAbout}
           />
         )}

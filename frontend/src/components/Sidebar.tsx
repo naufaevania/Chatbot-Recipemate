@@ -1,10 +1,11 @@
-import { ChefHat, Compass, History, Home, Plus, Sparkles } from 'lucide-react'
+import { ChefHat, Compass, Heart, History, Home, Plus, Sparkles } from 'lucide-react'
 
-export type Page = 'home' | 'explore' | 'history' | 'detail'
+export type Page = 'home' | 'explore' | 'favorites' | 'history' | 'detail'
 
 const items = [
   { id: 'home', label: 'Beranda', icon: Home },
   { id: 'explore', label: 'Jelajah Resep', icon: Compass },
+  { id: 'favorites', label: 'Favorit', icon: Heart },
   { id: 'history', label: 'Riwayat Chat', icon: History },
 ] as const
 

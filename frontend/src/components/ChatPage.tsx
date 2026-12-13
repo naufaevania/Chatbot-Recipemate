@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, Check, ChefHat, Copy, RefreshCw, RotateCcw, SendHorizontal, Sparkles, User, X } from 'lucide-react'
+import { AlertCircle, BookOpen, Check, ChefHat, Copy, RefreshCw, RotateCcw, SendHorizontal, Sparkles, User, X } from 'lucide-react'
 import { imgSrc, type ContextRecipeInfo, type HealthInfo, type Msg } from '../api'
+import { copyText } from '../clipboard'
 import MarkdownText from './MarkdownText'
 import GeneratedRecipeCard from './GeneratedRecipeCard'
 import RecipeCard from './RecipeCard'
@@ -151,8 +152,15 @@ export default function ChatPage({
   health: HealthInfo | null
 }) {
   const [text, setText] = useState('')
-  const [copiedIdx, setCopiedIdx] = useState<number | null>(null)
+  const [copyState, setCopyState] = useState<{ idx: number; ok: boolean } | null>(null)
+  const copyTimer = useRef<number | null>(null)
   const end = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+    }
+  }, [])
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: 'smooth' })
@@ -172,13 +180,12 @@ export default function ChatPage({
   }
 
   const copyMessage = async (idx: number, content: string) => {
-    try {
-      await navigator.clipboard.writeText(content)
-      setCopiedIdx(idx)
-      setTimeout(() => setCopiedIdx((cur) => (cur === idx ? null : cur)), 1800)
-    } catch {
-      // ignore clipboard permission errors
-    }
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+    const ok = await copyText(content)
+    setCopyState({ idx, ok })
+    copyTimer.current = window.setTimeout(() => {
+      setCopyState((cur) => (cur?.idx === idx ? null : cur))
+    }, 2200)
   }
 
   return (
@@ -267,8 +274,24 @@ export default function ChatPage({
                             className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[#6a7b6d] transition hover:bg-[#eef2e2] hover:text-[#2f4a38]"
                             aria-label="Salin jawaban"
                           >
-                            {copiedIdx === i ? <Check size={13} className="text-[#2f4a38]" /> : <Copy size={13} />}
-                            <span>{copiedIdx === i ? 'Tersalin' : 'Salin'}</span>
+                            {copyState?.idx === i ? (
+                              copyState.ok ? (
+                                <>
+                                  <Check size={13} className="text-[#2f4a38]" />
+                                  <span className="text-[#2f4a38]">Tersalin!</span>
+                                </>
+                              ) : (
+                                <>
+                                  <AlertCircle size={13} className="text-[#a03c2f]" />
+                                  <span className="text-[#a03c2f]">Gagal menyalin</span>
+                                </>
+                              )
+                            ) : (
+                              <>
+                                <Copy size={13} />
+                                <span>Salin</span>
+                              </>
+                            )}
                           </button>
                           {isLastAi && canRegenerate && (
                             <button
@@ -281,15 +304,6 @@ export default function ChatPage({
                               <RotateCcw size={13} />
                               <span>Buat ulang</span>
                             </button>
-                          )}
-                          {(m.usedGemini || m.answerBy === 'gemini') && (
-                            <span
-                              className="ml-auto inline-flex items-center gap-1 rounded-full bg-[#eef2e2] px-2 py-0.5 text-[11px] font-medium text-[#355240]"
-                              title={`Dijawab langsung oleh ${health?.gemini_model || 'gemini-3.5-flash'}`}
-                            >
-                              <Sparkles size={10} />
-                              {health?.gemini_model || 'gemini-3.5-flash'}
-                            </span>
                           )}
                           {m.answerBy && m.answerBy !== 'gemini' && (
                             <span

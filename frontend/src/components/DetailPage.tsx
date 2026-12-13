@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Check, Copy, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
+import { ArrowLeft, Check, Copy, Heart, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
 import { api, type ContextRecipeInfo, type RecipeDetail } from '../api'
+import { copyText } from '../clipboard'
+import { useFavorites } from '../favorites'
 import RecipeImage from './RecipeImage'
 
 export default function DetailPage({
@@ -17,7 +19,8 @@ export default function DetailPage({
   const [recipe, setRecipe] = useState<RecipeDetail | null>(null)
   const [error, setError] = useState(false)
   const [checked, setChecked] = useState<Record<number, boolean>>({})
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   useEffect(() => {
     setRecipe(null)
@@ -57,14 +60,12 @@ export default function DetailPage({
 
   const copyIngredients = async () => {
     const text = `${recipe.name} (${recipe.country})\n\nBahan-bahan:\n${recipe.ingredients.map((i) => `- ${i.text}`).join('\n')}`
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch {
-      // ignore clipboard errors
-    }
+    const ok = await copyText(text)
+    setCopyState(ok ? 'copied' : 'error')
+    setTimeout(() => setCopyState('idle'), 2000)
   }
+
+  const fav = isFavorite(recipe.id)
 
   return (
     <div className={shell}>
@@ -107,6 +108,20 @@ export default function DetailPage({
           </span>
           <button
             type="button"
+            onClick={() => toggleFavorite(recipe)}
+            aria-label={fav ? `Hapus ${recipe.name} dari favorit` : `Simpan ${recipe.name} ke favorit`}
+            aria-pressed={fav}
+            className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 transition ${
+              fav
+                ? 'border-[#e6b8b8] bg-[#fdf0f0] text-[#b43c3c] hover:bg-[#fae3e3]'
+                : 'border-[#ddd6c0] bg-white text-[#355240] hover:bg-[#eef2e2]'
+            }`}
+          >
+            <Heart size={15} className={fav ? 'fill-current' : ''} />
+            <span>{fav ? 'Tersimpan' : 'Favorit'}</span>
+          </button>
+          <button
+            type="button"
             onClick={() =>
               askAbout({
                 id: recipe.id,
@@ -132,8 +147,8 @@ export default function DetailPage({
               onClick={copyIngredients}
               className="inline-flex items-center gap-1 rounded-lg border border-[#e3dcc8] px-2.5 py-1 text-xs font-medium text-[#4a6352] transition hover:bg-[#eef2e2]"
             >
-              {copied ? <Check size={13} /> : <Copy size={13} />}
-              <span>{copied ? 'Tersalin' : 'Salin'}</span>
+              {copyState === 'copied' ? <Check size={13} /> : <Copy size={13} />}
+              <span>{copyState === 'copied' ? 'Tersalin' : copyState === 'error' ? 'Gagal menyalin' : 'Salin'}</span>
             </button>
           </div>
           <ul className="space-y-3">
