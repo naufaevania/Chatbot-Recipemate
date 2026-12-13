@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { api, setOwnerToken, type ContextRecipeInfo, type HealthInfo, type Msg } from './api'
 import Sidebar, { type Page } from './components/Sidebar'
 import ChatPage from './components/ChatPage'
@@ -12,6 +12,7 @@ const intro: Msg = {
   text: 'Halo, aku RecipeMate! Ceritakan bahan yang ada di dapurmu, masakan yang lagi kamu idamkan, atau tanyakan tips memasak, nanti kubantu.',
 }
 const SESSION_KEY = 'recipemate_session'
+const EXPLORE_SCROLL_KEY = 'recipemate_explore_scroll'
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const MIN_THINK_MS = 750
 
@@ -26,6 +27,47 @@ export default function App() {
   const [health, setHealth] = useState<HealthInfo | null>(null)
   const focusBubblePending = useRef(false)
   const clearFocusPending = useRef(false)
+  const mainRef = useRef<HTMLElement>(null)
+  const prevPage = useRef<Page>('home')
+  const exploreScrollRef = useRef<number>(Number(sessionStorage.getItem(EXPLORE_SCROLL_KEY) || 0) || 0)
+  const favoritesScrollRef = useRef<number>(0)
+
+  const saveCurrentScroll = (curPage: Page) => {
+    const top = mainRef.current?.scrollTop ?? 0
+    if (curPage === 'explore') {
+      exploreScrollRef.current = top
+      sessionStorage.setItem(EXPLORE_SCROLL_KEY, String(top))
+    } else if (curPage === 'favorites') {
+      favoritesScrollRef.current = top
+    }
+  }
+
+  const navigatePage = (next: Page) => {
+    saveCurrentScroll(page)
+    setPage(next)
+  }
+
+  const resetExploreScroll = () => {
+    exploreScrollRef.current = 0
+    sessionStorage.setItem(EXPLORE_SCROLL_KEY, '0')
+    if (mainRef.current && page === 'explore') {
+      mainRef.current.scrollTop = 0
+    }
+  }
+
+  useLayoutEffect(() => {
+    const el = mainRef.current
+    if (el) {
+      if (page === 'detail') {
+        el.scrollTop = 0
+      } else if (page === 'explore') {
+        el.scrollTop = exploreScrollRef.current
+      } else if (page === 'favorites') {
+        el.scrollTop = prevPage.current === 'detail' ? favoritesScrollRef.current : 0
+      }
+    }
+    prevPage.current = page
+  }, [page, recipeId])
 
   const refreshHealth = () => {
     api.health().then(setHealth).catch(() => {})
@@ -184,6 +226,7 @@ export default function App() {
   const doneAnimating = (i: number) => setMessages((m) => m.map((x, j) => (j === i ? { ...x, animate: false } : x)))
 
   const open = (id: number) => {
+    saveCurrentScroll(page)
     setFrom(page === 'detail' ? from : page)
     setRecipeId(id)
     setPage('detail')
@@ -198,8 +241,8 @@ export default function App() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
-      <Sidebar page={navPage} go={setPage} onNewChat={newChat} />
-      <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <Sidebar page={navPage} go={navigatePage} onNewChat={newChat} />
+      <main ref={mainRef} className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
         {page === 'home' && (
           <ChatPage
             messages={messages}
@@ -214,8 +257,8 @@ export default function App() {
             health={health}
           />
         )}
-        {page === 'explore' && <ExplorePage open={open} />}
-        {page === 'favorites' && <FavoritesPage open={open} goExplore={() => setPage('explore')} />}
+        {page === 'explore' && <ExplorePage open={open} onResetScroll={resetExploreScroll} />}
+        {page === 'favorites' && <FavoritesPage open={open} goExplore={() => navigatePage('explore')} />}
         {page === 'history' && <HistoryPage currentId={sessionId} onResume={resume} onClearCurrent={clearSessionState} />}
         {page === 'detail' && recipeId !== null && (
           <DetailPage

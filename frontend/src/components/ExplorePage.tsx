@@ -7,23 +7,51 @@ const sel =
   'w-full rounded-xl border border-[#ddd6c0] bg-white px-4 py-2.5 text-base md:w-auto md:text-sm font-medium outline-none focus:border-[#6f8a6f]'
 const SIZE = 24
 
-export default function ExplorePage({ open }: { open: (id: number) => void }) {
-  const [q, setQ] = useState('')
-  const [country, setCountry] = useState('')
-  const [countries, setCountries] = useState<string[]>([])
-  const [items, setItems] = useState<RecipeCardData[]>([])
-  const [total, setTotal] = useState(0)
-  const [page, setPage] = useState(1)
-  const [loading, setLoading] = useState(true)
+type ExploreCache = {
+  q: string
+  country: string
+  countries: string[]
+  items: RecipeCardData[]
+  total: number
+  page: number
+}
+
+let exploreCache: ExploreCache | null = null
+
+export default function ExplorePage({
+  open,
+  onResetScroll,
+}: {
+  open: (id: number) => void
+  onResetScroll?: () => void
+}) {
+  const [q, setQ] = useState(() => exploreCache?.q ?? '')
+  const [country, setCountry] = useState(() => exploreCache?.country ?? '')
+  const [countries, setCountries] = useState<string[]>(() => exploreCache?.countries ?? [])
+  const [items, setItems] = useState<RecipeCardData[]>(() => exploreCache?.items ?? [])
+  const [total, setTotal] = useState(() => exploreCache?.total ?? 0)
+  const [page, setPage] = useState(() => exploreCache?.page ?? 1)
+  const [loading, setLoading] = useState(() => !(exploreCache && exploreCache.items.length > 0))
   const [error, setError] = useState(false)
   const seq = useRef(0)
 
   useEffect(() => {
-    api.countries().then(setCountries).catch(() => {})
-  }, [])
+    if (countries.length > 0) return
+    api
+      .countries()
+      .then((list) => {
+        setCountries(list)
+        if (exploreCache) exploreCache = { ...exploreCache, countries: list }
+      })
+      .catch(() => {})
+  }, [countries.length])
 
   // pencarian ke backend dengan debounce, hasil lama diabaikan bila ada permintaan baru
   useEffect(() => {
+    if (exploreCache && exploreCache.q === q && exploreCache.country === country && exploreCache.page === page && exploreCache.items.length > 0) {
+      setLoading(false)
+      return
+    }
     const id = ++seq.current
     setLoading(true)
     const t = setTimeout(
@@ -32,7 +60,18 @@ export default function ExplorePage({ open }: { open: (id: number) => void }) {
           .recipes(q, country, page, SIZE)
           .then((r) => {
             if (id !== seq.current) return
-            setItems((prev) => (page === 1 ? r.items : [...prev, ...r.items]))
+            setItems((prev) => {
+              const nextItems = page === 1 ? r.items : [...prev, ...r.items]
+              exploreCache = {
+                q,
+                country,
+                countries,
+                items: nextItems,
+                total: r.total,
+                page,
+              }
+              return nextItems
+            })
             setTotal(r.total)
             setError(false)
           })
@@ -42,17 +81,23 @@ export default function ExplorePage({ open }: { open: (id: number) => void }) {
       page === 1 ? 260 : 0,
     )
     return () => clearTimeout(t)
-  }, [q, country, page])
+  }, [q, country, page]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const changeQ = (v: string) => {
+    exploreCache = null
+    onResetScroll?.()
     setPage(1)
     setQ(v)
   }
   const changeCountry = (v: string) => {
+    exploreCache = null
+    onResetScroll?.()
     setPage(1)
     setCountry(v)
   }
   const resetFilters = () => {
+    exploreCache = null
+    onResetScroll?.()
     setPage(1)
     setQ('')
     setCountry('')

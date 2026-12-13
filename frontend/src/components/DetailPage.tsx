@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowLeft, Check, Copy, Heart, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AlertCircle, ArrowLeft, Check, Copy, Heart, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
 import { api, type ContextRecipeInfo, type RecipeDetail } from '../api'
 import { copyText } from '../clipboard'
 import { useFavorites } from '../favorites'
@@ -20,12 +20,24 @@ export default function DetailPage({
   const [error, setError] = useState(false)
   const [checked, setChecked] = useState<Record<number, boolean>>({})
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
+  const [copyStepsState, setCopyStepsState] = useState<'idle' | 'copied' | 'error'>('idle')
+  const copyIngTimer = useRef<number | null>(null)
+  const copyStepsTimer = useRef<number | null>(null)
   const { isFavorite, toggleFavorite } = useFavorites()
+
+  useEffect(() => {
+    return () => {
+      if (copyIngTimer.current !== null) window.clearTimeout(copyIngTimer.current)
+      if (copyStepsTimer.current !== null) window.clearTimeout(copyStepsTimer.current)
+    }
+  }, [])
 
   useEffect(() => {
     setRecipe(null)
     setError(false)
     setChecked({})
+    setCopyState('idle')
+    setCopyStepsState('idle')
     api.recipe(id).then(setRecipe).catch(() => setError(true))
   }, [id])
 
@@ -59,10 +71,19 @@ export default function DetailPage({
   }
 
   const copyIngredients = async () => {
+    if (copyIngTimer.current !== null) window.clearTimeout(copyIngTimer.current)
     const text = `${recipe.name} (${recipe.country})\n\nBahan-bahan:\n${recipe.ingredients.map((i) => `- ${i.text}`).join('\n')}`
     const ok = await copyText(text)
     setCopyState(ok ? 'copied' : 'error')
-    setTimeout(() => setCopyState('idle'), 2000)
+    copyIngTimer.current = window.setTimeout(() => setCopyState('idle'), 2000)
+  }
+
+  const copySteps = async () => {
+    if (copyStepsTimer.current !== null) window.clearTimeout(copyStepsTimer.current)
+    const text = `CARA MEMBUAT\n\n${recipe.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`
+    const ok = await copyText(text)
+    setCopyStepsState(ok ? 'copied' : 'error')
+    copyStepsTimer.current = window.setTimeout(() => setCopyStepsState('idle'), 2000)
   }
 
   const fav = isFavorite(recipe.id)
@@ -176,7 +197,32 @@ export default function DetailPage({
           </p>
         </section>
         <section className="rounded-2xl border border-[#e8e2d2] bg-white p-5 shadow-[0_2px_12px_rgba(47,74,56,0.06)] md:col-span-3 md:rounded-3xl md:p-6">
-          <h2 className="mb-4 text-lg font-semibold">Cara membuat</h2>
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Cara membuat</h2>
+            <button
+              type="button"
+              onClick={copySteps}
+              aria-label="Salin langkah pembuatan"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#e3dcc8] px-2.5 py-1 text-xs font-medium text-[#4a6352] transition hover:bg-[#eef2e2]"
+            >
+              {copyStepsState === 'copied' ? (
+                <>
+                  <Check size={13} className="text-[#2f4a38]" />
+                  <span>Berhasil disalin!</span>
+                </>
+              ) : copyStepsState === 'error' ? (
+                <>
+                  <AlertCircle size={13} className="text-[#a03c2f]" />
+                  <span className="text-[#a03c2f]">Gagal menyalin</span>
+                </>
+              ) : (
+                <>
+                  <Copy size={13} />
+                  <span>Salin</span>
+                </>
+              )}
+            </button>
+          </div>
           <ol className="space-y-5">
             {recipe.steps.map((s, i) => (
               <li key={i} className="flex gap-3 md:gap-4">
