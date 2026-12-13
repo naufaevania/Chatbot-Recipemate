@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Check, Copy, ListOrdered, Loader2, MapPin, MessageCircle, ShoppingBasket } from 'lucide-react'
-import { api, type RecipeDetail } from '../api'
+import { api, type ContextRecipeInfo, type RecipeDetail } from '../api'
+import RecipeImage from './RecipeImage'
 
 export default function DetailPage({
   id,
@@ -11,7 +12,7 @@ export default function DetailPage({
   id: number
   back: () => void
   backLabel: string
-  askAbout: (r: { id: number; name: string }) => void
+  askAbout: (r: ContextRecipeInfo) => void
 }) {
   const [recipe, setRecipe] = useState<RecipeDetail | null>(null)
   const [error, setError] = useState(false)
@@ -68,14 +69,26 @@ export default function DetailPage({
   return (
     <div className={shell}>
       {backBtn}
-      <div
-        style={{ background: `linear-gradient(135deg, hsl(${recipe.hue} 45% 84%), hsl(${(recipe.hue + 40) % 360} 42% 72%))` }}
-        className="flex h-40 w-full items-center justify-center rounded-2xl shadow-[0_8px_30px_rgba(47,74,56,0.15)] sm:h-56 md:h-64 md:rounded-3xl"
-      >
-        <span className="text-7xl md:text-8xl" aria-hidden>
-          {recipe.emoji}
-        </span>
-      </div>
+      <RecipeImage
+        key={recipe.id}
+        recipe={recipe}
+        className="h-40 w-full rounded-2xl shadow-[0_8px_30px_rgba(47,74,56,0.15)] sm:h-56 md:h-64 md:rounded-3xl"
+        emojiClassName="text-7xl md:text-8xl"
+      />
+      {recipe.image_url && (
+        <p className="mt-2 text-[11px] leading-snug text-[#8a9a8a]">
+          {recipe.image_credit}
+          {recipe.image_source_url && (
+            <>
+              {' · '}
+              <a href={recipe.image_source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#4a6352]">
+                sumber
+              </a>
+            </>
+          )}
+          {!recipe.image_verified && ' · Foto belum diverifikasi, mungkin tidak persis sama dengan hidangannya.'}
+        </p>
+      )}
       <div className="mt-7 flex flex-col gap-5 md:mt-7 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex items-center gap-1.5 text-sm font-medium text-[#6f8a6f]">
@@ -94,7 +107,15 @@ export default function DetailPage({
           </span>
           <button
             type="button"
-            onClick={() => askAbout({ id: recipe.id, name: recipe.name })}
+            onClick={() =>
+              askAbout({
+                id: recipe.id,
+                name: recipe.name,
+                emoji: recipe.emoji,
+                hue: recipe.hue,
+                image_url: recipe.image_url,
+              })
+            }
             className="flex items-center gap-1.5 rounded-full bg-[#2f4a38] px-3.5 py-2 text-white transition hover:bg-[#233a2c]"
           >
             <MessageCircle size={15} />

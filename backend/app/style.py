@@ -347,13 +347,23 @@ def restriction_reply(filt: dict, rng: random.Random) -> str:
     )
 
 
-def quick_replies(intent: str, mode: str, picks: list[dict], f: dict) -> list[str]:
+def quick_replies(intent: str, mode: str, picks: list[dict], f: dict, focused_recipe: bool = False) -> list[str]:
     if intent == "pamit":
         return []
     if mode == "content_check":
         return ["Aku tidak boleh makan babi", "Rekomendasikan makanan berkuah", "Resep masakan Indonesia"]
     if mode == "restriction":
         return ["Rekomendasikan makanan pedas", "Carikan resep berkuah", "Resep masakan Indonesia"]
+    if focused_recipe and mode in {"substitute", "modify", "detail"}:
+        if mode == "substitute":
+            return ["Kalau takarannya sama?", "Bahan-bahannya apa saja?", "Cara masaknya gimana?", "Untuk 2 porsi gimana?"]
+        if mode == "modify":
+            return ["Kalau takarannya sama?", "Bahan-bahannya apa saja?", "Cara masaknya gimana?"]
+        return {
+            "tanya_bahan": ["Cara masaknya gimana?", "Untuk 2 porsi gimana?", "Ada bahan yang bisa diganti?"],
+            "tanya_cara_masak": ["Bahan-bahannya apa saja?", "Bisa dimodifikasi lebih ringan?", "Untuk 2 porsi gimana?"],
+            "tanya_takaran": ["Cara masaknya gimana?", "Bahan-bahannya apa saja?", "Untuk 2 porsi gimana?"],
+        }.get(intent, ["Bahan-bahannya apa saja?", "Cara masaknya gimana?"])
     if mode == "search" and picks:
         q = ["Bahan-bahannya apa saja?", "Cara masaknya gimana?"]
         if len(picks) > 1:

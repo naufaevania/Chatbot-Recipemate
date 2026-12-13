@@ -173,6 +173,9 @@ class DietaryRestriction:
     term: str
     category: RestrictionCategory
     raw_phrase: str | None = None
+    # False untuk filter sementara pada satu permintaan ("resep tanpa susu", "cari resep vegetarian").
+    # Hanya pernyataan eksplisit (alergi, tidak boleh makan, "aku vegetarian") yang disimpan di profil sesi.
+    persistent: bool = True
 
 
 @dataclass
@@ -409,6 +412,15 @@ RESTRICTION_CLAUSE_RULES: list[tuple[RestrictionCategory, re.Pattern]] = [
     ),
 ]
 
+TRANSIENT_CLAUSE_RULES: list[tuple[RestrictionCategory, re.Pattern]] = []  # "tanpa/bebas X" tetap dicatat sebagai pantangan sesi (perilaku utama)
+
+# Pernyataan diet pribadi ("aku vegetarian", "saya menjalani diet vegan"): hanya ini yang disimpan permanen di profil sesi.
+PERSONAL_DIET_RE = re.compile(
+    r"\b(?:aku|saya|kami|kita|gue|gw)\s+(?:(?:adalah|menjalani|ikut|sedang|lagi)\s+)?(?:diet\s+)?"
+    r"(?:vegetarian|vegan|halal|pescatarian|pescetarian)\b|\b(?:lagi|sedang)\s+diet\s+(?:vegetarian|vegan|halal|pescatarian)\b",
+    re.IGNORECASE,
+)
+
 CLAUSE_CUT_RE = re.compile(
     r"\b(?:tapi|tetapi|namun|punya|ada\s+di\s+kulkas|carikan|cari|rekomendasikan|rekomendasi|kasih\s+resep|minta\s+resep|"
     r"yang\s+(?:pedas|mudah|cepat|berkuah|goreng|manis|gampang)|untuk\s+hari|supaya|karena|tolong|please|dong|ya\b)\b",
@@ -483,13 +495,32 @@ def extract_dietary_update(text: str, rec) -> DietaryUpdate:
                     seen_terms.add(term)
                     upd.additions.append(DietaryRestriction(term=term, category=cat, raw_phrase=clause.strip()))
 
+    for cat, pat in TRANSIENT_CLAUSE_RULES:
+        for m in pat.finditer(low):
+            clause = m.group("clause")
+            cut = CLAUSE_CUT_RE.search(clause)
+            if cut:
+                clause = clause[: cut.start()]
+            if re.match(r"^\s*(?:terlalu\s+)?(?:pedas|manis|asin|ribet|lama)\b", clause):
+                continue
+            for term in extract_restriction_terms_from_clause(clause, rec):
+                if term not in seen_terms:
+                    seen_terms.add(term)
+                    upd.additions.append(
+                        DietaryRestriction(term=term, category=cat, raw_phrase=clause.strip(), persistent=False)
+                    )
+
+    personal_diet = bool(PERSONAL_DIET_RE.search(low))
     for diet_name, pat in DIET_TRIGGERS.items():
         if pat.search(low):
             if diet_name not in seen_terms:
                 seen_terms.add(diet_name)
-                upd.additions.append(DietaryRestriction(term=diet_name, category="diet", raw_phrase=diet_name))
+                upd.additions.append(
+                    DietaryRestriction(term=diet_name, category="diet", raw_phrase=diet_name, persistent=personal_diet)
+                )
 
-    if upd.additions:
+    # Hanya pernyataan yang disimpan permanen yang dianggap "pembaruan eksplisit" profil pantangan.
+    if any(r.persistent for r in upd.additions):
         upd.is_explicit_update = True
     return upd
 
@@ -575,6 +606,8 @@ def apply_dietary_update(state: dict, upd: DietaryUpdate) -> dict:
         "diet": "diet_profile",
     }
     for r in upd.additions:
+        if not r.persistent:
+            continue
         bucket = state[cat_key[r.category]]
         if r.term not in bucket:
             bucket.append(r.term)

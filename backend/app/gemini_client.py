@@ -4,19 +4,17 @@ import json
 import logging
 import os
 import random
+import re
 import time
 from .config import (
     GEMINI_API_KEY,
-    GEMINI_HISTORY_MAX_CHARS,
-    GEMINI_MAX_CONTEXT_CHARS,
-    GEMINI_MAX_OUTPUT_TOKENS,
     GEMINI_MAX_RETRIES,
     GEMINI_MODEL,
     GEMINI_TEMPERATURE,
     GEMINI_THINKING_LEVEL,
     GEMINI_TIMEOUT_S,
 )
-from .schemas import EntityExtraction, TurnUnderstanding
+from .schemas import EntityExtraction, GeneratedRecipeResponse, TurnUnderstanding
 
 log = logging.getLogger("recipemate.gemini")
 
@@ -58,6 +56,7 @@ Aturan rujukan konteks:
 - Jika menyebut urutan ("yang pertama", "yang kedua", "no 3", "terakhir") -> referensi='resep_ke_n' dan isi nomor_resep (1-based).
 - Jika pengguna mulai topik baru yang berbeda jelas ("ganti ah, pengen masak soto", "resep masakan korea dong") -> is_new_topic=True.
 - Jika pengguna bertanya pengganti bahan ("X diganti Y bisa?"), isi substitute_target=X dan substitute_candidate=Y. Jika hanya "kalau nggak punya mentega?", isi substitute_target="mentega".
+- Jika "Resep aktif saat ini" ada dan pengguna mengajukan pertanyaan lanjutan soal substitusi, takaran, modifikasi, atau detail resep tersebut (mis. "Apakah raspberry bisa diganti strawberry?", "Kalau takarannya sama?", "Bisa pakai loyang lebih kecil?"), TETAP pada resep aktif (referensi='resep_terakhir', is_new_topic=False) dan gunakan intent cari_pengganti_bahan, tanya_takaran, modifikasi_resep, tanya_bahan, atau tanya_cara_masak — JANGAN memilih cari_resep atau rekomendasi_resep kecuali pengguna secara eksplisit meminta rekomendasi resep baru.
 - Jangan memasukkan kata kerja/sifat ("gampang", "pedas", "vegetarian") ke nama_resep atau bahan."""
 
 ANSWER_SYSTEM = """Kamu adalah RecipeMate, asisten kuliner berbasis AI yang cerdas, hangat, praktis, dan berpengetahuan luas — seperti teman yang jago masak sekaligus koki rumahan tepercaya.
@@ -79,115 +78,188 @@ Prinsip KEJUJURAN & ANTI-HALUSINASI (WAJIB):
    - JANGAN pernah merekomendasikan resep di luar daftar yang sudah lolos validasi pada `KONTEKS RESEP DATABASE`, dan JANGAN pernah menyatakan resep berstatus `BELUM TERVERIFIKASI` sebagai 100% pasti aman — wajib sampaikan bahan olahan/saus yang belum terverifikasi agar pengguna mengecek labelnya.
    - Jika tidak ada resep yang lolos validasi pantangan, katakan jujur bahwa belum ditemukan resep yang dapat dipastikan sesuai; jangan memaksakan rekomendasi.
    - Jika pengguna bertanya apakah suatu masakan mengandung bahan tertentu (`PERTANYAAN KANDUNGAN BAHAN`), jawab pertanyaan tersebut secara langsung terlebih dahulu tanpa langsung melempar rekomendasi 3 resep lain.
+   - Untuk alergi serius, ingatkan secara bijak agar pengguna tetap memeriksa label kemasan dan menghindari kontaminasi silang, tanpa pernah menjamin 100% bebas alergen.
 4. Perkiraan preferensi database:
    - Database tidak memiliki kolom tingkat kepedasan atau durasi menit resmi; bila menyaring 'pedas', 'mudah', atau 'cepat' dari database, jelaskan singkat bahwa itu perkiraan berdasarkan bahan cabai serta jumlah bahan dan langkah.
 
 Format jawaban:
 - Gunakan Markdown seperlunya agar mudah dibaca di chat: **tebal** untuk nama resep atau poin penting, daftar bernomor (`1. ...`) untuk langkah memasak, dan daftar poin (`- ...`) untuk bahan atau tips.
-- Saat merekomendasikan 2-3 resep dari database, jelaskan secara singkat dan menarik MENGAPA tiap resep cocok (bahan yang terpakai, bahan utama yang masih perlu disiapkan, atau kesesuaian selera/negara). Jangan menyalin semua langkah resep saat masih tahap rekomendasi."""
+- Saat merekomendasikan 2-3 resep dari database, jelaskan secara singkat dan menarik MENGAPA tiap resep cocok (bahan yang terpakai, bahan utama yang masih perlu disiapkan, atau kesesuaian selera/negara). Jangan menyalin semua langkah resep saat masih tahap rekomendasi.
+- Saat pengguna sedang membahas satu resep aktif (mis. menanyakan pengganti bahan, takaran lanjutan seperti "kalau takarannya sama?", atau modifikasi resep), jawab langsung, ringkas, dan fokus pada resep tersebut. JANGAN mengulang seluruh informasi resep secara berlebihan dan JANGAN memberikan rekomendasi 3 resep baru yang tidak diminta."""
+
+RECIPE_SYSTEM = """Kamu adalah koki rumahan yang menyusun rekomendasi resep praktis dalam bahasa Indonesia.
+Keluarkan hanya JSON sesuai skema. Berikan 1-3 resep realistis, utamakan yang memakai sebanyak mungkin bahan pantry pengguna dan minim bahan tambahan.
+Untuk setiap resep isi nama, deskripsi singkat, estimasi menit (perkiraan wajar), jumlah porsi, daftar bahan dengan takaran dan satuan, langkah memasak berurutan, serta image_url=null.
+Jangan mengklaim bahan yang tidak disebut pengguna sebagai tersedia. Bahan pokok seperti air/minyak/garam pun belum tentu tersedia: cantumkan bila dibutuhkan, biarkan aplikasi menentukan status ketersediaannya.
+Jangan memasukkan bahan yang dilarang alergi/pantangan atau bertentangan dengan diet. Bila bahan terbatas, pilih resep sederhana yang tetap masuk akal dan jelaskan batasannya pada deskripsi.
+Jangan mengarang foto, URL gambar, nutrisi, atau waktu yang presisi. Gunakan takaran sederhana yang masuk akal untuk resep rumahan."""
 
 
-def _is_gemini3_or_newer(model_name: str) -> bool:
-    """Gemini 3.x/4.x mendeprekasi sampling parameter (temperature/top_p/top_k) dan memakai thinking_level."""
-    m = (model_name or "").lower()
-    return any(tok in m for tok in ("gemini-3", "gemini-4"))
+def _error_http_status(err: Exception) -> int | None:
+    for attr in ("code", "status_code"):
+        val = getattr(err, attr, None)
+        if isinstance(val, int) and 100 <= val <= 599:
+            return val
+    m = re.search(r"\b(400|401|403|404|408|429|500|502|503|504)\b", str(err))
+    return int(m.group(1)) if m else None
+
+
+def _redact_secrets(text: str) -> str:
+    if GEMINI_API_KEY:
+        text = text.replace(GEMINI_API_KEY, "[REDACTED]")
+    text = re.sub(r"\bAIza[0-9A-Za-z_-]{20,}\b", "[REDACTED]", text)
+    return re.sub(r"\bAQ\.[0-9A-Za-z._-]{20,}\b", "[REDACTED]", text)
+
+
+def _error_detail_for_log(err: Exception) -> str:
+    """Ambil ringkasan detail error asli dari Google API secara aman tanpa membocorkan kredensial."""
+    raw_msg = getattr(err, "message", None) or str(err)
+    api_status = getattr(err, "status", None)
+    clean = " ".join(_redact_secrets(str(raw_msg)).split())
+    if api_status and str(api_status) not in clean:
+        clean = f"{api_status}: {clean}"
+    return clean[:320]
 
 
 def _sanitize_error(err: Exception) -> tuple[str, str]:
     """Kembalikan (kode_singkat, pesan_ramah_pengguna) tanpa pernah membocorkan API key."""
+    http_status = _error_http_status(err)
     msg = str(err)
     low = msg.lower()
-    if "403" in low or "permission_denied" in low or "permission" in low:
-        return "forbidden", "Akses Gemini API ditolak (HTTP 403). Periksa izin API key atau ketersediaan model di Free Tier."
-    if "api_key" in low or "api key" in low or "401" in low or ("invalid" in low and "key" in low):
-        return "auth_error", "API key Gemini tidak valid atau ditolak (HTTP 401)."
-    if "429" in low or "quota" in low or "rate" in low or "resource_exhausted" in low:
-        return "rate_limit", "Kuota / batas laju Free Tier Gemini API sedang penuh (HTTP 429). Menggunakan mode lokal sementara."
+    if http_status in (401, 403) or "api_key" in low or "api key" in low or "permission" in low or ("invalid" in low and "key" in low):
+        return "auth_error", "API key Gemini tidak valid atau ditolak."
+    if _is_rate_limit_error(err):
+        return "rate_limit", "Layanan AI sedang mencapai batas penggunaan atau kuota Gemini. Coba lagi setelah kuota tersedia."
     if "timeout" in low or "timed out" in low or "deadline" in low:
         return "timeout", "Koneksi ke Gemini API melebihi batas waktu."
-    if "404" in low or ("not found" in low and "model" in low):
+    if http_status == 404 or ("not found" in low and "model" in low):
         return "model_not_found", f"Model Gemini '{GEMINI_MODEL}' tidak tersedia."
-    if any(tok in low for tok in ("500", "502", "503", "504", "unavailable", "connection")):
-        return "transient_error", "Layanan Gemini sedang tidak tersedia atau sibuk (HTTP 503). Menggunakan mode lokal sementara."
+    if http_status == 400 or "invalid_argument" in low:
+        return "invalid_request", f"Permintaan ke model '{GEMINI_MODEL}' ditolak (HTTP 400). Periksa parameter konfigurasi Gemini."
+    if http_status in (500, 502, 503, 504) or any(tok in low for tok in ("unavailable", "connection")):
+        return "transient_error", "Layanan Gemini sedang sibuk atau koneksi terganggu."
     return "api_error", f"Gangguan sementara pada Gemini ({type(err).__name__})."
 
 
-def _is_retryable(err: Exception) -> bool:
-    """Retry terbatas hanya untuk gangguan sementara (503/timeout/rate limit sesaat), JANGAN retry 403/401 atau kuota habis permanen (limit: 0)."""
+def _safe_error(stage: str, err: Exception) -> str:
+    code, _ = _sanitize_error(err)
+    http_status = _error_http_status(err)
+    suffix = f" [HTTP {http_status}]" if http_status else ""
+    return f"{stage} ({code}): {type(err).__name__}{suffix}"
+
+
+def _is_rate_limit_error(err: Exception) -> bool:
+    if _error_http_status(err) == 429:
+        return True
     low = str(err).lower()
-    if any(tok in low for tok in ("401", "403", "404", "permission", "invalid", "api_key", "api key", "limit: 0", "per_day", "daily")):
+    return any(tok in low for tok in ("429", "too many requests", "rate limit", "quota", "resource_exhausted"))
+
+
+def _is_retryable(err: Exception) -> bool:
+    if _is_rate_limit_error(err):
         return False
-    return any(tok in low for tok in ("429", "rate", "resource_exhausted", "500", "502", "503", "504", "unavailable", "timeout", "timed out", "connection", "reset"))
+    http_status = _error_http_status(err)
+    if http_status in (400, 401, 403, 404):
+        return False
+    if http_status in (408, 500, 502, 503, 504):
+        return True
+    low = str(err).lower()
+    return any(tok in low for tok in ("500", "502", "503", "504", "unavailable", "timeout", "timed out", "connection", "reset"))
+
+
+def _is_gemini_3_or_newer(model_name: str) -> bool:
+    low = (model_name or "").lower()
+    return bool(re.search(r"gemini-(?:[3-9]|\d{2,})\b", low))
 
 
 class GeminiService:
     def __init__(self, client=None):
         self.client = client
-        self.model = GEMINI_MODEL
         self.last_error: str | None = None
         self.last_error_reason: str | None = None
+        self.verified = False
         if self.client is None and GEMINI_API_KEY:
             try:
                 from google import genai
                 self.client = genai.Client(api_key=GEMINI_API_KEY, http_options={"timeout": int(GEMINI_TIMEOUT_S * 1000)})
             except Exception as e:  # pragma: no cover
                 code, reason = _sanitize_error(e)
-                self.last_error = f"init ({code}): {type(e).__name__}"
+                self.last_error = _safe_error("init", e)
                 self.last_error_reason = reason
-                log.warning("Gemini init gagal (%s): %s", code, e)
+                log.warning(
+                    "Gemini init gagal [code=%s model=%s http=%s exc=%s]: %s",
+                    code,
+                    GEMINI_MODEL,
+                    _error_http_status(e),
+                    type(e).__name__,
+                    _error_detail_for_log(e),
+                )
         elif self.client is None and not GEMINI_API_KEY:
-            self.last_error_reason = "GEMINI_API_KEY belum dikonfigurasi (berjalan dalam mode offline)."
+            self.last_error_reason = "GEMINI_API_KEY belum dikonfigurasi; chat Gemini online belum tersedia."
 
     @property
     def enabled(self) -> bool:
         return self.client is not None
 
-    def _thinking_cfg(self):
-        """Atur mode berpikir seminimal mungkin agar respons cepat dan hemat kuota token output Free Tier."""
+    @staticmethod
+    def _thinking_cfg():
+        """Konfigurasi thinking sesuai generasi model Gemini (3.x memakai thinking_level; 2.5 memakai thinking_budget)."""
         from google.genai import types
-        if _is_gemini3_or_newer(self.model):
-            lvl = os.getenv("GEMINI_THINKING_LEVEL", GEMINI_THINKING_LEVEL).strip().lower()
-            if not lvl or lvl == "default":
+        if _is_gemini_3_or_newer(GEMINI_MODEL):
+            level = (os.getenv("GEMINI_THINKING_LEVEL", GEMINI_THINKING_LEVEL) or "low").strip().lower()
+            if level in {"", "off", "none"}:
                 return None
+            if level not in {"minimal", "low", "medium", "high"}:
+                level = "low"
             try:
-                return types.ThinkingConfig(thinking_level=lvl)
+                return types.ThinkingConfig(thinking_level=level)
             except Exception:
                 return None
         raw = os.getenv("GEMINI_THINKING_BUDGET", "0")
-        if raw == "" or "flash" not in self.model.lower():
+        if raw == "" or "flash" not in GEMINI_MODEL.lower():
             return None
         try:
             return types.ThinkingConfig(thinking_budget=int(raw))
         except Exception:
             return None
 
-    def _call_once(self, contents, **kw):
+    def _build_config(self, **kw):
         from google.genai import types
-        call_kw = dict(kw)
-        # Gemini 3.5+ mendeprekasi parameter sampling temperature/top_p/top_k -> buang agar sesuai spesifikasi resmi
-        if _is_gemini3_or_newer(self.model):
-            for dep in ("temperature", "top_p", "top_k"):
-                call_kw.pop(dep, None)
+        clean_kw = dict(kw)
+        # Gemini 3.x+ tidak memerlukan / mendeprekasi temperature, top_p, top_k; biarkan default API agar tidak memicu 400
+        if _is_gemini_3_or_newer(GEMINI_MODEL):
+            for deprecated_key in ("temperature", "top_p", "top_k"):
+                clean_kw.pop(deprecated_key, None)
+        # Nonaktifkan Automatic Function Calling (AFC) secara eksplisit saat tidak memakai tool Python
+        if "tools" not in clean_kw and "automatic_function_calling" not in clean_kw:
+            try:
+                clean_kw["automatic_function_calling"] = types.AutomaticFunctionCallingConfig(disable=True)
+            except Exception:
+                pass
         th = self._thinking_cfg()
-        try:
-            cfg = types.GenerateContentConfig(**call_kw, **({"thinking_config": th} if th else {}))
-            return self.client.models.generate_content(model=self.model, contents=contents, config=cfg)
-        except Exception as e:
-            if th and "thinking" in str(e).lower():
-                return self.client.models.generate_content(model=self.model, contents=contents, config=types.GenerateContentConfig(**call_kw))
-            raise
+        if th is not None and "thinking_config" not in clean_kw:
+            clean_kw["thinking_config"] = th
+        return types.GenerateContentConfig(**clean_kw), th
+
+    def _call_once(self, contents, **kw):
+        cfg, _ = self._build_config(**kw)
+        return self.client.models.generate_content(model=GEMINI_MODEL, contents=contents, config=cfg)
 
     def _call(self, contents, **kw):
-        """Panggil Gemini dengan retry terbatas + exponential backoff (maksimal GEMINI_MAX_RETRIES)."""
-        attempts = max(1, min(3, GEMINI_MAX_RETRIES + 1))
+        """Retry gangguan sementara; jangan mengulang 429 tanpa indikasi kuota pulih."""
+        attempts = max(1, GEMINI_MAX_RETRIES + 1)
         last_exc: Exception | None = None
         for i in range(attempts):
             try:
-                return self._call_once(contents, **kw)
+                response = self._call_once(contents, **kw)
+                self.verified = True
+                self.last_error = None
+                self.last_error_reason = None
+                return response
             except Exception as e:
                 last_exc = e
                 if i < attempts - 1 and _is_retryable(e):
-                    delay = min(3.0, (0.7 * (2 ** i)) + random.uniform(0.0, 0.3))
+                    delay = min(4.0, (0.7 * (2 ** i)) + random.uniform(0.0, 0.35))
                     log.info("Gemini retry %d/%d setelah %.2fs (%s)", i + 1, attempts - 1, delay, type(e).__name__)
                     time.sleep(delay)
                     continue
@@ -202,11 +274,25 @@ class GeminiService:
             txt = (m.get("text") or "").strip()
             if not txt:
                 continue
-            if len(txt) > GEMINI_HISTORY_MAX_CHARS:
-                txt = txt[:GEMINI_HISTORY_MAX_CHARS].rstrip() + "..."
             items.append(types.Content(role="user" if m["role"] == "user" else "model", parts=[types.Part.from_text(text=txt)]))
         items.append(types.Content(role="user", parts=[types.Part.from_text(text=user_text)]))
         return items
+
+    def _record_error(self, stage: str, label: str, err: Exception) -> None:
+        code, reason = _sanitize_error(err)
+        self.last_error = _safe_error(stage, err)
+        self.last_error_reason = reason
+        if code in {"auth_error", "model_not_found"}:
+            self.verified = False
+        log.warning(
+            "%s gagal [code=%s model=%s http=%s exc=%s]: %s",
+            label,
+            code,
+            GEMINI_MODEL,
+            _error_http_status(err),
+            type(err).__name__,
+            _error_detail_for_log(err),
+        )
 
     def extract(self, text: str, history: list[dict], countries: list[str], want_intent: bool = False) -> EntityExtraction | None:
         if not self.enabled:
@@ -227,10 +313,7 @@ class GeminiService:
                 return parsed
             return EntityExtraction.model_validate(json.loads(resp.text))
         except Exception as e:
-            code, reason = _sanitize_error(e)
-            self.last_error = f"extract ({code}): {type(e).__name__}: {e}"
-            self.last_error_reason = reason
-            log.warning("Ekstraksi Gemini gagal: %s", e)
+            self._record_error("extract", "Ekstraksi Gemini", e)
             return None
 
     def understand(
@@ -263,10 +346,7 @@ class GeminiService:
             self.last_error_reason = None
             return out
         except Exception as e:
-            code, reason = _sanitize_error(e)
-            self.last_error = f"understand ({code}): {type(e).__name__}: {e}"
-            self.last_error_reason = reason
-            log.warning("Pemahaman Gemini gagal: %s", e)
+            self._record_error("understand", "Pemahaman Gemini", e)
             return None
 
     def answer(self, text: str, history: list[dict], context: str, session_summary: str = "") -> str | None:
@@ -274,10 +354,9 @@ class GeminiService:
             return None
         parts = []
         if session_summary:
-            parts.append(f"MEMORI & PREFERENSI PENGGUNA:\n{session_summary[:1000]}")
+            parts.append(f"MEMORI & PREFERENSI PENGGUNA:\n{session_summary}")
         if context:
-            trimmed_ctx = context if len(context) <= GEMINI_MAX_CONTEXT_CHARS else (context[:GEMINI_MAX_CONTEXT_CHARS].rstrip() + "\n...(ringkasan konteks dibatasi demi efisiensi kuota)")
-            parts.append(f"KONTEKS RETRIEVAL & PENGETAHUAN:\n{trimmed_ctx}")
+            parts.append(f"KONTEKS RETRIEVAL & PENGETAHUAN:\n{context}")
         parts.append(f"PESAN PENGGUNA:\n{text}")
         prompt = "\n\n".join(parts)
         try:
@@ -285,22 +364,75 @@ class GeminiService:
                 self._contents(history, prompt),
                 system_instruction=ANSWER_SYSTEM,
                 temperature=GEMINI_TEMPERATURE,
-                max_output_tokens=GEMINI_MAX_OUTPUT_TOKENS,
+                max_output_tokens=2048,
             )
-            out = (resp.text or "").strip()
+            out = _redact_secrets((resp.text or "").strip())
             if not out:
-                cands = getattr(resp, "candidates", None) or []
-                reason = getattr(cands[0], "finish_reason", None) if cands else None
-                self.last_error = f"answer: respons kosong (finish_reason={reason}, prompt_feedback={getattr(resp, 'prompt_feedback', None)})"
+                self.last_error = "answer (empty_response)"
                 self.last_error_reason = "Gemini mengembalikan respons kosong."
-                log.warning(self.last_error)
+                log.warning("Gemini mengembalikan respons kosong [model=%s]", GEMINI_MODEL)
                 return None
             self.last_error = None
             self.last_error_reason = None
             return out
         except Exception as e:
-            code, reason = _sanitize_error(e)
-            self.last_error = f"answer ({code}): {type(e).__name__}: {e}"
-            self.last_error_reason = reason
-            log.warning("Jawaban Gemini gagal: %s", e)
+            self._record_error("answer", "Jawaban Gemini", e)
+            return None
+
+    def generate_recipes(
+        self,
+        text: str,
+        history: list[dict],
+        pantry: list[str],
+        allergies: list[str],
+        diets: list[str],
+        preferences: list[str],
+        avoid_recipe_names: list[str] | None = None,
+    ) -> GeneratedRecipeResponse | None:
+        """Minta resep terstruktur dari Gemini; ketersediaan bahan dihitung oleh backend."""
+        if not self.enabled:
+            return None
+        prompt = (
+            f"PESAN PENGGUNA:\n{text}\n\n"
+            f"BAHAN YANG DIKONFIRMASI DIMILIKI:\n{', '.join(pantry) or '-'}\n\n"
+            f"ALERGI/PANTANGAN WAJIB DIHINDARI:\n{', '.join(allergies) or '-'}\n\n"
+            f"DIET WAJIB DIIKUTI:\n{', '.join(diets) or '-'}\n\n"
+            f"PREFERENSI:\n{', '.join(preferences) or '-'}\n\n"
+            f"NAMA RESEP YANG HARUS DIHINDARI AGAR TIDAK MENGULANG:\n{', '.join(avoid_recipe_names or []) or '-'}"
+        )
+        try:
+            resp = self._call(
+                self._contents(history[-8:], prompt),
+                system_instruction=RECIPE_SYSTEM,
+                temperature=0.35,
+                max_output_tokens=3072,
+                response_mime_type="application/json",
+                response_schema=GeneratedRecipeResponse,
+            )
+            parsed = getattr(resp, "parsed", None)
+            result = parsed if isinstance(parsed, GeneratedRecipeResponse) else GeneratedRecipeResponse.model_validate(
+                json.loads(resp.text)
+            )
+            result.recipes = [
+                recipe
+                for recipe in result.recipes[:3]
+                if 1 <= len(recipe.ingredients) <= 30 and 2 <= len(recipe.steps) <= 20
+            ]
+            if not result.recipes:
+                raise ValueError("Gemini did not return a usable recipe structure")
+            for recipe in result.recipes:
+                recipe.name = _redact_secrets(recipe.name)
+                recipe.description = _redact_secrets(recipe.description)
+                recipe.steps = [_redact_secrets(step) for step in recipe.steps]
+                for ingredient in recipe.ingredients:
+                    ingredient.name = _redact_secrets(ingredient.name)
+                    ingredient.quantity = _redact_secrets(ingredient.quantity)
+                    ingredient.unit = _redact_secrets(ingredient.unit)
+                    ingredient.available = False
+                recipe.image_url = None
+            self.last_error = None
+            self.last_error_reason = None
+            return result
+        except Exception as e:
+            self._record_error("recommend", "Rekomendasi resep Gemini", e)
             return None

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { api, type HealthInfo, type Msg, type RecipeCardData } from './api'
+import { useEffect, useRef, useState } from 'react'
+import { api, setOwnerToken, type ContextRecipeInfo, type HealthInfo, type Msg } from './api'
 import Sidebar, { type Page } from './components/Sidebar'
 import ChatPage from './components/ChatPage'
 import ExplorePage from './components/ExplorePage'
@@ -21,8 +21,10 @@ export default function App() {
   const [messages, setMessages] = useState<Msg[]>([intro])
   const [thinking, setThinking] = useState(false)
   const [sessionId, setSessionId] = useState<string | null>(() => localStorage.getItem(SESSION_KEY))
-  const [focus, setFocus] = useState<{ id: number; name: string } | null>(null)
+  const [focus, setFocus] = useState<ContextRecipeInfo | null>(null)
   const [health, setHealth] = useState<HealthInfo | null>(null)
+  const focusBubblePending = useRef(false)
+  const clearFocusPending = useRef(false)
 
   const refreshHealth = () => {
     api.health().then(setHealth).catch(() => {})
@@ -31,20 +33,34 @@ export default function App() {
   const resume = async (id: string) => {
     try {
       const s = await api.session(id)
-      setMessages(
-        s.messages.map((m) => ({
-          role: m.role,
-          text: m.text,
-          picks: m.picks?.length ? m.picks : undefined,
-          quick: m.quick_replies?.length ? m.quick_replies : undefined,
-          usedGemini: m.used_gemini,
-          answerBy: m.answer_by,
-          fallbackReason: m.fallback_reason,
-        })),
-      )
+      const restored: Msg[] = s.messages.map((m) => ({
+        role: m.role,
+        text: m.text,
+        contextRecipe: m.context_recipe ?? undefined,
+        picks: m.picks?.length ? m.picks : undefined,
+        quick: m.quick_replies?.length ? m.quick_replies : undefined,
+        usedGemini: m.used_gemini,
+        answerBy: m.answer_by,
+        fallbackReason: m.fallback_reason,
+        generatedRecipes: m.generated_recipes?.length ? m.generated_recipes : undefined,
+      }))
+      setMessages(restored)
       setSessionId(id)
       localStorage.setItem(SESSION_KEY, id)
-      setFocus(s.focus_recipe ? { id: s.focus_recipe.id, name: s.focus_recipe.name } : null)
+      focusBubblePending.current = false
+      clearFocusPending.current = false
+      const explicit = s.explicit_focus_recipe
+      setFocus(
+        explicit
+          ? {
+              id: explicit.id,
+              name: explicit.name,
+              emoji: explicit.emoji,
+              hue: explicit.hue,
+              image_url: explicit.image_url,
+            }
+          : null,
+      )
       setPage('home')
     } catch {
       localStorage.removeItem(SESSION_KEY)
@@ -62,6 +78,8 @@ export default function App() {
     localStorage.removeItem(SESSION_KEY)
     setMessages([intro])
     setFocus(null)
+    focusBubblePending.current = false
+    clearFocusPending.current = false
   }
 
   const newChat = () => {
@@ -69,15 +87,25 @@ export default function App() {
     setPage('home')
   }
 
+  const dismissFocus = () => {
+    setFocus(null)
+    focusBubblePending.current = false
+    clearFocusPending.current = true
+  }
+
   const send = async (text: string) => {
     setPage('home')
-    setMessages((m) => [...m, { role: 'user', text }])
+    const attachedContext = focus && focusBubblePending.current ? focus : undefined
+    focusBubblePending.current = false
+    setMessages((m) => [...m, { role: 'user', text, ...(attachedContext ? { contextRecipe: attachedContext } : {}) }])
     setThinking(true)
     const focusId = focus?.id ?? null
-    setFocus(null)
+    const shouldClearFocus = !focusId && clearFocusPending.current
+    clearFocusPending.current = false
     try {
-      const [r] = await Promise.all([api.chat(text, sessionId, focusId), sleep(MIN_THINK_MS)])
+      const [r] = await Promise.all([api.chat(text, sessionId, focusId, shouldClearFocus), sleep(MIN_THINK_MS)])
       setSessionId(r.session_id)
+      setOwnerToken(r.owner_token)
       localStorage.setItem(SESSION_KEY, r.session_id)
       setMessages((m) => [
         ...m,
@@ -90,18 +118,22 @@ export default function App() {
           usedGemini: r.used_gemini,
           answerBy: r.answer_by,
           fallbackReason: r.fallback_reason,
+          generatedRecipes: r.generated_recipes?.length ? r.generated_recipes : undefined,
         },
       ])
       refreshHealth()
     } catch (err) {
       const detail = err instanceof Error ? err.message : 'Gagal terhubung'
+      const rateLimited = /kuota|batas laju|batas penggunaan/i.test(detail)
       setMessages((m) => [
         ...m,
         {
           role: 'ai',
           error: true,
           retryText: text,
-          text: `Maaf, permintaan gagal diproses (${detail}). Pastikan server backend berjalan lalu coba kirim ulang pesanmu.`,
+          text: rateLimited
+            ? `Layanan AI sedang mencapai batas penggunaan: ${detail} Tunggu hingga kuota tersedia, lalu coba lagi.`
+            : `Maaf, permintaan gagal diproses (${detail}). Pastikan server backend berjalan lalu coba kirim ulang pesanmu.`,
         },
       ])
     } finally {
@@ -127,9 +159,11 @@ export default function App() {
             usedGemini: r.used_gemini,
             answerBy: r.answer_by,
             fallbackReason: r.fallback_reason,
+            generatedRecipes: r.generated_recipes?.length ? r.generated_recipes : undefined,
           },
         ]
       })
+      setOwnerToken(r.owner_token)
       refreshHealth()
     } catch (err) {
       const detail = err instanceof Error ? err.message : 'Gagal membuat ulang'
@@ -153,8 +187,10 @@ export default function App() {
     setRecipeId(id)
     setPage('detail')
   }
-  const askAbout = (r: Pick<RecipeCardData, 'id' | 'name'>) => {
-    setFocus({ id: r.id, name: r.name })
+  const askAbout = (r: ContextRecipeInfo) => {
+    clearFocusPending.current = false
+    focusBubblePending.current = focus?.id !== r.id || !messages.some((m) => m.contextRecipe?.id === r.id)
+    setFocus(r)
     setPage('home')
   }
   const navPage: Page = page === 'detail' ? from : page
@@ -173,7 +209,7 @@ export default function App() {
             open={open}
             onAnimated={doneAnimating}
             focus={focus}
-            clearFocus={() => setFocus(null)}
+            clearFocus={dismissFocus}
             health={health}
           />
         )}
