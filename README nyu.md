@@ -1,4 +1,4 @@
-# 🍳 RecipeMate
+# RecipeMate
 
 **Chatbot rekomendasi resep berbahasa Indonesia yang menggabungkan Machine Learning, Information Retrieval, aturan, dan Generative AI.**
 
