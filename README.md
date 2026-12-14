@@ -1,107 +1,397 @@
-# RecipeMate (Tahap 5, 6, 7)
+# RecipeMate
 
-Chatbot rekomendasi resep: React + Vite + Tailwind (UI kamu) dan FastAPI (backend).
+**Chatbot rekomendasi resep berbahasa Indonesia yang menggabungkan Machine Learning, Information Retrieval, aturan, dan Generative AI.**
 
-## Alur satu pesan
-1. **Intent classification (Tahap 4):** `IntentClassifier` (`TF-IDF word+char + LinearSVC C=1.0`) membaca `intent_model.joblib`, `intent_labels.joblib`, dan `intent_model_config.json` dengan preprocessing identik saat training.
-2. **Entity extraction (Tahap 5):** Gemini `TurnUnderstanding` (JSON terstruktur) + pengaman & fallback `RuleExtractor` divalidasi ke kosakata bahan Tahap 2.
-3. **Retrieval & Rekomendasi (Tahap 3 & 6):** Mesin rekomendasi Tahap 3 (`credit` hierarki searah `variant`/`derived`, `SUBSTITUTABLE_FAMILIES`, TF-IDF cosine kueri `[u]*2`, bobot `alpha=0.7` dan `beta=0.25`, serta `ALLERGEN_GROUPS` + pengecualian aman), pencarian nama masakan, filter negara/diet/preferensi, substitusi bahan, modifikasi resep, dan pengetahuan kuliner.
-4. **Generasi jawaban (Tahap 7):** Konteks retrieval + memori sesi dikirim ke Google Gemini API. Tanpa API key, jawaban disusun oleh fallback style engine yang terstruktur dari hasil retrieval.
-5. **Memori percakapan (SQLite):** Riwayat pesan, resep aktif, daftar rekomendasi terakhir, alergi persisten, dan preferensi sesi.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?logo=scikitlearn&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google-Gemini%20API-4285F4?logo=google&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-memory-003B57?logo=sqlite&logoColor=white)
 
-## Menjalankan di Windows (VS Code PowerShell)
-Backend:
+## Tentang RecipeMate
+
+RecipeMate membantu pengguna menemukan masakan dari bahan yang tersedia, menjelajahi 1.000 resep dari 31 negara, dan bertanya lanjutan seputar resep, substitusi bahan, serta teknik memasak.
+
+Daftar rekomendasi berasal dari database resep lokal. Gemini digunakan untuk memahami percakapan dan menyusun jawaban. Jika Gemini tidak tersedia, aplikasi tetap berjalan dengan aturan, model lokal, dan jawaban templat.
+
+## Fitur Utama
+
+| Fitur | Keterangan |
+|---|---|
+| Rekomendasi dari bahan | Peringkat resep berdasarkan kecocokan bahan dan kemiripan TF-IDF |
+| Pencarian resep | Berdasarkan nama masakan di chat, atau nama dan bahan di halaman jelajah |
+| Filter negara | Filter asal masakan di halaman jelajah dan melalui chat |
+| Alergi, pantangan, dan diet | Alergi, bahan yang dihindari, serta diet vegetarian, vegan, halal, dan pescatarian (berbasis aturan) |
+| Preferensi masakan | Pedas, tidak pedas, mudah, cepat, berkuah, goreng, dan manis (perkiraan) |
+| Cek kandungan bahan | Menjawab pertanyaan seperti apakah suatu masakan mengandung bahan tertentu |
+| Substitusi bahan | Kandidat pengganti dari data bahan dan daftar yang disusun manual |
+| Modifikasi resep | Penyesuaian porsi atau rasa. Penjelasan paling lengkap tersedia saat Gemini aktif |
+| Percakapan kontekstual | Memahami rujukan seperti "yang kedua" atau "resep itu" |
+| Jelajah dan detail resep | Daftar resep, bahan, takaran, langkah memasak, dan tombol salin |
+| Favorit | Disimpan di `localStorage` browser |
+| Riwayat chat | Sesi dapat dilanjutkan atau dihapus, disimpan di SQLite |
+| Salin dan buat ulang | Menyalin jawaban atau meminta jawaban baru |
+| Gambar resep | Foto per resep dengan kredit sumber (belum diverifikasi) |
+| Resep buatan Gemini (opsional) | Aktif hanya jika `RECIPEMATE_GENERATE_PANTRY_RECIPES=true` |
+
+## Tampilan Aplikasi
+
+Screenshot belum tersedia di repository. Simpan screenshot asli di folder `docs/screenshots/` dengan nama berikut.
+
+| Halaman | Nama berkas |
+|---|---|
+| Beranda (chat) | `docs/screenshots/chat.png` |
+| Jelajah Resep | `docs/screenshots/explore.png` |
+| Detail Resep | `docs/screenshots/detail.png` |
+| Favorit | `docs/screenshots/favorites.png` |
+| Riwayat Chat | `docs/screenshots/history.png` |
+
+<!-- Setelah berkas tersedia, hapus tanda komentar ini.
+![Chat RecipeMate](docs/screenshots/chat.png)
+![Jelajah Resep](docs/screenshots/explore.png)
+![Detail Resep](docs/screenshots/detail.png)
+-->
+
+## Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React |
+| Backend | Python, FastAPI, Uvicorn, Pydantic |
+| Machine Learning dan retrieval | scikit-learn, NumPy, SciPy, pandas, joblib |
+| Generative AI | Google Gemini API (`google-genai`) |
+| Penyimpanan | SQLite, CSV, JSON |
+| Pengujian | pytest |
+| Container | Docker, Docker Compose, Nginx |
+
+## Arsitektur AI dan Machine Learning
+
+RecipeMate bukan sepenuhnya Machine Learning dan bukan sepenuhnya Generative AI. Setiap komponen memiliki tugas tersendiri.
+
+| Komponen | Pendekatan | Tugas |
+|---|---|---|
+| Klasifikasi intent | Machine Learning | Mengenali maksud pesan dengan TF-IDF dan LinearSVC |
+| Pemahaman percakapan | Gemini, dengan cadangan aturan | Membaca intent, entitas, dan rujukan konteks |
+| Ekstraksi entitas cadangan | Aturan | Kamus, sinonim, regex, dan koreksi salah ketik |
+| Rekomendasi resep | Information Retrieval | Pencocokan bahan dan cosine similarity TF-IDF |
+| Validasi pantangan | Aturan | Memeriksa bahan resep sebelum ditampilkan |
+| Penyusunan jawaban | Gemini atau templat | Menulis jawaban dari hasil retrieval dan memori |
+| Memori percakapan | SQLite | Menyimpan pesan, resep aktif, dan preferensi sesi |
+
+### 1. Klasifikasi Intent
+
+- **Fitur:** gabungan TF-IDF kata (n-gram 1 sampai 2) dan TF-IDF karakter `char_wb` (n-gram 2 sampai 5) dengan `sublinear_tf`.
+- **Model:** `LinearSVC(C=1.0)` dengan 13 label intent.
+- **Preprocessing:** huruf kecil, angka menjadi `<num>`, penghapusan tanda baca, dan normalisasi slang.
+- **Ambang keyakinan:** skor di bawah `-0.3` diberi label `tidak_yakin`.
+- **Kompatibilitas:** jika model tersimpan tidak dapat dimuat dengan versi scikit-learn yang terpasang, model dilatih ulang dari data CSV saat server dijalankan.
+
+Saat Gemini aktif, intent dari Gemini diutamakan dan kemudian dikoreksi oleh sejumlah aturan. Model SVM menjadi penentu utama pada mode tanpa Gemini.
+
+### 2. Ekstraksi Entitas
+
+Ekstraksi entitas **tidak menggunakan model ML yang dilatih sendiri**. Gemini menghasilkan JSON terstruktur, lalu nama bahan dinormalisasi ke kosakata dataset. `RuleExtractor` berperan sebagai pengaman dan cadangan. Entitas yang dikenali meliputi bahan, jumlah, satuan, bahan yang dikecualikan, nama resep, negara, diet, preferensi, dan rujukan resep.
+
+### 3. Rekomendasi Resep
+
+```text
+kecocokan = (1 - 0,25) × cakupan_bahan_pengguna + 0,25 × cakupan_resep
+skor      = 0,7 × kecocokan + 0,3 × cosine_similarity_TF-IDF
+```
+
+- Bahan utama berbobot 1,0 dan bahan tambahan 0,3 pada cakupan resep.
+- Varian bahan diberi kredit sebagian, misalnya antara `ayam` dan `dada ayam`.
+- Air dan es batu dianggap selalu tersedia.
+- Pantangan, diet, negara, dan preferensi diterapkan sebagai filter.
+
+Permintaan berdasarkan nama masakan, negara, atau acak memakai jalur pencarian dan filter, tidak selalu memakai rumus di atas.
+
+### 4. Generative AI
+
+Gemini (default `gemini-3.5-flash`) digunakan untuk memahami pesan dengan ringkasan sesi dan riwayat, serta menyusun jawaban dari konteks retrieval. Instruksi sistem meminta Gemini tidak mengarang data resep, tetapi hal tersebut tidak menjamin jawaban selalu bebas kesalahan.
+
+## Alur Sistem
+
+Diagram berikut menggambarkan alur utama. Sapaan, persetujuan singkat, dan topik di luar memasak memiliki jalur yang lebih pendek.
+
+```mermaid
+flowchart TD
+    U[Pengguna] --> FE[Frontend React]
+    FE -->|POST /api/chat| API[FastAPI]
+    API --> MEM[(SQLite: riwayat dan state sesi)]
+    MEM --> ML[Intent: TF-IDF dan LinearSVC]
+    ML --> Q{Pertanyaan kandungan bahan?}
+    Q -->|Ya| CHK[Pemeriksaan bahan resep]
+    Q -->|Tidak| G{Gemini tersedia?}
+    G -->|Ya| NLU[Pemahaman kontekstual Gemini]
+    G -->|Tidak atau gagal| RULE[RuleExtractor dan aturan intent]
+    NLU --> RET[Retrieval: resep, detail, substitusi, pengetahuan kuliner]
+    RULE --> RET
+    DB[(Dataset resep dan matriks TF-IDF)] --> RET
+    DB --> CHK
+    RET --> VAL[Validasi alergi, pantangan, dan diet]
+    VAL --> A{Gemini berhasil?}
+    CHK --> A
+    A -->|Ya| GEN[Jawaban Gemini]
+    A -->|Tidak| TPL[Jawaban templat]
+    GEN --> SAVE[Simpan ke SQLite]
+    TPL --> SAVE
+    SAVE --> FE
+```
+
+Jika `RECIPEMATE_ONLINE_MODE_REQUIRED=true`, jawaban templat tidak dipakai dan API mengembalikan HTTP 503 saat Gemini gagal.
+
+### Tahapan Pengembangan
+
+| Tahap | Cakupan | Wujud di repository |
+|---|---|---|
+| 2 | Penyiapan data resep dan bahan | `backend/data/*.csv`, `recipe_slots.json` |
+| 3 | Sistem rekomendasi | `recommender.py`, `tfidf_artifacts.joblib` |
+| 4 | Klasifikasi intent | `intent.py`, `intent_*.csv`, `intent_model.joblib` |
+| 5 | Ekstraksi entitas | `extractor.py`, `schemas.py` |
+| 6 | Retrieval dan memori percakapan | `rag.py`, `memory.py` |
+| 7 | API, integrasi Gemini, dan antarmuka | `main.py`, `gemini_client.py`, `frontend/` |
+| 8 | Pengujian dan evaluasi | `tests/`, `scripts/`, `evaluasi/` |
+
+## Dataset dan Model
+
+| Data | Jumlah |
+|---|---|
+| Resep | 1.000 |
+| Negara asal | 31 |
+| Resep per kawasan | Asia 456, Eropa 349, Amerika 171, Afrika 24 |
+| Entri kosakata bahan | 1.367 |
+| Baris bahan resep | 11.677 |
+| Data intent latih, validasi, uji | 3.640, 780, 780 |
+| Berkas foto resep | 1.000 |
+
+| Artefak di `backend/data/` | Fungsi |
+|---|---|
+| `intent_model.joblib`, `intent_labels.joblib` | Model dan label intent |
+| `intent_model_config.json` | Konfigurasi klasifikasi intent |
+| `tfidf_artifacts.joblib` | Vectorizer dan matriks TF-IDF resep |
+| `model_config.json` | Bobot rekomendasi |
+| `substitusi_umum.json` | Pengetahuan substitusi yang ditulis manual |
+| `image_index.json`, `image_manifest.csv` | Indeks, sumber, lisensi, dan kredit foto |
+
+Notebook pelatihan dan penyiapan data Tahap 2 sampai 4 tidak disertakan dalam repository.
+
+### Sumber dan Lisensi Foto
+
+Foto berasal dari beberapa sumber, antara lain Wikimedia Commons, TheMealDB, Wikipedia, pencarian gambar, dan situs resep pihak ketiga. **Seluruh foto masih berstatus belum diverifikasi** dan sebagian mungkin tidak sesuai dengan hidangannya.
+
+Menurut `image_manifest.csv`, terdapat 25 foto berkelas `HAK_CIPTA_SITUS`, 52 `UNVERIFIED`, dan 7 `UNKNOWN`. Foto tersebut perlu diperiksa atau diganti sebelum project digunakan secara publik.
+
+## Struktur Project
+
+```text
+Chatbot-Recipemate/
+├── backend/
+│   ├── app/                  # API, orkestrasi chat, ML, retrieval, Gemini
+│   ├── data/                 # Dataset, model, dan foto resep
+│   ├── entity_extraction/    # Skema, contoh, dan metrik ekstraksi entitas
+│   ├── retrieval_rag/        # Hasil uji percakapan
+│   ├── evaluasi/             # Bank pertanyaan dan laporan pengujian
+│   ├── scripts/              # Skrip evaluasi dan indeks gambar
+│   ├── tests/                # Pengujian pytest
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── requirements.lock.txt
+├── frontend/
+│   ├── src/                  # Komponen dan klien API
+│   ├── Dockerfile
+│   ├── package.json
+│   └── vite.config.ts
+├── docs/
+└── docker-compose.yml
+```
+
+## Instalasi di Windows (VS Code dan PowerShell)
+
+### Prasyarat
+
+- Git
+- Python 3.12 (disarankan, sesuai `requirements.lock.txt` dan Dockerfile)
+- Node.js `^20.19.0` atau `>=22.12.0`
+- API key Gemini (opsional), dapat dibuat di [Google AI Studio](https://aistudio.google.com/apikey)
+
+### Clone Repository
+
+Ukuran repository cukup besar karena memuat foto resep.
+
+```powershell
+git clone https://github.com/naufaevania/Chatbot-Recipemate.git
+cd Chatbot-Recipemate
+code .
+```
+
+### Terminal 1: Backend
+
 ```powershell
 cd backend
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-# (Opsional) isi GEMINI_API_KEY di backend\.env untuk mengaktifkan Gemini API
+python -m pip install --upgrade pip
+pip install -r requirements.lock.txt
+Copy-Item .env.example .env
+```
+
+Jika PowerShell menolak aktivasi virtual environment, jalankan perintah ini lalu aktifkan kembali.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Isi `GEMINI_API_KEY` di `backend/.env` bila ingin mengaktifkan Gemini, lalu jalankan server.
+
+```powershell
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-Frontend (terminal lain):
+- API: http://localhost:8000
+- Dokumentasi interaktif: http://localhost:8000/docs
+- Status layanan: http://localhost:8000/api/health
+
+Untuk versi Python yang lebih baru, gunakan `requirements.txt`. Jalur tersebut belum diuji pada audit ini.
+
+### Terminal 2: Frontend
+
 ```powershell
 cd frontend
-npm run dev       # atau: pnpm dev -> http://localhost:5173 (/api diteruskan ke port 8000)
+npm ci
+npm run dev
 ```
 
-Cek `GET /api/health`: `gemini_enabled` harus `true` bila API key terbaca, `gemini_verified` menjadi `true` setelah satu panggilan sukses, dan `gemini_last_error` menunjukkan galat bila ada.
+Buka http://localhost:5173. Permintaan `/api` diteruskan oleh Vite ke `http://127.0.0.1:8000`.
 
-## Endpoint
-`POST /api/chat {message, session_id?, focus_recipe_id?}` | `POST /api/chat/regenerate {session_id}` | `GET /api/recipes?q=&country=&page=` | `GET /api/recipes/{id}` | `GET /api/images/{berkas}` | `GET /api/countries` | `GET /api/sessions` | `GET /api/sessions/{id}` | `DELETE /api/sessions/{id}` | `GET /api/health` | `GET /api/gemini-test`
+## Environment Variables
 
-## Gambar resep (versi belum diverifikasi)
-Setiap resep dapat memiliki satu foto. Gambar dicari lewat **id resep dataset** (`recipe_key`), dan berkasnya diberi nama `{id_resep}_{nama}_{asal}.jpg`, mis. `692_arroz-imperial-con-pollo_amerika-latin.jpg`.
+Backend membaca konfigurasi dari `backend/.env`.
 
-| Berkas | Fungsi |
-|---|---|
-| `backend/data/images/` | 947 foto (53 resep belum punya foto: lihat `resep_tanpa_gambar.csv` pada zip gambar) |
-| `backend/data/image_index.json` | indeks `id_resep -> berkas, kredit, sumber, verified` (dibaca saat server start) |
-| `backend/data/image_manifest.csv` | sumber, skor pencarian, kelas lisensi, dan kredit tiap gambar |
-| `backend/data/image_attribution.csv` | pembuat, lisensi, dan URL halaman sumber |
-| `backend/app/images.py` | `ImageStore`: mengisi `image_url`, `image_credit`, `image_source_url`, `image_verified` pada setiap kartu resep |
-| `frontend/src/components/RecipeImage.tsx` | menampilkan foto; bila tidak ada atau gagal dimuat, kembali ke gradien + emoji |
-
-- API: setiap kartu resep (`/api/recipes`, `/api/recipes/{id}`, `picks` dan `focus_recipe` pada `/api/chat`) membawa `image_url` (mis. `/api/images/692_...jpg`), `image_credit`, `image_source_url`, dan `image_verified`. Gambar disajikan dengan cache browser 1 hari. `/api/health` melaporkan `n_images`.
-- **Semua gambar saat ini `verified: false`.** Halaman detail menampilkan kredit, tautan sumber, dan catatan "Foto belum diverifikasi". Beberapa gambar memang tidak persis sama dengan hidangannya (otomatis dari pencarian nama), jadi periksa sebelum rilis.
-- Setelah memeriksa gambar:
-  ```powershell
-  cd backend
-  python -m scripts.build_image_index --verify 692 684 4   # tandai terverifikasi (status tidak direset saat indeks dibangun ulang)
-  python -m scripts.build_image_index --unverify 4         # kembalikan
-  ```
-  Untuk mengganti gambar: taruh berkas baru di `data/images/` (nama `{id}_{nama}_{asal}.jpg`), ubah kolom `file`/`kredit`/`url_sumber` pada `data/image_manifest.csv`, lalu jalankan `python -m scripts.build_image_index`.
-- Variabel lingkungan opsional: `RECIPEMATE_IMAGES_DIR`, `RECIPEMATE_IMAGE_INDEX`. Bila API berada di domain lain, set `VITE_API_URL` agar URL gambar mengikutinya.
-- **Lisensi:** gambar berasal dari Wikimedia Commons/Wikipedia (CC BY, CC BY-SA, CC0, dsb.) dan TheMealDB. Kredit wajib tetap tampil di halaman detail; untuk gambar TheMealDB berlaku syarat mereka (kunci gratis hanya untuk pengembangan/edukasi). Periksa kolom `kelas_lisensi` pada `image_manifest.csv` (`UNKNOWN` perlu dicek manual) sebelum dipublikasikan.
-
-## Keamanan sesi
-- API chat/sesi (`/api/chat`, `/api/chat/regenerate`, `/api/sessions*`) secara bawaan **hanya menerima klien localhost**. Set `RECIPEMATE_ALLOW_REMOTE_SESSIONS=true` hanya untuk demo yang diakses dari luar (sudah diset di `docker-compose.yml`).
-- Setiap percakapan baru mendapat `owner_token` acak yang disimpan frontend di `localStorage` dan dikirim sebagai header `X-RecipeMate-Owner`. Membuka, melanjutkan, membuat ulang, dan menghapus sesi memerlukan token itu. Ini hanya kepemilikan sesi anonim untuk demo, **bukan** pengganti login.
-- Error dari Gemini ditampilkan sebagai kategori yang sudah disanitasi, API key tidak pernah dikembalikan oleh `/api/health` maupun `/api/gemini-test`.
-- Sesi di `recipemate.db` yang dibuat sebelum fitur ini tidak punya pemilik sehingga tidak muncul di daftar riwayat; hapus `recipemate.db` untuk memulai bersih (file dibuat ulang otomatis).
-
-## Variabel lingkungan
-| Variabel | Fungsi | Default |
+| Variabel | Default | Fungsi |
 |---|---|---|
-| `GEMINI_API_KEY` | Kredensial Gemini (hanya di server) | kosong = mode offline |
-| `GEMINI_MODEL` | Nama model | `gemini-2.5-flash` |
-| `RECIPEMATE_ONLINE_MODE_REQUIRED` | Wajib dijawab Gemini; gagal -> HTTP 503, tanpa templat | `false` |
-| `RECIPEMATE_GENERATE_PANTRY_RECIPES` | "Aku punya X, Y" dijawab resep buatan Gemini (kartu bahan hijau/merah, tanpa foto) | `false` (memakai resep database + foto) |
-| `RECIPEMATE_ALLOW_REMOTE_SESSIONS` | Izinkan API sesi dari non-localhost | `false` |
-| `GEMINI_TIMEOUT_S`, `GEMINI_MAX_RETRIES`, `GEMINI_TEMPERATURE`, `GEMINI_THINKING_BUDGET` | Pengaturan panggilan Gemini; error 429 tidak di-retry buta | 25 / 2 / 0.45 / 0 |
-| `MEMORY_TURNS`, `TOP_K`, `INTENT_THRESHOLD` | Memori percakapan, jumlah rekomendasi, ambang intent | 8 / 3 / -0.3 |
-| `CORS_ORIGINS` | Origin browser yang diizinkan | localhost:5173 dkk. |
-| `RECIPEMATE_DB`, `RECIPEMATE_DATA_DIR`, `RECIPEMATE_IMAGES_DIR`, `RECIPEMATE_IMAGE_INDEX` | Lokasi database, data, dan gambar | lihat `config.py` |
+| `GEMINI_API_KEY` | kosong | Kredensial Gemini. Kosong berarti mode tanpa Gemini |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Model Gemini |
+| `GEMINI_THINKING_LEVEL` | `low` | Tingkat penalaran untuk Gemini 3 ke atas |
+| `GEMINI_THINKING_BUDGET` | `0` | Untuk model Flash sebelum Gemini 3 |
+| `GEMINI_TEMPERATURE` | `0.45` | Diabaikan untuk Gemini 3 ke atas |
+| `GEMINI_TIMEOUT_S` | `25` | Batas waktu permintaan (detik) |
+| `GEMINI_MAX_RETRIES` | `2` | Percobaan ulang untuk gangguan sementara |
+| `MEMORY_TURNS` | `8` | Jumlah giliran sebagai memori (`.env.example` mengisi `6`) |
+| `TOP_K` | `3` | Jumlah rekomendasi |
+| `INTENT_THRESHOLD` | `-0.3` | Ambang intent cadangan. Nilai di `intent_model_config.json` diutamakan |
+| `CORS_ORIGINS` | localhost port 5173 dan 8443 | Origin yang diizinkan |
+| `RECIPEMATE_ONLINE_MODE_REQUIRED` | `false` | Mewajibkan jawaban Gemini |
+| `RECIPEMATE_GENERATE_PANTRY_RECIPES` | `false` | Mengaktifkan resep buatan Gemini |
+| `RECIPEMATE_ALLOW_REMOTE_SESSIONS` | `false` | Mengizinkan API sesi dari luar localhost |
+| `RECIPEMATE_DB` | `backend/recipemate.db` | Lokasi database sesi |
+| `RECIPEMATE_DATA_DIR` | `backend/data` | Lokasi dataset dan model |
+| `RECIPEMATE_IMAGES_DIR` | `<data>/images` | Lokasi foto |
+| `RECIPEMATE_IMAGE_INDEX` | `<data>/image_index.json` | Lokasi indeks foto |
 
-## Docker
-```powershell
-$env:GEMINI_API_KEY = "kunci-server-anda"
-$env:CORS_ORIGINS = "http://localhost:5173"
-docker compose up --build -d      # backend :8000, frontend :5173
+Frontend menggunakan `VITE_API_URL` (kosong untuk proxy lokal). Proxy Vite dapat diubah melalui `VITE_API_PROXY`.
+
+## Dokumentasi API
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| `POST` | `/api/chat` | Mengirim pesan |
+| `POST` | `/api/chat/regenerate` | Membuat ulang jawaban terakhir |
+| `GET` | `/api/recipes?q=&country=&page=&size=` | Daftar dan pencarian resep (`size` maksimal 60) |
+| `GET` | `/api/recipes/{id}` | Detail resep |
+| `GET` | `/api/countries` | Daftar negara |
+| `GET` | `/api/images/{berkas}` | Foto resep |
+| `GET` | `/api/sessions` | Daftar sesi |
+| `GET` | `/api/sessions/{id}` | Isi sesi |
+| `DELETE` | `/api/sessions/{id}` | Menghapus sesi |
+| `GET` | `/api/health` | Status layanan |
+| `GET` | `/api/gemini-test` | Diagnosis koneksi Gemini |
+
+Contoh isi permintaan `POST /api/chat`:
+
+```json
+{
+  "message": "Aku punya telur dan tahu",
+  "session_id": null,
+  "focus_recipe_id": null,
+  "clear_focus": false
+}
 ```
-Folder `backend/data/images/` ikut ter-build ke image backend. Basis data SQLite disimpan di volume `recipemate-db`. Image backend memakai `backend/requirements.lock.txt` (versi dipin agar cocok dengan model scikit-learn 1.6.1); untuk pengembangan lokal pakai `requirements.txt` (versi longgar, mendukung Python 3.14; model intent dilatih ulang otomatis bila versi scikit-learn berbeda).
 
-## Audit
-Audit sebelum penggabungan: `docs/FINAL_AUDIT_REPORT.md` dan `backend/evaluasi/laporan_audit.md` (dari Recipe-Mate-main).
+Respons memuat `session_id` dan `owner_token`. Untuk melanjutkan, membaca, atau menghapus sesi, kirim token tersebut melalui header `X-RecipeMate-Owner`.
 
-## Skrip uji & evaluasi (Tahap 2–8)
+## Pengujian dan Evaluasi
+
+### Menjalankan Pengujian
+
+Jalankan dari folder `backend` dengan virtual environment aktif.
+
 ```powershell
-python -m pytest tests -v                      # uji integrasi Tahap 2-8 + gambar + keamanan sesi (tes live Gemini bersifat opsional: RECIPEMATE_RUN_LIVE_GEMINI=1)
-python -m scripts.tahap5_entity_extraction     # menulis ke backend/entity_extraction/
-python -m scripts.tahap6_rag_conversation      # menulis ke backend/retrieval_rag/
-python -m scripts.tahap8_run_tests             # menulis ke backend/evaluasi/
+python -m pytest tests -v
+python -m scripts.tahap5_entity_extraction
+python -m scripts.tahap6_rag_conversation
+python -m scripts.tahap8_run_tests
 ```
-Jika `GEMINI_API_KEY` diisi di `backend/.env`, skrip otomatis memakai Gemini (dengan jeda `TEST_DELAY=6` detik per pertanyaan pada Tahap 8 untuk menghindari batas kuota).
 
-## Laporan Audit & Perbaikan
-Lihat rincian audit, perubahan kode, pemetaan Tahap 2–8, diagram alur kerja, dan hasil pengujian di [`LAPORAN_PERBAIKAN_RECIPMATE.md`](LAPORAN_PERBAIKAN_RECIPMATE.md).
+Ketiga skrip evaluasi **menimpa berkas hasil** di `entity_extraction/`, `retrieval_rag/`, dan `evaluasi/`. Jika API key terisi, skrip akan memanggil Gemini dan memakai kuota. Tes live Gemini hanya berjalan jika `RECIPEMATE_RUN_LIVE_GEMINI=1`.
 
-## Jika jawaban terlihat seperti templat ("Ini rekomendasi resep untukmu: 1. ...")
-Itu berarti pemanggilan Gemini belum aktif atau gagal, sehingga sistem memakai jawaban cadangan. Buka `http://localhost:8000/api/gemini-test` untuk melihat galat aslinya (key kosong/salah, kuota habis, model tidak tersedia), atau lihat `gemini_last_error` di `/api/health`.
+### Hasil Verifikasi (14 Desember 2026)
 
-## Catatan penting
-- **Keselarasan Tahap 3:** Rumus rekomendasi di `backend/app/recommender.py` sudah diselaraskan penuh dengan notebook asli `FoodDWH_Tahap2_Tahap3_Lengkap.ipynb` (**50/50 urutan Top-5 identik** pada `skenario_top5.csv` dengan selisih skor rata-rata `0,0000000000`).
-- **Efek "sedang berpikir":** jeda minimum `750 ms` dengan status bertahap, lalu jawaban muncul kata demi kata (klik gelembung untuk melewatkan). Atur `MIN_THINK_MS` di `frontend/src/App.tsx`.
-- `backend/data/substitusi_umum.json` berisi pengetahuan pengganti bahan yang ditulis manual (bukan dari dataset). Jawaban bertanda "umum" berasal dari file ini.
-- Preferensi `pedas`, `mudah`, dan `cepat` adalah perkiraan: `pedas` dari bahan cabai/sambal, `mudah` dan `cepat` dari jumlah bahan dan langkah yang sedikit (dataset tidak memuat tingkat kepedasan atau waktu masak resmi).
-- Dataset tidak punya waktu masak dan tingkat kesulitan. Foto ditambahkan terpisah (lihat "Gambar resep"); resep tanpa foto memakai gradien + emoji per negara.
-- Filter diet (`vegetarian`, `vegan`, `halal`, `pescatarian`) adalah heuristik dari kategori bahan, bukan label resmi. Untuk alergi berat, tetap periksa bahan sendiri.
+Diuji pada Linux dengan Python 3.12.3 dan Node.js 22, tanpa API key Gemini.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| pytest | 66 lulus, 2 dilewati (tes live Gemini) |
+| Akurasi intent, 780 data uji | 81,67% (macro F1 0,815) |
+| Akurasi intent dengan ambang `-0.3` | 77,44% (`tidak_yakin` dihitung salah) |
+| Entitas `bahan`, aturan, 480 kalimat | Precision 0,972, recall 0,925, F1 0,948 |
+| Entitas `bahan_dikecualikan`, aturan | Precision 0,843, recall 0,983, F1 0,908 |
+| Skenario percakapan Tahap 6 | 13 dari 14 pemeriksaan lulus |
+| Bank pertanyaan Tahap 8 | 96 dari 96 pemeriksaan otomatis lulus |
+| Type check dan build frontend | Berhasil |
+
+Catatan untuk membaca hasil:
+
+- Pemeriksaan Tahap 6 yang gagal terkait `focus_recipe_id`. Kode saat ini sengaja tidak menampilkan ulang kartu resep yang sedang dibuka, sehingga ekspektasi skrip kemungkinan belum diperbarui.
+- Data intent memiliki kolom `template_id`, yang menunjukkan data dibentuk dari templat. Angka di atas belum tentu mewakili percakapan pengguna nyata.
+- Kelulusan Tahap 8 adalah pemeriksaan perilaku pada sejumlah skenario, bukan ukuran akurasi chatbot secara umum.
+- Kualitas jawaban Gemini belum diukur. Berkas `evaluasi/rubrik_penilaian_manual.csv` tersedia untuk penilaian manual.
+
+## Deployment
+
+Repository menyediakan konfigurasi Docker Compose untuk backend (port 8000) dan frontend (port 5173).
+
+```powershell
+$env:GEMINI_API_KEY = "isi-api-key-anda"
+docker compose up --build -d
+```
+
+Database sesi disimpan pada volume `recipemate-db`. Konfigurasi Docker **belum diuji** pada audit ini, dan belum ada deployment publik yang diverifikasi.
+
+## Keamanan dan Keterbatasan
+
+### Keamanan
+
+- Jangan commit berkas `.env` atau API key.
+- Tidak ada sistem login. Token pemilik sesi hanya pemisah sesi anonim.
+- API chat dan sesi hanya menerima localhost secara default. Docker Compose mengubahnya menjadi terbuka, sehingga port perlu dibatasi jika server dapat diakses publik.
+- `/api/gemini-test` tidak dilindungi autentikasi dan memanggil Gemini, sehingga dapat menghabiskan kuota.
+- Saat Gemini aktif, pesan, riwayat, serta data sesi seperti alergi dan diet dikirim ke layanan Google.
+
+### Keterbatasan
+
+- Validasi alergi dan diet bersifat heuristik. Periksa selalu label bahan, terutama untuk alergi berat.
+- Status halal hanya pemeriksaan nama bahan, bukan sertifikasi halal.
+- Dataset tidak memuat waktu masak dan tingkat kepedasan resmi.
+- Jawaban generatif dapat mengandung kesalahan.
+- Favorit hanya tersimpan di browser yang digunakan.
+
+## Catatan Pengembangan
+
+- Jika jawaban terlihat seperti templat, periksa `gemini_last_error` di `/api/health` atau buka `/api/gemini-test`.
+- Jika preprocessing intent diubah, model perlu dilatih ulang.
+- Setelah memeriksa foto, tandai dengan `python -m scripts.build_image_index --verify <id_resep>`.
+- Jeda animasi berpikir dapat diubah melalui `MIN_THINK_MS` di `frontend/src/App.tsx`.
