@@ -337,7 +337,8 @@ class ChatService:
         m_serv = SERVINGS_PATTERN.search(low)
         servings = int(m_serv.group(1)) if m_serv else None
         is_new = bool(NEW_TOPIC_PATTERN.search(low))
-        if ent.negara and not any(w in low for w in ("yang", "dan", "juga", "aja", "saja")):
+        has_prev_ref = bool(re.search(r"\b(resepnya|tadi|sebelumnya|tetap|yang|dan|juga|aja|saja)\b", low))
+        if ent.negara and not has_prev_ref:
             is_new = True
         if ent.nama_resep and state.get("current_key") is not None:
             cur_name = self.store.card(int(state["current_key"]))["name"].lower()
@@ -705,6 +706,11 @@ class ChatService:
                 "intent_score": round(pred["score"], 3),
             }
 
+        PREV_ING_REF = re.compile(
+            r"\b(?:tetap\s+(?:dengan|pakai)|pakai\s+lagi|bahan(?:-bahan)?\s+(?:sebelumnya|tadi|yang\s+tadi)|(?:ketiga|kedua|semua)\s+bahan)\b",
+            re.IGNORECASE,
+        )
+        
         # Pertanyaan detail tanpa menanyakan bahan/langkah spesifik, namun membawa filter -> cari/saring resep
         if intent in DETAIL_INTENTS and not ent.nama_resep and (ent.bahan or ent.preferensi or ent.negara or ent.diet or ent.bahan_dikecualikan):
             asks_detail = re.search(

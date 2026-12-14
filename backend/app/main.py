@@ -139,7 +139,9 @@ def gemini_test():
 @app.post("/api/chat", response_model=ChatOut)
 def chat(body: ChatIn, x_recipemate_owner: str | None = Header(default=None, alias="X-RecipeMate-Owner")):
     if body.session_id and not svc.memory.authorize(body.session_id, x_recipemate_owner):
-        raise HTTPException(403, "Sesi tidak dimiliki oleh klien ini.")
+        if svc.memory.messages(body.session_id):
+            raise HTTPException(403, "Sesi tidak dimiliki oleh klien ini.")
+        body.session_id = None  # sesi sudah hilang, buat baru
     try:
         return svc.handle(
             body.message,

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import copy
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -39,6 +40,19 @@ EMPTY_STATE = {
 }
 
 
+class _Postgres:
+    """Membuat koneksi psycopg bisa dipakai dengan query bergaya SQLite (tanda ?)."""
+
+    def __init__(self, url: str):
+        import psycopg
+        from psycopg.rows import dict_row
+
+        self.con = psycopg.connect(url, row_factory=dict_row, prepare_threshold=None, connect_timeout=10)
+
+    def execute(self, sql: str, params=()):
+        return self.con.execute(sql.replace("?", "%s"), params)
+
+
 def _fresh_state() -> dict:
     return copy.deepcopy(EMPTY_STATE)
 
@@ -46,6 +60,15 @@ def _fresh_state() -> dict:
 class Memory:
     def __init__(self, path=DB_PATH):
         self.path = str(path)
+        # Postgres dipakai jika DATABASE_URL ada (Vercel); selain itu tetap SQLite.
+        self.url = os.getenv("DATABASE_URL") if path == DB_PATH else None
+        if self.url:
+            schema = SCHEMA.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "BIGSERIAL PRIMARY KEY")
+            schema = schema.replace(" REAL", " DOUBLE PRECISION")
+            with self._c() as c:
+                for stmt in filter(str.strip, schema.split(";")):
+                    c.execute(stmt)
+            return
         db_parent = Path(self.path).expanduser().resolve().parent
         db_parent.mkdir(parents=True, exist_ok=True)
         with self._c() as c:
@@ -59,6 +82,11 @@ class Memory:
 
     @contextmanager
     def _c(self):
+        if self.url:
+            pg = _Postgres(self.url)
+            with pg.con:  # commit jika sukses, rollback jika error, lalu tutup
+                yield pg
+            return
         con = sqlite3.connect(self.path, timeout=10)
         con.row_factory = sqlite3.Row
         con.execute("PRAGMA foreign_keys=ON")
@@ -86,7 +114,7 @@ class Memory:
             now = time.time()
             title = first_text.strip()[:60] or "Percakapan baru"
             c.execute(
-                "INSERT OR IGNORE INTO sessions(id,title,created,updated,state,owner_token) VALUES(?,?,?,?,?,?)",
+                "INSERT INTO sessions(id,title,created,updated,state,owner_token) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
                 (sid, title, now, now, json.dumps(_fresh_state()), owner_token),
             )
             return sid

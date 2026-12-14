@@ -1,14 +1,12 @@
-fastapi>=0.115
-uvicorn[standard]>=0.30
-pydantic>=2.7
-google-genai>=1.0
-python-dotenv>=1.0
-# Catatan: di Python <=3.13 dapat memakai ==1.6.1 agar cocok persis dengan tfidf_artifacts.joblib;
-# di Python 3.14+ gunakan >=1.6.1 agar wheel tersedia (intent.py otomatis melatih ulang jika perlu).
-scikit-learn>=1.6.1
-numpy>=2.0
-scipy
-pandas
-joblib
-httpx
-pytest
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+google-genai==3.7.0
+python-dotenv==1.2.4
+scikit-learn==1.6.1
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.2.3
+joblib==1.4.2
+httpx==0.29.0
+psycopg[binary]==3.2.9
