@@ -132,9 +132,8 @@ class Retriever:
             not is_new_topic
             and not is_replace_ing
             and not ent.nama_resep
-            and not f["negara"]
             and (not f["bahan"] or is_add_ing or bool(re.search(r"\b(tambah|tambahkan|sama|juga|pakai juga)\b", low)))
-            and (f["diet"] or f["excluded"] or f["prefs"] or MORE_WORDS.search(low) or SIMILAR_WORDS.search(low) or FEWER_WORDS.search(low) or f["bahan"])
+            and (f["negara"] or f["diet"] or f["excluded"] or f["prefs"] or MORE_WORDS.search(low) or SIMILAR_WORDS.search(low) or FEWER_WORDS.search(low) or f["bahan"])
             and is_refine_cue
         )
         if is_add_ing and not is_new_topic:
@@ -147,13 +146,12 @@ class Retriever:
             f["carried"] = True
         elif refinement and prev:
             for k in self.KEYS:
+                if k == "negara" and f["negara"]:
+                    continue
                 if k == "excluded":
                     f[k] = list(dict.fromkeys(f[k] + [x for x in prev.get(k, []) if x not in f["bahan"]]))
                 else:
                     f[k] = list(dict.fromkeys(f[k] + prev.get(k, [])))
-            if "pedas" in f["prefs"] and "tidak_pedas" in f["prefs"]:
-                f["prefs"].remove("pedas" if "tidak_pedas" in ent.preferensi else "tidak_pedas")
-            f["carried"] = True
 
         # Selalu bawa seluruh pantangan persisten (alergi, pantangan wajib, tidak disukai) & diet sesi
         for a in all_active_forbidden(state):
