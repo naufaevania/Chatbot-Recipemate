@@ -1,0 +1,77 @@
+{
+  "mode": "templat offline (GEMINI_API_KEY belum diisi)",
+  "lulus": 14,
+  "total": 14,
+  "pemeriksaan": [
+    {
+      "dialog": "D1 bahan -> detail -> urutan -> resep lain",
+      "pemeriksaan": "rekomendasi muncul dan bahan input cocok",
+      "lulus": true
+    },
+    {
+      "dialog": "D1 bahan -> detail -> urutan -> resep lain",
+      "pemeriksaan": "pertanyaan lanjutan merujuk resep pertama",
+      "lulus": true
+    },
+    {
+      "dialog": "D1 bahan -> detail -> urutan -> resep lain",
+      "pemeriksaan": "'yang kedua' merujuk resep ke-2 dari rekomendasi",
+      "lulus": true
+    },
+    {
+      "dialog": "D1 bahan -> detail -> urutan -> resep lain",
+      "pemeriksaan": "'resep lain' tidak mengulang resep yang sudah ditampilkan",
+      "lulus": true
+    },
+    {
+      "dialog": "D2 negara + diet -> resep lain",
+      "pemeriksaan": "semua hasil dari Jepang",
+      "lulus": true
+    },
+    {
+      "dialog": "D2 negara + diet -> resep lain",
+      "pemeriksaan": "semua hasil lolos filter vegetarian",
+      "lulus": true
+    },
+    {
+      "dialog": "D2 negara + diet -> resep lain",
+      "pemeriksaan": "filter Jepang + vegetarian terbawa di pertanyaan lanjutan",
+      "lulus": true
+    },
+    {
+      "dialog": "D3 pantangan susu",
+      "pemeriksaan": "tidak ada resep berbahan susu/produk susu",
+      "lulus": true
+    },
+    {
+      "dialog": "D4 pengganti bahan + fokus resep",
+      "pemeriksaan": "kandidat pengganti berasal dari database",
+      "lulus": true
+    },
+    {
+      "dialog": "D4 pengganti bahan + fokus resep",
+      "pemeriksaan": "focus_recipe_id (halaman detail) dipakai sebagai konteks",
+      "lulus": true
+    },
+    {
+      "dialog": "D5 nama masakan -> takaran",
+      "pemeriksaan": "pencarian nama menemukan rendang",
+      "lulus": true
+    },
+    {
+      "dialog": "D5 nama masakan -> takaran",
+      "pemeriksaan": "takaran dijawab dari resep yang sedang dibahas",
+      "lulus": true
+    },
+    {
+      "dialog": "D6 pengaman",
+      "pemeriksaan": "pertanyaan di luar topik ditolak sopan tanpa resep",
+      "lulus": true
+    },
+    {
+      "dialog": "D6 pengaman",
+      "pemeriksaan": "pertanyaan detail tanpa konteks -> minta resep yang dimaksud",
+      "lulus": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.venv
+.venv_local
+__pycache__
+.pytest_cache
+.env
+tests
+evaluasi
+output_tahap8
+entity_extraction
+retrieval_rag
+tahap8
+scripts
+*.db
