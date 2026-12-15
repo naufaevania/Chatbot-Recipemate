@@ -10,7 +10,7 @@ from app.chat_service import ChatService, OnlineGeminiUnavailable
 from app.gemini_client import GeminiService
 from app.memory import Memory
 from app.schemas import Bahan, GeneratedIngredient, GeneratedRecipe, GeneratedRecipeResponse, TurnUnderstanding
-from app.config import GEMINI_API_KEY
+from app.config import GEMINI_API_KEY, GEMINI_MODEL
 
 RUN_LIVE_GEMINI = bool(GEMINI_API_KEY and os.getenv("RECIPEMATE_RUN_LIVE_GEMINI") == "1")
 
@@ -40,7 +40,8 @@ def test_gemini_35_flash_config_omits_deprecated_temperature_and_disables_afc():
     gem = GeminiService(client=_FakeClient(handler))
     out = gem.answer("halo", [], "KONTEKS: tes")
     assert out == "siap"
-    assert seen["model"] == "gemini-3.5-flash"
+    assert seen["model"] == GEMINI_MODEL
+    assert GEMINI_MODEL == "gemini-3.5-flash-lite"
     cfg = seen["config"]
     assert getattr(cfg, "temperature", None) is None
     afc = getattr(cfg, "automatic_function_calling", None)

@@ -183,7 +183,15 @@ class GeminiService:
         if self.client is None and GEMINI_API_KEY:
             try:
                 from google import genai
-                self.client = genai.Client(api_key=GEMINI_API_KEY, http_options={"timeout": int(GEMINI_TIMEOUT_S * 1000)})
+                from google.genai import types
+
+                self.client = genai.Client(
+                    api_key=GEMINI_API_KEY,
+                    http_options=types.HttpOptions(
+                        timeout=int(GEMINI_TIMEOUT_S * 1000),
+                        retry_options=types.HttpRetryOptions(attempts=1),
+                    ),
+                )
             except Exception as e:  # pragma: no cover
                 code, reason = _sanitize_error(e)
                 self.last_error = _safe_error("init", e)
@@ -208,11 +216,11 @@ class GeminiService:
         """Konfigurasi thinking sesuai generasi model Gemini (3.x memakai thinking_level; 2.5 memakai thinking_budget)."""
         from google.genai import types
         if _is_gemini_3_or_newer(GEMINI_MODEL):
-            level = (os.getenv("GEMINI_THINKING_LEVEL", GEMINI_THINKING_LEVEL) or "low").strip().lower()
+            level = (os.getenv("GEMINI_THINKING_LEVEL", GEMINI_THINKING_LEVEL) or "minimal").strip().lower()
             if level in {"", "off", "none"}:
                 return None
             if level not in {"minimal", "low", "medium", "high"}:
-                level = "low"
+                level = "minimal"
             try:
                 return types.ThinkingConfig(thinking_level=level)
             except Exception:
@@ -284,8 +292,7 @@ class GeminiService:
         code, reason = _sanitize_error(err)
         self.last_error = _safe_error(stage, err)
         self.last_error_reason = reason
-        if code in {"auth_error", "model_not_found"}:
-            self.verified = False
+        self.verified = False
         log.warning(
             "%s gagal [code=%s model=%s http=%s exc=%s]: %s",
             label,
@@ -332,9 +339,10 @@ class GeminiService:
         prompt = f"RINGKASAN KONTEKS SESI:\n{state_summary}\n\nPESAN TERBARU PENGGUNA:\n{text}"
         try:
             resp = self._call(
-                self._contents(history[-8:], prompt),
+                self._contents(history[-4:], prompt),
                 system_instruction=sys,
                 temperature=0.0,
+                max_output_tokens=512,
                 response_mime_type="application/json",
                 response_schema=TurnUnderstanding,
             )
@@ -363,10 +371,10 @@ class GeminiService:
         prompt = "\n\n".join(parts)
         try:
             resp = self._call(
-                self._contents(history, prompt),
+                self._contents(history[-4:], prompt),
                 system_instruction=ANSWER_SYSTEM,
                 temperature=GEMINI_TEMPERATURE,
-                max_output_tokens=2048,
+                max_output_tokens=1024,
             )
             out = _redact_secrets((resp.text or "").strip())
             if not out:

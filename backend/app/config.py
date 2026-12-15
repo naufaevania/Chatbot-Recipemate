@@ -52,10 +52,10 @@ IMAGE_INDEX_PATH = Path(os.getenv("RECIPEMATE_IMAGE_INDEX", DATA_DIR / "image_in
 IMAGES_URL_PREFIX = "/api/images"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
-GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low").strip().lower() or "low"
-GEMINI_TIMEOUT_S = _env_float("GEMINI_TIMEOUT_S", 25)
-GEMINI_MAX_RETRIES = _env_int("GEMINI_MAX_RETRIES", 2, 0)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "minimal").strip().lower() or "minimal"
+GEMINI_TIMEOUT_S = _env_float("GEMINI_TIMEOUT_S", 15)
+GEMINI_MAX_RETRIES = _env_int("GEMINI_MAX_RETRIES", 1, 0)
 GEMINI_TEMPERATURE = _env_float("GEMINI_TEMPERATURE", 0.45)
 
 # Mode online wajib: bila true dan Gemini tidak bisa menjawab, API membalas 503 (tanpa jawaban templat).
@@ -68,7 +68,7 @@ ALLOW_REMOTE_SESSIONS = _env_bool("RECIPEMATE_ALLOW_REMOTE_SESSIONS", False)
 GENERATE_PANTRY_RECIPES = _env_bool("RECIPEMATE_GENERATE_PANTRY_RECIPES", False)
 
 # Berapa pasang giliran (user + asisten) terakhir yang dikirim ke Gemini sebagai memori percakapan
-MEMORY_TURNS = _env_int("MEMORY_TURNS", 8)
+MEMORY_TURNS = _env_int("MEMORY_TURNS", 4)
 TOP_K = _env_int("TOP_K", 3)
 INTENT_THRESHOLD = _env_float("INTENT_THRESHOLD", -0.3, positive=False)
 CORS_ORIGINS = [

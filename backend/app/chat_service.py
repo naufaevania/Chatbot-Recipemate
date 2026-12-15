@@ -229,6 +229,27 @@ class ChatService:
             raise OnlineGeminiUnavailable(self.gemini.last_error_reason or default)
 
     # ------------------------------------------------------------------ ekstraksi & pemahaman
+    @staticmethod
+    def _should_use_gemini_nlu(text: str, pred: dict, rule: EntityExtraction, state: dict) -> bool:
+        """Hemat token & latensi: lewati panggilan NLU Gemini kedua bila SVM + aturan lokal sudah pasti."""
+        low = text.lower()
+        has_entities = bool(
+            rule.bahan or rule.bahan_dikecualikan or rule.nama_resep or rule.negara or rule.diet or rule.preferensi
+        )
+        if pred["intent"] in {"sapaan", "terima_kasih", "pamit", "bantuan"} and not has_entities:
+            return False
+        has_context_cue = bool(
+            re.search(r"\b(itu|tadi|ini|tersebut|sebelumnya|tetap|pertama|kedua|ketiga|terakhir|mirip|lain)\b", low)
+            or SUB_CUE_PATTERN.search(low)
+            or MOD_PATTERN.search(low)
+            or FOLLOWUP_MEASURE_PATTERN.search(low)
+        )
+        if PANTRY_REQUEST_PATTERN.search(low) and rule.bahan and not has_context_cue:
+            return False
+        if pred["intent"] in SEARCH_INTENTS and pred["score"] > 0.15 and has_entities and not has_context_cue:
+            return False
+        return True
+
     def _understand_turn(
         self,
         text: str,
@@ -241,7 +262,7 @@ class ChatService:
         tu: TurnUnderstanding | None = None
         used_gemini = False
 
-        if self.gemini.enabled:
+        if self.gemini.enabled and self._should_use_gemini_nlu(text, pred, rule, state):
             tu = self.gemini.understand(text, history, self._state_summary(state), self.rec.countries)
             if tu is not None:
                 used_gemini = True
